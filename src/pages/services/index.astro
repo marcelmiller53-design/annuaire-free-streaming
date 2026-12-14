@@ -27,10 +27,28 @@ import { site } from '../../data/site';
     }],
   })} />
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Free Streaming Services Directory — All Verified Services',
+    'url': `${site.url}/services/`,
+    'description': 'Browse the full directory of legal free streaming services: movies and TV with ads, no subscription, no credit card.',
+    'keywords': 'free streaming services, legal free movies, free TV streaming, no subscription streaming, ad-supported streaming, legal movie sites, free streaming directory',
+    'inLanguage': site.locale,
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
   <section class="wrap">
     <h1>Free streaming services directory</h1>
     <p class="section-sub">
-      Browse every legal free streaming service in the directory. Each fiche shows the catalogue, country availability, access conditions (no account, free account or library card), advertising model, compatible devices and the last check date. Official sites only no unofficial mirrors, torrents or bypass tools.
+      Browse every legal free streaming service in the directory. Each fiche shows the catalogue, country availability, access conditions (no account, free account or library card), advertising model, compatible devices and the last check date. Official sites only: no unofficial mirrors, torrents or bypass tools.
+    </p>
+    <p class="section-sub seo-intro">
+      Discover <strong>free streaming services</strong> for <strong>legal free movies</strong> and TV with no subscription and no credit card. From ad-supported platforms to free channels on connected devices, every service in this directory is an official company with its own website or app. Find <strong>free TV streaming</strong> options, <strong>no subscription streaming</strong> sites, and legal movie platforms you can watch today — all checked, all official.
     </p>
 
     <div class="card-grid" id="service-grid">
