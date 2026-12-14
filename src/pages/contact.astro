@@ -1,0 +1,59 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Report a change Free Streaming Services Directory"
+  description="Report a change or a problem with a service listing in the free streaming directory."
+  canonical="/contact/"
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <section class="wrap article-body">
+    <img
+      src="/images/backgrounds/fast.jpeg"
+      alt="Report a change illustration"
+      width="1200"
+      height="675"
+      style="display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto var(--s-6); border-radius: var(--radius); border: 1px solid var(--line);"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <h1>Report a change</h1>
+    <p>
+      A service listing looks wrong? Help us keep the directory accurate. Report a service that became paid, closed, changed its URL, is blocked from your country, or displays incorrect access conditions.
+    </p>
+
+    <h2>What you can report</h2>
+    <ul>
+      <li>A service is no longer free or now requires a subscription or credit card.</li>
+      <li>The official link is broken or redirects to the wrong site.</li>
+      <li>Playback is blocked in your country while the fiche says otherwise.</li>
+      <li>Advertising, account or device conditions have changed.</li>
+      <li>A legal free service is missing and should be added.</li>
+    </ul>
+
+    <h2>How to report</h2>
+    <p>
+      Send an email to
+      <strong><a href="mailto:hello@example.com?subject=Report%20a%20change%20-%20Free%20Streaming">hello@example.com</a></strong>
+      with:
+    </p>
+    <ul>
+      <li>the name of the service and the URL of its fiche,</li>
+      <li>what changed or what is incorrect,</li>
+      <li>a link to the official page where you saw the change.</li>
+    </ul>
+
+    <h2>What happens next</h2>
+    <p>
+      Every report is checked against the official service website. When the change is confirmed, the fiche is updated or removed and the change is logged on the fiche with its date. You do not need to create an account to report.
+    </p>
+
+    <p style="margin-top: var(--s-5); color: var(--muted); font-size: 0.9rem;">
+      Contact email is a placeholder replace it with your personal address before going live.
+    </p>
+  </section>
+</BaseLayout>
+

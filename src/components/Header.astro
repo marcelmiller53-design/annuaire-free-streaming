@@ -1,0 +1,189 @@
+---
+const siteName = "Free Streaming";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/methodology/", label: "Methodology" },
+  { href: "/about/", label: "About" },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => href === "/" ? path === "/" : (path === href || path.startsWith(href));
+---
+
+<header class="site-header">
+  <a class="skip" href="#top">Skip to content</a>
+
+  <div class="bar">
+    <a class="brand" href="/" aria-label={`${siteName} - home`}>
+      <img src="/images/site-logo.png" alt={siteName} width="716" height="275" />
+    </a>
+
+    <nav class="desktop" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="mobile">
+      <summary>Menu</summary>
+      <nav aria-label="Main (mobile)">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    font-family: var(--font);
+  }
+  .bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 56px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: #000000;
+  }
+  .brand img {
+    display: block;
+    height: 32px;
+    width: auto;
+    max-width: 100%;
+  }
+  .brand .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .desktop ul {
+    display: flex;
+    gap: 1.75rem;
+  }
+  .desktop a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+  }
+  .desktop a:hover,
+  .desktop a[aria-current="page"] {
+    color: var(--brand);
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  /* Lien d'évitement (accessibilité) */
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--text);
+    color: var(--bg);
+    padding: 0.5rem 0.75rem;
+  }
+  .skip:focus {
+    left: 0.5rem;
+    top: 0.5rem;
+  }
+
+  /* Mobile */
+  .mobile {
+    display: none;
+  }
+  .mobile summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.8rem;
+  }
+  .mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1.25rem 1rem;
+  }
+  .mobile li + li {
+    border-top: 1px solid var(--line);
+  }
+  .mobile nav a {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    color: #000000;
+    text-decoration: none;
+  }
+  .mobile nav a:hover,
+  .mobile nav a[aria-current="page"] {
+    color: var(--brand);
+  }
+
+  @media (max-width: 720px) {
+    .desktop {
+      display: none;
+    }
+    .mobile {
+      display: block;
+    }
+  }
+</style>

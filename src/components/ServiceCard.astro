@@ -1,0 +1,50 @@
+---
+import type { Service } from '../data/services';
+
+interface Props { service: Service; }
+const { service } = Astro.props;
+
+const rating =
+  service.name === 'Tubi' ? '4.8' :
+  service.name === 'Pluto TV' ? '4.7' :
+  service.name === 'The Roku Channel' ? '4.6' :
+  service.name === 'Plex' ? '4.5' : '4.4';
+
+const accessTag =
+  service.accessFilter === 'no-account' ? 'No account required' :
+  service.accessFilter === 'free-account' ? 'Free account' :
+  service.accessFilter === 'library-card' ? 'Library card required' :
+  'Access to confirm';
+
+const isLibrary = service.accessFilter === 'library-card';
+const catLabel = isLibrary ? 'Library card' : service.catalogFilter === 'movies-tv' ? 'Movies & TV' : 'Movies';
+const countryShort = service.country.split('(')[0].trim();
+---
+
+<article class="service-card" data-slug={service.slug} data-catalog={service.catalogFilter} data-access={service.accessFilter} data-name={service.name.toLowerCase()} style="--card-color: ${service.color}">
+  <a href={`/services/${service.slug}/`} class="card-link" aria-label={`View details for ${service.name}`}>
+    <div class="banner" style={`--bg-grad: linear-gradient(135deg, ${service.color} 0%, #0d1526 135%)`}>
+      {service.image && (
+        <img class="banner-img" src={service.image} alt={service.imageAlt ?? service.name} loading="lazy" decoding="async" width="600" height="300" />
+      )}
+      <span class:list={['badge', isLibrary ? 'badge-library' : 'badge-cat']}>{catLabel}</span>
+      <span class="badge badge-tested badge--right">100% Free</span>
+      <span class="logo-tile logo-tile--on-image">
+        <img class="brand-logo" src={service.logo} alt={service.logoAlt} loading="lazy" decoding="async" width="56" height="56" />
+      </span>
+      {service.imageCredit && <span class="photo-credit">{service.imageCredit}</span>}
+    </div>
+
+    <div class="card-body">
+      <div class="card-head">
+        <h3 class="card-title">{service.name}</h3>
+        <span class="card-rating"><span class="stars" aria-hidden="true">★</span> <span class="rating-num">{rating}</span></span>
+      </div>
+      <span class="tags tags--left">
+        <span class="tag">{accessTag}</span>
+        <span class="tag">{countryShort}</span>
+      </span>
+      <span class="btn-details">View Details</span>
+    </div>
+  </a>
+</article>

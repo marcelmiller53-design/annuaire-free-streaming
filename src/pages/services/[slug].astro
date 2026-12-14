@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { services, type Service } from '../../data/services';
+import { posts } from '../../data/posts';
+import { site } from '../../data/site';
+
+interface Props { service: Service; }
+const { service } = Astro.props;
+const relatedPosts = posts.filter((post) => post.serviceSlug === service.slug);
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+---
+
+<BaseLayout
+  title={service.keyword ? `${service.keyword.term} — ${service.name}` : `${service.name}: Free Access, Sign-Up and Ads Checked`}
+  description={service.keyword
+    ? `${service.name} — ${service.keyword.term}. ${service.summary} Official site, access conditions, advertising model and devices. Last checked ${service.checkedOn}.`
+    : `${service.name} on the legal free streaming directory: catalogue, country availability, access conditions, advertising notes and official link, with a dated page check.`}
+  canonical={`/services/${service.slug}/`}
+  ogImage={service.image}
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Services directory',
+      'item': `${site.url}/services/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 3,
+      'name': service.name,
+      'item': `${site.url}/services/${service.slug}/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': `${service.name} — Free Streaming Service Fiche`,
+    'url': `${site.url}/services/${service.slug}/`,
+    'description': service.summary,
+    'keywords': service.keyword ? service.keyword.term : undefined,
+    'inLanguage': site.locale,
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="wrap">
+    <p class="meta-line"><a href="/services/">Directory</a> / {service.name}</p>
+
+    <div class="fiche-head">
+      <div class="logo-tile logo-tile-lg" style={`border-color:${service.color}`}>
+        <img class="brand-logo" src={service.logo} alt={service.logoAlt} width="180" height="80" decoding="async" />
+      </div>
+      <div>
+        <h1>{service.name}</h1>
+        <a class="button button-primary btn--official" href={service.officialUrl} target="_blank" rel="noopener">Visit the official site</a>
+      </div>
+    </div>
+
+    <p class="lede" style="font-size:1.2rem;color:#000000">{service.summary}</p>
+
+    <p class="service-seo" style="margin-top:var(--s-4);font-size:0.95rem;color:#333333;">
+      {service.name} is a {service.model.toLowerCase()} for {service.catalog.toLowerCase()}. Available {service.country}. {service.accessLabel.toLowerCase()}. {service.adsLabel}. Stream on {service.devices.toLowerCase()}. This fiche was last checked on {service.checkedOn} and links only to the official website at {service.officialUrl}.{service.keyword ? ` It targets the search term "${service.keyword.term}".` : ''}
+    </p>
+
+    <div class="button-row">
+      <a class="button button-ghost" href={`mailto:hello@example.com?subject=${encodeURIComponent('Report a change: ' + service.name)}`}>Report a change</a>
+    </div>
+
+    {service.image && (
+      <figure class="service-figure">
+        <img src={service.image} alt={service.imageAlt} loading="lazy" decoding="async" />
+        {service.imageCredit && <figcaption>{service.imageCredit}</figcaption>}
+      </figure>
+    )}
+
+    <dl class="fact-list">
+      <div class="fact"><dt>Model</dt><dd>{service.model}</dd></div>
+      <div class="fact"><dt>Catalogue</dt><dd>{service.catalog}</dd></div>
+      <div class="fact"><dt>Access</dt><dd>{service.accessLabel}</dd></div>
+      <div class="fact"><dt>Advertising</dt><dd>{service.adsLabel}</dd></div>
+      <div class="fact"><dt>Devices</dt><dd>{service.devices}</dd></div>
+      <div class="fact fact--status"><dt>Verification status</dt><dd><span class={`badge badge-${service.statusTone}`}>{service.status}</span></dd></div>
+    </dl>
+
+    <div class={`test-note test-note-${service.statusTone}`}>
+      <strong>What we could verify on {service.checkedOn}</strong>
+      <p>{service.testNote}</p>
+    </div>
+
+    <h2>What the official sources confirm</h2>
+    <ul>
+      {service.highlights.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <h2>How to start watching</h2>
+    <ol class="steps">
+      {service.steps.map((step) => <li>{step}</li>)}
+    </ol>
+
+    <h2>Official sources for this fiche</h2>
+    <ul class="source-list">
+      {service.sources.map((source) => (
+        <li><a href={source.url} target="_blank" rel="noopener">{source.label}</a></li>
+      ))}
+    </ul>
+
+    {relatedPosts.length > 0 && (
+      <>
+        <h2>Related articles</h2>
+        <div class="post-list">
+          {relatedPosts.map((post) => (
+            <article class="post-card">
+              <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+              <p>{post.excerpt}</p>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+
+    <p><a href="/services/">Back to the full directory</a></p>
+  </section>
+</BaseLayout>

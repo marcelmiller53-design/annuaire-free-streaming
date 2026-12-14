@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="How We Test Free Streaming Services"
+  description="Our testing method: official websites only, sourced access and advertising checks, dated link tests and an honest status when a service is blocked outside the United States."
+  canonical="/methodology/"
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Methodology',
+      'item': `${site.url}/methodology/`,
+    }],
+  })} />
+
+  <section class="wrap article-body">
+    <h1>How we test</h1>
+    <p>Every service in the directory must pass the same checks before its fiche is promoted. A service that fails a legal or access check stays out, however popular it may be. When we cannot complete a check from our test location, the fiche says so instead of pretending.</p>
+
+    <h2>Legal sources only</h2>
+    <p>We list official services only: ad-supported platforms, free channels on devices, library services and public-domain collections. We never list unofficial mirrors, torrent indexes or download pages for copyrighted films.</p>
+
+    <h2>The hands-on test</h2>
+    <ul>
+      <li>Open the official website or app and note where it redirects.</li>
+      <li>Read the official pages for sign-up, payment-card, advertising and device conditions.</li>
+      <li>Start a title when access is possible, and note any account or payment step.</li>
+      <li>Watch for about 30 minutes and count ad breaks and their duration.</li>
+      <li>Save dated screenshots of the home screen, a title page and the player.</li>
+    </ul>
+
+    <h2>What this launch verified</h2>
+    <ul>
+      <li>Official URLs and redirects, tested on 14 December 2026.</li>
+      <li>Access, advertising and device claims taken from official pages on the same date.</li>
+      <li>Playback tested where the service was reachable: Plex opened and played without an account; the Internet Archive catalogue and item pages loaded.</li>
+      <li>Tubi, Pluto TV and the YouTube Films storefront were blocked or empty from Poland, so their US playback and ad load stay marked for a future test.</li>
+      <li>No VPN, proxy or fake account was used to get around a block.</li>
+    </ul>
+
+    <h2>Advertising score</h2>
+    <p>We publish an advertising score only after a full viewing test. Until then, a fiche states whether adverts are part of the official model and leaves the exact load marked as unverified.</p>
+
+    <h2>Refresh cadence</h2>
+    <p>Fiches are rechecked every month at launch, and immediately when a reader reports a change. A service that becomes paid, closes or turns abusive is downgraded or removed, with the change logged on its fiche.</p>
+
+    <h2>United States first</h2>
+    <p>Rights and catalogues differ by country. Version one verifies availability in the United States only. Country guides will be tested separately, never copied from the United States pages.</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,72 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="About Free Streaming Services Directory"
+  description="About this independent directory of legal free streaming services: who we are, how we test, and why every listing links to an official site only."
+  canonical="/about/"
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'About',
+      'item': `${site.url}/about/`,
+    }],
+  })} />
+
+  <section class="wrap article-body">
+    <img
+      src="/images/backgrounds/movies.jpeg"
+      alt="Free Streaming directory illustration"
+      width="1200"
+      height="675"
+      style="display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto var(--s-6); border-radius: var(--radius); border: 1px solid var(--line);"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <h1>About Free Streaming</h1>
+    <p>
+      Free Streaming is an independent directory of <strong>legal and free</strong> movie and TV streaming services. It lists official services only ad-supported platforms, free channels on connected devices, library services and public-domain collections and links each one to its official website or app.
+    </p>
+
+    <h2>What you will find here</h2>
+    <ul>
+      <li>Services you can watch without a subscription and without a credit card.</li>
+      <li>Official links only: no unofficial mirrors, torrent indexes or bypass tools.</li>
+      <li>A dated check note on every fiche, so you know when a service was last verified.</li>
+      <li>Clear access conditions: account optional, free with ads, or free with a library card.</li>
+    </ul>
+
+    <h2>How we test</h2>
+    <p>
+      Every service in the directory must pass the same checks before its fiche is published: official URL and redirect, access conditions, advertising and device claims taken from official pages, and playback where reachable. Checks are dated and rechecked regularly. A service that fails a legal or access check stays out, however popular it may be.
+    </p>
+    <p>
+      Read the full testing method on the <a href="/methodology/">How we test</a> page.
+    </p>
+
+    <h2>Our independence</h2>
+    <p>
+      This directory is independent and is not affiliated with any listed service. Editorial inclusion is never sold: a service enters the directory only after passing the legal and hands-on checks described above. Some links may earn a commission when a provider offers an affiliate program, at no extra cost to you, and such placements are labelled where they appear.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions, suggestions or a service to add? Write to us:
+      <strong><a href="mailto:hello@example.com">hello@example.com</a></strong>
+      <em>(placeholder replace with your personal email when you are ready to launch.)</em>
+    </p>
+  </section>
+</BaseLayout>

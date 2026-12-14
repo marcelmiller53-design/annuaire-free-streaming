@@ -1,0 +1,153 @@
+---
+const siteName = 'Free Streaming';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label={`${siteName} - home`}>
+        <img src="/images/site-logo.png" alt={siteName} width="716" height="275" />
+      </a>
+      <p class="footer-lede">Independent directory of free and legal movie streaming services.</p>
+    </div>
+
+    <nav class="footer-cols" aria-label="Footer">
+      <div class="footer-col">
+        <h3>Directory</h3>
+        <ul>
+          <li><a href="/services/">All services</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Report a change</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/legal/">Legal</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-base">
+    <p>&copy; {year} {siteName}</p>
+    <a class="credits" href="/legal/">Photographs via official service sites</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--s-7);
+    background: #000000;
+    color: #ffffff;
+    border-top: 1px solid #334155;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--s-6) 1rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--s-5);
+  }
+  .footer-brand {
+    max-width: 22rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+  }
+  .brand img {
+    display: block;
+    height: 60px;
+    width: auto;
+  }
+  .footer-lede {
+    margin: var(--s-2) 0 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-4);
+  }
+  .footer-col h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: var(--s-2);
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .footer-col a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .footer-col a:hover {
+    color: #ffffff;
+    opacity: 0.9;
+  }
+  .footer-base {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--s-4) 1rem var(--s-6);
+    border-top: 1px solid #334155;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+    align-items: center;
+    font-size: 0.85rem;
+    color: #ffffff;
+  }
+  .footer-base p { margin: 0; color: #ffffff; }
+  .credits {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: #334155;
+    text-underline-offset: 3px;
+    font-size: 0.85rem;
+  }
+  .credits:hover {
+    text-decoration-color: #ffffff;
+  }
+
+  @media (max-width: 720px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .footer-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-base {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-2);
+    }
+  }
+  @media (max-width: 639px) {
+    .footer-cols { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { posts } from '../../data/posts';
+import { blogImages } from '../../data/blogImages';
+import { site } from '../../data/site';
+
+const faqs = [
+  {
+    q: 'How are blog articles checked?',
+    a: 'Each article is built from official service pages and our own dated tests. We do not invent film titles: when a catalogue rotates, we point to the services’ own editorial pages and say so.',
+  },
+  {
+    q: 'Do you bypass region restrictions to write these guides?',
+    a: 'No. Several services are United States only. We state the geographic limit on the article and on the service fiche, and we never use bypass tools to claim access we could not verify.',
+  },
+];
+---
+
+<BaseLayout
+  title="Blog: Free Movie Tests and Legal Streaming Guides"
+  description="Blog on legal free streaming: hands-on tests, monthly selections and legality checks around free movie sites. Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive and YouTube free movies every claim rechecked on official service pages."
+  canonical="/blog/"
+  ogImage="/images/blog/blog-cover.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Blog',
+      'item': `${site.url}/blog/`,
+    }],
+  })} />
+
+  <section class="wrap blog-intro">
+    <h1>Blog: Free Movie Tests and Legal Streaming Guides</h1>
+    <p>
+      Every guide is built on hands-on testing and verified directly on official service pages. We never rely on unofficial mirrors, torrents, or bypass tools. Our articles cover Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive, YouTube free movies and more with transparent notes on geographic limits and advertising.
+    </p>
+  </section>
+
+  <!-- Articles : même disposition de cartes que les services -->
+  <section aria-label="Blog articles">
+    <div class="card-grid">
+      {posts.map((post) => {
+        const cover = blogImages[post.slug];
+        return (
+          <article class="service-card">
+            <a href={`/blog/${post.slug}/`} class="card-link" aria-label={`Read the article “${post.title}”`}>
+              <div class="banner banner--article">
+                {cover ? (
+                  <img class="banner-img" src={cover.src} alt={cover.alt} loading="lazy" decoding="async" width="600" height="300" />
+                ) : (
+                  <img class="logo-center" src="/images/blog/placeholder.svg" alt="Article cover placeholder" loading="lazy" decoding="async" width="176" height="176" />
+                )}
+                {cover?.credit && <span class="photo-credit">{cover.credit}</span>}
+              </div>
+              <div class="card-body">
+                <div class="logo-row">
+                  <span class="logo-tile">
+                    <img
+                      class="brand-logo"
+                      src={cover?.src ?? '/images/blog/placeholder.svg'}
+                      alt={cover?.alt ?? 'Article cover'}
+                      loading="lazy"
+                      decoding="async"
+                      width="104"
+                      height="104"
+                    />
+                  </span>
+                  <span class="tags"><span class="tag tag--guide">Guide</span></span>
+                </div>
+                <h3 class="card-title">{post.title}</h3>
+                <p class="card-meta">{post.date} · {post.readTime}</p>
+                <span class="btn-details">Read Article →</span>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+</BaseLayout>

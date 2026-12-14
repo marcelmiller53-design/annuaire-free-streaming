@@ -1,0 +1,73 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Free Streaming Services Directory"
+  description="Privacy policy of the free streaming directory: data collected, cookies, analytics and your rights."
+  canonical="/privacy/"
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Privacy',
+      'item': `${site.url}/privacy/`,
+    }],
+  })} />
+
+  <section class="wrap article-body">
+    <img
+      src="/images/backgrounds/world.jpeg"
+      alt="Privacy illustration"
+      width="1200"
+      height="675"
+      style="display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto var(--s-6); border-radius: var(--radius); border: 1px solid var(--line);"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <h1>Privacy</h1>
+    <p>
+      This directory respects your privacy. It does not require an account, does not sell your data, and does not track individual viewing.
+    </p>
+
+    <h2>Information we collect</h2>
+    <ul>
+      <li><strong>No personal account.</strong> You can read every fiche and article without signing up or giving an email address.</li>
+      <li><strong>Audience analytics.</strong> We use analytics to understand which fiches and articles are useful. Before launch, replace this section with the exact list of tools used on the live site, their purposes, retention periods and the cookie choices offered to visitors.</li>
+      <li><strong>Emails you send us.</strong> If you write to the contact address, we keep your message only long enough to answer it and, when relevant, to update a service fiche.</li>
+    </ul>
+
+    <h2>Cookies</h2>
+    <p>
+      The site sets only cookies strictly needed for its operation and, if enabled, audience analytics cookies. Before launch, publish the exact cookie list, their purpose and retention, and offer visitors a choice to accept or decline non-essential cookies.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You may ask to access, correct or delete personal data you sent us, and object to analytics processing, by writing to:
+      <strong><a href="mailto:hello@example.com">hello@example.com</a></strong>.
+      <em>(placeholder replace with your personal email when you are ready to launch.)</em>
+    </p>
+
+    <h2>Third-party sites</h2>
+    <p>
+      Fiche links point to official service websites and apps. Once you leave this directory, those sites' own privacy policies apply. We are not responsible for their practices.
+    </p>
+
+    <p style="margin-top: var(--s-5); color: var(--muted); font-size: 0.9rem;">
+      This privacy text is a template to adapt and validate with professional advice before public launch, in line with the rules that apply to your audience (GDPR, CCPA or others).
+    </p>
+  </section>
+</BaseLayout>
+

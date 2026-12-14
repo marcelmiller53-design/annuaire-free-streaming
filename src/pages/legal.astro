@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Legal, Privacy and Disclosure"
+  description="Privacy, terms, affiliate disclosure and DMCA contact for the free movie websites directory. Template to adapt with professional advice before launch."
+  canonical="/legal/"
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Legal',
+      'item': `${site.url}/legal/`,
+    }],
+  })} />
+
+  <section class="wrap article-body">
+    <h1>Legal</h1>
+    <p>Template pages to adapt and validate with professional advice before public launch. Contact: <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+
+    <h2>Terms of use</h2>
+    <p>This directory is independent and is not affiliated with the listed services. We do not host, embed or distribute films. Links point to official websites or apps. Catalogues, prices and free conditions change without notice, always confirm on the official service before watching.</p>
+
+    <h2>Affiliate disclosure</h2>
+    <p>Some links may earn a commission when a provider offers an affiliate program, at no extra cost to you. Sponsored or affiliated placements are labelled on the page where they appear. Editorial inclusion is never sold: a service enters the directory only after passing the legal and hands-on checks described in <a href="/methodology/">How we test</a>.</p>
+
+    <h2>Privacy</h2>
+    <p>We use analytics to understand which fiches and articles are useful. Before launch, replace this paragraph with the exact list of tools used on the live site, their purposes, retention periods and the cookie choices offered to visitors, in line with the rules that apply to your audience.</p>
+
+    <h2>Copyright and DMCA</h2>
+    <p>We respect copyright. If you believe a listing or a screenshot on this site infringes your rights, contact <a href="mailto:hello@example.com">hello@example.com</a> with the exact URL and proof of ownership. Valid requests are handled promptly and the content is removed while the claim is reviewed.</p>
+
+    <h2>Trademarks</h2>
+    <p>Service names mentioned on this site belong to their respective owners. Their use here is descriptive only, to identify the official services tested. Screenshots are original captures from our own tests, used for review purposes.</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-glewedtv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9d174d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7e123e;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow-glewedtv" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="200" height="200" rx="32" fill="url(#grad-glewedtv)" filter="url(#shadow-glewedtv)"/>
+  <!-- Initial letter -->
+  <text x="100" y="110" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">G</text>
+  <!-- Symbolic icon -->
+  <g transform="translate(0, 22)"><rect x="84" y="86" width="32" height="24" rx="4" fill="none" stroke="white" stroke-width="5"/><rect x="94" y="106" width="12" height="10" fill="white"/><path d="M100 116 Q104 110 100 106" stroke="white" stroke-width="4" fill="none"/></g>
+  <!-- Service name -->
+  <text x="100" y="186" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="0.95">GlewedTV</text>
+</svg>

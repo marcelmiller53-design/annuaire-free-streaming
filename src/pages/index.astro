@@ -1,0 +1,85 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+---
+<BaseLayout
+  title="Free Streaming Services Directory: Legal Sites, Checked"
+  description="Free streaming services directory: legal movies and TV with ads, no subscription and no credit card. Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive and YouTube free movies official links only, each fiche tested and dated."
+  ogImage="/images/backgrounds/hero-home.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }],
+  })} />
+
+  <!-- Hero: image fixe fournie par le propriétaire, affichée en pleine largeur, sans texte par-dessus -->
+  <section class="hero-image full-width-section">
+    <h1>Free Streaming Services Directory | Legal Movies & TV, No Subscription</h1>
+    <img
+      src="/images/backgrounds/hero-home.png"
+      alt="Free Streaming Services Directory Your ultimate guide to free movies, TV shows, and live channels"
+      width="1920"
+      height="800"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="section intro" aria-labelledby="intro-title">
+    <h2 class="section-title" id="intro-title">Watch free movies and TV legally</h2>
+    <p class="section-sub">
+      This directory lists <strong>{services.length} legal free streaming services</strong> for movies and TV shows in the United States and beyond. Every service is an official company with its own website or app. We link only to official sites, never to mirrors, torrents or bypass tools. All fiches are page-checked and dated most recently on 14 December 2026.
+    </p>
+    <p class="section-sub">
+      Most services are ad-supported: you watch free movies and TV with advertising, no credit card and no paid tier. A few require a free account or a participating library card. Each fiche tells you the exact access conditions, the advertising model, compatible devices and the last check date before you click.
+    </p>
+  </section>
+
+  <!-- Tous les services vérifiés, sur la page d'accueil -->
+  <section class="section" aria-labelledby="all-title">
+    <h2 class="section-title" id="all-title">Featured Free Services</h2>
+    <p class="section-sub">{services.length} verified services · Last checked 14 December 2026 · Official sites only, no subscription, no credit card.</p>
+    <div class="card-grid">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="section" aria-labelledby="method-title">
+    <h2 class="section-title" id="method-title">How we test</h2>
+    <p class="section-sub">
+      Official sources only. Access, advertising and device claims taken from official pages on 14 December 2026.
+      Playback tested where reachable: Plex opened without an account; Internet Archive loaded. Tubi, Pluto TV and
+      YouTube Films were blocked from Poland, so US playback stays marked for a future test. No VPN or bypass used.
+    </p>
+    <ul class="checks">
+      <li>Official URLs and redirects, tested on 14 December 2026.</li>
+      <li>Access, advertising and device claims from official pages.</li>
+      <li>Playback tested where reachable: Plex, Internet Archive.</li>
+      <li>Tubi, Pluto TV, YouTube Films blocked from Poland marked unverified.</li>
+      <li>No VPN, proxy or fake account used.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+    {[
+      { q: 'Are all of these services really legal and free?', a: 'Yes. Every service in this directory is an official company with its own website or app. Each fiche links only to the official site, states whether the service is free with ads, free with a library card, or free with an optional account, and carries a dated check note. We never list unofficial mirrors, torrents or bypass tools.' },
+      { q: 'Why does a service say “playback blocked here”?', a: 'Our checks were run from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly on the fiche and never use a workaround to claim access we could not verify. A hands-on test from the United States is still needed for those services.' },
+      { q: 'Do I need an account or a credit card?', a: 'Most services play without an account and never ask for a card; an optional free account is usually only for a watchlist. Library services such as Kanopy and Hoopla are free with a participating library card. Each fiche spells out the exact access conditions before you click.' },
+    ].map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+</BaseLayout>

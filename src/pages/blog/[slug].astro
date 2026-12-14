@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { posts, type Post } from '../../data/posts';
+import { services } from '../../data/services';
+import { blogImages } from '../../data/blogImages';
+import { site } from '../../data/site';
+
+interface Props { post: Post; }
+const { post } = Astro.props;
+const linkedService = post.serviceSlug
+  ? services.find((service) => service.slug === post.serviceSlug)
+  : undefined;
+const cover = blogImages[post.slug];
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`/blog/${post.slug}/`}
+  ogImage={cover?.src}
+  ogType="article"
+  article={{
+    publishedTime: post.date,
+    modifiedTime: post.date,
+    author: site.name,
+    section: 'Streaming guides',
+    tags: [post.keyword, 'free streaming', 'legal movies'],
+  }}
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Blog',
+      'item': `${site.url}/blog/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 3,
+      'name': post.title,
+      'item': `${site.url}/blog/${post.slug}/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': post.title,
+    'description': post.excerpt,
+    'datePublished': post.date,
+    'dateModified': post.date,
+    'url': `${site.url}/blog/${post.slug}/`,
+    'keywords': post.keyword,
+    'articleSection': 'Streaming guides',
+    'image': cover ? `${site.url}${cover.src}` : undefined,
+    'author': {
+      '@type': 'Organization',
+      'name': 'Free Streaming Services Directory',
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+      'logo': {
+        '@type': 'ImageObject',
+        'url': new URL('/images/site-logo.png', site.url).href,
+      },
+    },
+    'inLanguage': site.locale,
+  })} />
+  <article class="wrap article-body">
+    <p class="meta-line"><a href="/blog/">Blog</a> / {post.date} · {post.readTime}</p>
+    <h1>{post.title}</h1>
+
+    {cover && (
+      <figure class="service-figure">
+        <img src={cover.src} alt={cover.alt} width="1280" height="720" decoding="async" />
+        <figcaption>
+          {cover.credit} · <a href={cover.licenseUrl} target="_blank" rel="noopener">{cover.license}</a>
+        </figcaption>
+      </figure>
+    )}
+
+    {linkedService && linkedService.statusTone !== 'tested' && (
+      <div class={`test-note test-note-${linkedService.statusTone}`}>
+        <strong>Access note for this article</strong>
+        <p>
+          Our check on {linkedService.checkedOn} from Poland could not confirm United States playback for {linkedService.name}.
+          The <a href={`/services/${linkedService.slug}/`}>service fiche</a> gives the exact status and source.
+        </p>
+      </div>
+    )}
+
+    {post.blocks.map((block) => {
+      if (block.type === 'heading') return <h2>{block.text}</h2>;
+      if (block.type === 'list') return <ul>{block.items.map((item) => <li>{item}</li>)}</ul>;
+      if (block.type === 'source') return (
+        <p class="source-block"><a href={block.url} target="_blank" rel="noopener">&#128279; {block.title}</a></p>
+      );
+      return <p>{block.text}</p>;
+    })}
+
+    {linkedService && (
+      <p>Service tested in this article: <a href={`/services/${linkedService.slug}/`}>{linkedService.name} fiche</a>.</p>
+    )}
+    <p><a href="/blog/">More articles</a> · <a href="/services/">Open the directory</a></p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,24 @@
+{
+  "name": "annuaire-free-streaming",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2",
+    "shiki": "^3.23.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "allowScripts": {
+    "shiki@3.23.0": true,
+    "esbuild": true,
+    "sharp": true
+  }
+}

@@ -1,0 +1,22 @@
+# OpenBot / scrape caches
+.firecrawl/
+research/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.astro/
+
+# Logs
+*.log
+dev-server*.log
+preview.log
+
+# Archives
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
