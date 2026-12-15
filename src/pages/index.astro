@@ -3,6 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { services } from '../data/services';
 import { site } from '../data/site';
+
+const faqs = [
+  { q: 'Are all of these services really legal and free?', a: 'Yes. Every service in this directory is an official company with its own website or app. Each fiche links only to the official site, states whether the service is free with ads, free with a library card, or free with an optional account, and carries a dated check note. We never list unofficial mirrors, torrents or bypass tools.' },
+  { q: 'Why does a service say “playback blocked here”?', a: 'Our checks were run from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly on the fiche and never use a workaround to claim access we could not verify. A hands-on test from the United States is still needed for those services.' },
+  { q: 'Do I need an account or a credit card?', a: 'Most services play without an account and never ask for a card; an optional free account is usually only for a watchlist. Library services such as Kanopy and Hoopla are free with a participating library card. Each fiche spells out the exact access conditions before you click.' },
+  { q: 'What are the best free movie websites right now?', a: 'Among legal free movie streaming websites, Tubi offers one of the largest on-demand catalogues of free movies and TV in the United States, The Roku Channel adds free movies, shows and live channels with no sign-in needed for the free tier, and Pluto TV mixes live channels with on-demand titles. YouTube Free Movies carries official studio films with ads (availability varies by country and title), and Plex Free Movies and Internet Archive round out the shortlist. This directory ranks services by verified access, advertising model, devices and last check date rather than by catalogue size alone, so compare fiches before you choose.' },
+  { q: 'What is the difference between legal free streaming sites and unofficial streaming sites?', a: 'A legal free streaming site is an official service that pays for its catalogue with advertising, a library licence or public domain rights, and plays films from its own website or app. Unofficial streaming sites host or link to films without those rights, change domains to avoid takedowns, and cannot guarantee that a title will still be there tomorrow. That is why this directory links only to official sites and refuses mirrors, torrents and bypass tools, even when unofficial sites rank highly in search results.' },
+  { q: 'Can I watch free full movies with no subscription?', a: 'Yes. Most services listed here are free movie websites with no subscription and no credit card: you watch complete movies and TV shows supported by advertising instead of a monthly fee. A few services ask for a free account to save a watchlist or resume playback, and library services such as Kanopy and Hoopla are free with a participating library card. The access label on each fiche tells you which case applies before you register anywhere.' },
+  { q: 'Which services offer both free movies and free TV shows?', a: 'Tubi, The Roku Channel, Pluto TV and Plex all combine free movies and TV shows in one catalogue, with Pluto TV and The Roku Channel also carrying live channels. YouTube Free Movies and Internet Archive focus mainly on films. If you want free TV streaming alongside movies, start with those four fiches and check the country and device notes, because availability differs by service and by country.' },
+  { q: 'Which of these free movie websites work outside the United States?', a: 'Availability varies. The Roku Channel free tier is documented for the United States, Canada, the United Kingdom and Mexico. Plex states worldwide availability, and its free catalogue opened and played from Poland in our test without an account. Tubi, Pluto TV and YouTube Free Movies are presented as United States services and returned unavailable pages from Poland, so we mark their playback as unverified outside the United States rather than promise access. Always confirm your country on the official site before creating an account.' },
+  { q: 'How often do you recheck free streaming services and add new ones?', a: 'Each fiche carries its last check date, most recently 14 December 2026, and we update that date only after a real recheck of the official sources. The monthly blog guide to new movies streaming now is refreshed every month, and a service that becomes paid, closes or stops playing from its official site is corrected or removed from the directory. If you spot a change, the report link on each fiche sends it to our recheck list.' },
+];
 ---
 <BaseLayout
   title="Free Streaming Services Directory: Legal Sites, Checked"
@@ -68,14 +80,23 @@ import { site } from '../data/site';
     </ul>
   </section>
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqs.map((faq) => ({
+      '@type': 'Question',
+      'name': faq.q,
+      'acceptedAnswer': { '@type': 'Answer', 'text': faq.a },
+    })),
+  })} />
+
   <!-- FAQ -->
   <section class="section faq" aria-labelledby="faq-title">
     <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
-    {[
-      { q: 'Are all of these services really legal and free?', a: 'Yes. Every service in this directory is an official company with its own website or app. Each fiche links only to the official site, states whether the service is free with ads, free with a library card, or free with an optional account, and carries a dated check note. We never list unofficial mirrors, torrents or bypass tools.' },
-      { q: 'Why does a service say “playback blocked here”?', a: 'Our checks were run from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly on the fiche and never use a workaround to claim access we could not verify. A hands-on test from the United States is still needed for those services.' },
-      { q: 'Do I need an account or a credit card?', a: 'Most services play without an account and never ask for a card; an optional free account is usually only for a watchlist. Library services such as Kanopy and Hoopla are free with a participating library card. Each fiche spells out the exact access conditions before you click.' },
-    ].map((faq) => (
+    <p class="section-sub">
+      Questions about free movie websites, legal free streaming with no subscription, free movies and TV with ads, and availability outside the United States.
+    </p>
+    {faqs.map((faq) => (
       <details>
         <summary>{faq.q}</summary>
         <p>{faq.a}</p>
