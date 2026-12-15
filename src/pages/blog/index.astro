@@ -38,15 +38,12 @@ const faqs = [
     }],
   })} />
 
-  <section class="wrap blog-intro">
+  <section class="wrap blog-intro" aria-label="Blog articles">
     <h1>Blog: Free Movie Tests and Legal Streaming Guides</h1>
     <p>
       Every guide is built on hands-on testing and verified directly on official service pages. We never rely on unofficial mirrors, torrents, or bypass tools. Our articles cover Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive, YouTube free movies and more with transparent notes on geographic limits and advertising.
     </p>
-  </section>
-
-  <!-- Articles : même disposition de cartes que les services -->
-  <section aria-label="Blog articles">
+  <!-- Articles : même disposition de cartes que les services, dans la même section que l'introduction -->
     <div class="card-grid">
       {posts.map((post) => {
         const cover = blogImages[post.slug];

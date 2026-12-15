@@ -60,9 +60,10 @@ html, body {
   object-position: center center;
 }
 
-/* Hero section : titre centré verticalement et horizontalement sur l'image */
+/* Hero section : titre centré verticalement et horizontalement sur l'image, aucun padding parasite autour */
 .hero-image {
   position: relative;
+  padding: 0;
 }
 
 /* Titre du hero : centré sur la page et au milieu de l'image héro */
@@ -237,21 +238,22 @@ main {
   padding-top: 56px;
 }
 
-/* ---------------------------------------------------------------- Sections : un espacement cohérent partout */
+/* ---------------------------------------------------------------- Sections : espacement compact, sans marges doublées */
 main > section {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--s-5) 1rem var(--s-5);
+  padding-block: 24px;
+  padding-inline: 1rem;
 }
 main > section + main > section {
-  margin-top: calc(var(--s-4) * -1);
+  margin-top: 0;
 }
 .section-title {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text);
-  margin: 0 0 var(--s-3);
+  margin: 0 0 8px;
 }
 .section-title + p,
 .section-title + ul,
@@ -261,34 +263,39 @@ main > section + main > section {
 }
 .section-sub {
   color: var(--muted);
-  margin: 0 0 var(--s-4);
+  margin: 0 0 10px;
   font-size: 1rem;
   line-height: 1.5;
 }
-/* Titres h1 et h2 dans les sections : espacement cohérent avec le texte suivant */
-main h1, main h2 {
+/* Titres dans le contenu : 20px avant, 8px après ; en tête de section, pas de marge haute (déjà le padding de section) */
+main h1, main h2, main h3 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+main > section > h1:first-child,
+main > section > h2:first-child,
+main > section > h3:first-child {
   margin-top: 0;
-  margin-bottom: var(--s-2);
 }
 main h1 + p, main h2 + p {
   margin-top: 0;
 }
-/* Paragraphes et listes : espacement uniforme */
+/* Paragraphes et listes : 10px sous chaque bloc, jamais doublé par le bloc suivant */
 main p, main ul, main ol {
-  margin: 0 0 var(--s-3);
+  margin: 0 0 10px;
 }
 main p + p, main ul + p, main ol + p, main p + ul, main p + ol {
   margin-top: 0;
 }
 
-/* Éléments de bloc dans les sections : espacement cohérent entre chaque bloc */
+/* Entre deux blocs consécutifs d'une section : aucune marge ajoutée, seul le margin-bottom du bloc précédent compte */
 main > section > * + * {
-  margin-top: var(--s-3);
+  margin-top: 0;
 }
 main > section > h1 + *,
 main > section > h2 + *,
 main > section > h3 + * {
-  margin-top: var(--s-2);
+  margin-top: 0;
 }
 
 /* ---------------------------------------------------------------- Featured cards */
@@ -296,7 +303,8 @@ main > section > h3 + * {
   display: grid;
   gap: 24px;
   max-width: 1200px;
-  margin: 0 auto;
+  /* Espace régulier entre le texte d'introduction et les cartes */
+  margin: 24px auto 0;
   align-items: stretch;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -452,7 +460,60 @@ main > section > h3 + * {
 }
 .btn-details:hover { background: var(--brand-2); }
 
-/* Bouton officiel rouge sur les fiches de service, à côté du nom du site */
+/* En-tête de fiche service : logo, titre et bouton centrés en colonne, sans vide à droite */
+.fiche-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.fiche-head > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.fiche-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.logo-tile-lg {
+  width: 104px;
+  height: 104px;
+  padding: 14px;
+  border-radius: 16px;
+  flex: 0 0 auto;
+}
+/* Bloc texte d'en-tête : axe centré, mesure de lecture courte (720px), rythme régulier 20px */
+.fiche-head + .lede {
+  max-width: 720px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.service-seo {
+  max-width: 720px;
+  margin: 20px auto 0;
+  text-align: left;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: #374151;
+}
+.button-row {
+  display: flex;
+  justify-content: center;
+  max-width: 720px;
+  margin: 16px auto 0;
+}
+
+
+
+/* Bouton officiel rouge sur les fiches de service, sous le nom du site */
 .btn--official {
   display: inline-flex;
   align-items: center;
@@ -588,7 +649,7 @@ article figcaption,
 
 /* ---------------------------------------------------------------- Footer */
 .site-footer {
-  margin-top: var(--s-7);
+  margin-top: 24px;
   background: #111111;
   color: #fff;
   border-top: none;
@@ -596,7 +657,7 @@ article figcaption,
 .footer-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--s-6) 1rem;
+  padding: var(--s-4) 1rem;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: var(--s-5);
