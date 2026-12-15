@@ -23,9 +23,9 @@ const countryShort = service.country.split('(')[0].trim();
 
 <article class="service-card" data-slug={service.slug} data-catalog={service.catalogFilter} data-access={service.accessFilter} data-name={service.name.toLowerCase()} style="--card-color: ${service.color}">
   <a href={`/services/${service.slug}/`} class="card-link" aria-label={`View details for ${service.name}`}>
-    <div class="banner" style={`--bg-grad: linear-gradient(135deg, ${service.color} 0%, #0d1526 135%)`}>
+    <div class:list={['banner', service.image && 'banner--has-image']} style={`--bg-grad: linear-gradient(135deg, ${service.color} 0%, #0d1526 135%)`}>
       {service.image && (
-        <img class="banner-img" src={service.image} alt={service.imageAlt ?? service.name} loading="lazy" decoding="async" width="600" height="300" />
+        <img class="banner-img" src={service.image} alt={service.imageAlt ?? service.name} loading="lazy" decoding="async" width="800" height="450" />
       )}
       <span class:list={['badge', isLibrary ? 'badge-library' : 'badge-cat']}>{catLabel}</span>
       <span class="badge badge-tested badge--right">100% Free</span>

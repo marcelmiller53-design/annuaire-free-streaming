@@ -85,7 +85,7 @@ export function getStaticPaths() {
 
     {service.image && (
       <figure class="service-figure">
-        <img src={service.image} alt={service.imageAlt} loading="lazy" decoding="async" />
+        <img src={service.image} alt={service.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
         {service.imageCredit && <figcaption>{service.imageCredit}</figcaption>}
       </figure>
     )}

@@ -67,6 +67,8 @@ const coreServices: Service[] = [
       'Checked from Poland: tubitv.com redirected to gdpr.tubi.tv, which states that Tubi is not available in Europe. The official home and help pages confirm a free, ad-supported catalogue with no credit card and no ad-free option. US playback and the exact ad load still need a hands-on test.',
     logo: '/images/brands/tubi.ico',
     logoAlt: 'Tubi logo',
+    image: '/images/services/tubi-cover.jpg',
+    imageAlt: 'Tubi free movies and TV catalogue cover with film posters',
     sources: [
       { label: 'Tubi official home page', url: 'https://tubitv.com/' },
       { label: 'Tubi Help Center: why does Tubi have ads?', url: 'https://tubitv.com/help-center' },
