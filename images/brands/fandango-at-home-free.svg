@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-fandango-at-home-free" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#15803d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#116631;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow-fandango-at-home-free" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="200" height="200" rx="32" fill="url(#grad-fandango-at-home-free)" filter="url(#shadow-fandango-at-home-free)"/>
+  <!-- Initial letter -->
+  <text x="100" y="110" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">F</text>
+  <!-- Symbolic icon -->
+  <g transform="translate(0, 22)"><rect x="84" y="86" width="32" height="28" rx="4" fill="none" stroke="white" stroke-width="5"/><path d="M86 90 L100 82 L114 90" stroke="white" stroke-width="5" fill="none"/></g>
+  <!-- Service name -->
+  <text x="100" y="186" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="0.95">Fandango at Home Free</text>
+</svg>
