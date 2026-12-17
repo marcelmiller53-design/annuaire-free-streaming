@@ -80,7 +80,7 @@ export function getStaticPaths() {
     </p>
 
     <div class="button-row">
-      <a class="button button-ghost" href={`mailto:hello@example.com?subject=${encodeURIComponent('Report a change: ' + service.name)}`}>Report a change</a>
+      <a class="button button-ghost" href={`mailto:${site.email}?subject=${encodeURIComponent('Report a change: ' + service.name)}`}>Report a change</a>
     </div>
 
     {service.image && (
