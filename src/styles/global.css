@@ -245,8 +245,19 @@ main > section {
   padding-block: 24px;
   padding-inline: 1rem;
 }
-main > section + main > section {
+main > section + section {
   margin-top: 0;
+  /* Pas de padding doublé entre deux sections consécutives : seul le padding bas de la première compte */
+  padding-top: 0;
+}
+/* Sauf après le hero image : l'image est en padding 0, la section suivante garde son padding haut */
+main > section.hero-image + section,
+main > section.full-width-section + section {
+  padding-top: 24px;
+}
+/* Dernier bloc d'une section suivie d'une autre section : sans marge basse, l'écart reste le padding de 24px */
+main > section:has(+ section) > :last-child {
+  margin-bottom: 0;
 }
 .section-title {
   font-size: 1.5rem;
@@ -307,6 +318,17 @@ main > section > h3 + * {
   margin: 24px auto 0;
   align-items: stretch;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Responsive : la grille se resserre au fur et à mesure que l'écran rétrécit */
+@media (max-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 460px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .banner { height: 170px; }
 }
 .service-card {
   background: var(--card);
@@ -719,4 +741,9 @@ article figcaption,
 }
 @media (max-width: 639px) {
   .footer-cols { grid-template-columns: 1fr; }
+}
+/* Vignettes et logos des cartes : tailles réduites sur mobile (placées ici pour surcharger les règles de base) */
+@media (max-width: 720px) {
+  .banner { height: 140px; }
+  .logo-tile--on-image { width: 48px; height: 48px; padding: 5px; bottom: 0.5rem; left: 0.5rem; }
 }
