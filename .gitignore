@@ -20,3 +20,4 @@ preview.log
 # OS
 .DS_Store
 Thumbs.db
+.wrangler/
