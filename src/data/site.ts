@@ -5,7 +5,7 @@ export const site = {
   shortName: 'Free Streaming',
   url: 'https://freemoviewebsiteslist.com',
   description:
-    'Independent directory of legal free movie and TV streaming services. Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive, YouTube Free Movies and more: official links only, every fiche tested and dated.',
+    'Directory of legal free movie and TV streaming services: Tubi, Pluto TV, Plex and more. Official links only, every fiche tested and dated.',
   author: 'Free Streaming',
   email: 'contact@freemoviewebsiteslist.com',
   twitter: '@freestreaming',

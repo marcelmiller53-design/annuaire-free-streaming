@@ -38,7 +38,7 @@ const imageUrl = ogImage ? new URL(ogImage, siteUrl).href : new URL(site.default
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content={noIndex ? 'noindex,nofollow' : 'index,follow'} />
-    <title>{title} | {siteName}</title>
+    <title>{title} | {site.shortName}</title>
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
