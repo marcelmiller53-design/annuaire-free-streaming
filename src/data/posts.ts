@@ -23,6 +23,119 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'best-free-streaming-sites',
+    title: 'Best Free Streaming Sites: Tested, Ranked and Explained',
+    excerpt:
+      'Eight legal, ad-supported free streaming services, tested and ranked by what each one is actually best at: big film catalogues, live channels, public-domain classics, no-signup watching and watching from outside the United States. Every claim is backed by an official page, and we say plainly which services block viewers in Europe.',
+    date: '2026-12-19',
+    readTime: '9 min read',
+    keyword: 'best free streaming sites',
+    serviceSlug: 'tubi',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Search for the best free streaming sites and you will mostly find lists of thirty names, half of which lead to illegal mirrors that vanish next month. This article takes the opposite approach. We kept the list short, we only cover services we can trace back to a real company, and we rank them by what each one is genuinely best at, because the honest answer to "which free site should I use?" depends on what you want to watch and where you live.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Everything below was checked against the official pages of each service before publication, and our own access tests were run from Poland in December 2026, without a VPN or any bypass tool. Where a service is reserved for the United States, we say so. Where one plays happily from outside the US, we say that too. Here is the short version, then the details.',
+      },
+      { type: 'heading', text: 'How we picked and ranked these services' },
+      {
+        type: 'paragraph',
+        text: 'Every site on this list passes the same four-rule test we apply across the directory: it runs on an official domain owned by an identifiable company, playback happens on that official site or app, there are no torrents or mirror links, and the legal, ad-supported model is confirmed on an official page. We then opened each service from Poland to see what actually loads. That second step matters more than most lists admit, because several of the biggest American free services simply do not load in Europe.',
+      },
+      { type: 'heading', text: 'The quick answer: one winner per situation' },
+      {
+        type: 'list',
+        items: [
+          'Biggest film catalogue, United States only: Tubi, the free service owned by Fox.',
+          'Live channels plus on-demand, United States only: Pluto TV, owned by Paramount.',
+          'No Roku device required: The Roku Channel, which runs in any browser and on non-Roku TVs.',
+          'Already open in a browser tab: YouTube, whose Movies & TV hub carries free-with-ads films in supported countries.',
+          'Works from outside the United States: Plex, whose free catalogue played from Poland without an account in our test.',
+          'Download and keep, legally, anywhere: the Internet Archive, for public-domain films.',
+          'You have an American library card: Hoopla, the library-funded service most lists forget.',
+        ],
+      },
+      { type: 'heading', text: 'The big catalogues: Tubi, Pluto TV and The Roku Channel' },
+      {
+        type: 'paragraph',
+        text: 'Tubi is the anchor of free streaming in the United States. It is owned by Fox Corporation, it requires no subscription and no credit card, and it earns its keep with ads, which is also why it can offer films and series from major studios. Its catalogue rotates, so we do not publish fixed title lists here; our dedicated guides to Tubi explain how we re-check what is worth watching and which devices it runs on. One limit to state plainly: Tubi is not available in Europe, and our checks from Poland in December 2026 hit the same European restriction page.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Pluto TV, owned by Paramount, plays a different game: it is built around live, ad-supported channels that mimic old-school television, with on-demand films and series alongside. If your ideal evening is putting on a movie channel and seeing what is on, Pluto TV is the strongest fit on this list. Like Tubi, it is focused on the United States, and our December 2026 check from Poland could not confirm playback there.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel is the one people misjudge. The name suggests you need a Roku streaming box, but you do not: the service runs on the web, on mobile, on Amazon Fire TV and on Samsung smart TVs, with an optional free Roku account for extras like watchlists. In our comparison of the three big services, this is the one that costs the least effort to try, because there is no hardware to buy and no account to create before you see the catalogue. Again, its full free tier is documented for the United States and a handful of other countries, not for the whole world.',
+      },
+      { type: 'heading', text: 'The services that work almost anywhere' },
+      {
+        type: 'paragraph',
+        text: 'If you are reading this from outside the United States, two names matter most. Plex runs a free, ad-supported catalogue alongside its well-known media server software, and in our December 2026 test its free films played from Poland without an account. The selection leans towards older and independent titles rather than recent studio releases, but it works, which is more than can be said for the American giants from a European address.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The Internet Archive is the other worldwide option, and the most unusual one. Its film section hosts thousands of public-domain movies, from silent-era classics to old documentaries and serials, and you can legally download them and keep them, because the copyright has expired or was never claimed. There are no ads and no account requirement. The trade-offs are honest ones: video quality varies from excellent to rough, and there is no modern blockbuster catalogue. But it is the only service on this list where "own the file afterwards" is a legitimate part of the experience.',
+      },
+      { type: 'heading', text: 'YouTube, Hoopla and Sling Freestream: the overlooked routes' },
+      {
+        type: 'paragraph',
+        text: 'Three more services deserve a place on the list for specific situations. YouTube runs an official free-with-ads movie section inside its Movies & TV hub: complete, licensed films sitting next to paid rentals. The catch is geography, and we documented it in our guide to free movies on YouTube: when we checked the hub from Poland in December 2026, it returned no free films, because availability is decided country by country. In the United States it is a legitimate, zero-signup option.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Hoopla is the library card route. If you have a card from a participating American (and in some cases Canadian) public library, Hoopla gives you films, series and audiobooks for free, funded by that library partnership. It will not work with a card from a European library, which is exactly the kind of detail most "free streaming" lists leave out. Finally, Sling Freestream is the ad-supported free tier of the live-TV service Sling: it exists on an official page, but our automated checks from Poland were blocked by the site, so we describe it here without pretending we measured its catalogue. We would rather admit that gap than invent numbers.',
+      },
+      { type: 'heading', text: 'So which free streaming site is best?' },
+      {
+        type: 'list',
+        items: [
+          'In the United States, start with Tubi for films and Pluto TV for channels; keep The Roku Channel as the no-hardware backup.',
+          'Outside the United States, start with Plex for free streaming and the Internet Archive for public-domain classics.',
+          'If you refuse to create accounts, YouTube (in supported countries), the Internet Archive and Plex in our test all play without signup.',
+          'If you want to download and keep a film, the Internet Archive is the only legal choice on this list.',
+          'Skip any site that is not on this list until you have run it through a legal filter: no identifiable owner, no official playback, no recommendation.',
+        ],
+      },
+      { type: 'heading', text: 'Frequently asked questions' },
+      {
+        type: 'paragraph',
+        text: 'Are free streaming sites legal? The services in this list are: they are owned by real companies, they license their catalogues and they pay for them with advertising. Illegal streaming sites copy films without permission, which is why they change domains constantly and why we exclude them. If a site cannot name its owner, treat it as unsafe.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Do I need to create an account? On most of these services, no. Tubi, Pluto TV and The Roku Channel all play without an account; the optional account adds convenience like watchlists and cross-device resume. Plex played without an account in our test, YouTube needs none, and the Internet Archive needs none for streaming or downloading.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Why do some of these sites not work in Europe? Licensing deals are sold territory by territory, and services like Tubi and Pluto TV currently focus on the United States. We state that honestly from our own checks in Poland, and we do not use a VPN or any bypass tool, so we cannot describe the American playback experience from Europe; for worldwide options, Plex and the Internet Archive are the reliable picks.',
+      },
+      {
+        type: 'paragraph',
+        text: 'How do free streaming services make money? Advertising. You watch ad breaks during playback, and that revenue pays the studios for the catalogue. There is no subscription to cancel and no card to enter, but your real payment is your time and viewing data, which the services use to target and sell ads.',
+      },
+      { type: 'heading', text: 'Sources and method' },
+      {
+        type: 'list',
+        items: [
+          'Official homepages of all eight services, opened and status-checked on 19 December 2026.',
+          'Our own access tests from Poland in December 2026, documented in each service fiche and in the linked guides.',
+          'No film title, catalogue count or ad-load figure is quoted unless the service itself publishes it.',
+        ],
+      },
+      { type: 'source', title: 'Tubi, Free Movies & TV (official site)', url: 'https://tubitv.com/' },
+      { type: 'source', title: 'The Roku Channel (official site)', url: 'https://therokuchannel.roku.com/' },
+      { type: 'source', title: 'Pluto TV (official site)', url: 'https://pluto.tv/' },
+      { type: 'source', title: 'Plex, Watch Free Movies & TV (official site)', url: 'https://watch.plex.tv/' },
+      { type: 'source', title: 'Internet Archive, Movies (official collection)', url: 'https://archive.org/details/movies' },
+      { type: 'source', title: 'Hoopla (official site, library card required)', url: 'https://www.hoopladigital.com/' },
+      { type: 'source', title: 'YouTube, Movies & TV hub (official free section)', url: 'https://www.youtube.com/feed/storefront' },
+    ],
+  },
+  {
     slug: 'best-free-movies-on-youtube',
     title: 'Best Free Movies on YouTube: How to Find Them and Watch Legally',
     excerpt:

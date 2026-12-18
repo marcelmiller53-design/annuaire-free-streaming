@@ -13,6 +13,14 @@ export type BlogImage = {
 };
 
 export const blogImages: Record<string, BlogImage> = {
+  'best-free-streaming-sites': {
+    src: '/images/blog/best-free-streaming-sites.jpg',
+    alt: 'Person watching TV in a living room while holding a remote control',
+    credit: 'Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Person_watches_TV_while_holding_a_remote_control.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
   'best-movies-on-tubi': {
     src: '/images/blog/best-movies-on-tubi.jpg',
     alt: 'Family watching television together on a sofa at home',
