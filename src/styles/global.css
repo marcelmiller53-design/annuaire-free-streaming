@@ -80,16 +80,16 @@ html, body {
   font-weight: 800;
 }
 
-/* Image de fond du hero : pleine largeur, bannière 1920 x 800 px */
+/* Image du hero : pleine largeur, ratio naturel de l'image conserve, 100 % visible (aucun rognage) */
 .hero-image img {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 1920 / 800;
   margin: 0 auto;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
+  border-radius: 12px;
 }
 
 /* Hero sur mobile : titre réduit pour rester dans l'image (5 lignes vers 390px) */
