@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const questions = [
+  {
+    id: 'q1',
+    text: 'Demande-t-elle une carte bancaire avant de pouvoir regarder ?',
+    hint: 'Un service gratuit légal ne demande jamais de carte bancaire pour l’accès gratuit.',
+  },
+  {
+    id: 'q2',
+    text: 'Faut-il créer un compte pour regarder ?',
+    hint: 'L’inscription optionnelle (liste de lecture) est acceptable ; le compte obligatoire l’est moins.',
+  },
+  {
+    id: 'q3',
+    text: 'Le nom de domaine est-il inconnu ou différent du service officiel ?',
+    hint: 'Méfiez-vous des sous-domaines exotiques et des miroirs qui copient une marque connue.',
+  },
+  {
+    id: 'q4',
+    text: 'Demande-t-elle d’installer un lecteur, un codec, une extension ou un VPN ?',
+    hint: 'Un service de streaming légal fonctionne dans le navigateur ou via son application officielle.',
+  },
+  {
+    id: 'q5',
+    text: 'Propose-t-elle des films sortis tout récemment au cinéma, gratuitement ?',
+    hint: 'Les films encore en salle ne sont pas proposés gratuitement et légalement sur des sites inconnus.',
+  },
+  {
+    id: 'q6',
+    text: 'Le site est-il envahi de pop-ups, de fausses boutons « Lecture » et de redirections publicitaires ?',
+    hint: 'Une régie publicitaire agressive est le signe d’un modèle illégal ou peu recommandable.',
+  },
+  {
+    id: 'q7',
+    text: 'Demande-t-elle une adresse e-mail ou un compte jetable pour accéder au catalogue ?',
+    hint: 'Le catalogue d’un service légal est consultable sans donner d’adresse e-mail.',
+  },
+  {
+    id: 'q8',
+    text: 'Propose-t-elle de télécharger des films protégés par le droit d’auteur ?',
+    hint: 'Le téléchargement de films sous copyright depuis un site non officiel est illégal.',
+  },
+];
+
+function verdict(yesCount: number) {
+  if (yesCount <= 1) return { label: 'Probablement légal et sûr', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea' };
+  if (yesCount <= 3) return { label: 'À vérifier avec précaution', tone: 'warn', color: '#9a6200', bg: '#fff4e5' };
+  return { label: 'Probablement illégal ou risqué', tone: 'bad', color: '#b00020', bg: '#fdecea' };
+}
+---
+
+<BaseLayout
+  title="Is this streaming site legal? — free checker"
+  description="Outil gratuit pour évaluer si un site de streaming est légal et sûr. Huit questions, verdict immédiat, code à intégrer sur votre blog avec lien d’attribution."
+  canonical="/legal-checker/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Legal checker',
+      'item': `${site.url}/legal-checker/`,
+    }],
+  })} />
+
+  <section class="wrap">
+    <h1>Ce site de streaming est-il légal ?</h1>
+    <p>Outil gratuit pour évaluer un site de streaming avant de l’utiliser. Répondez aux huit questions ci-dessous : vous obtenez un verdict immédiat et une note expliquant pourquoi. Aucune donnée n’est envoyée à un serveur — tout se passe dans votre navigateur.</p>
+
+    <div id="quiz" style="max-width:720px;">
+      <form id="checkerForm" style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;">
+        {questions.map((q) => (
+          <fieldset style="border:none;padding:0;margin:0 0 16px 0;">
+            <legend style="font-weight:700;font-size:1rem;color:var(--text);margin-bottom:8px;display:block;">{q.text}</legend>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px 0;">{q.hint}</p>
+            <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px 0;cursor:pointer;">
+              <input type="radio" name={q.id} value="1" /> Oui
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px 0;cursor:pointer;">
+              <input type="radio" name={q.id} value="0" /> Non
+            </label>
+          </fieldset>
+        ))}
+        <button type="submit" class="btn" id="submitBtn" style="height:48px;">Obtenir le verdict</button>
+      </form>
+    </div>
+
+    <div id="result" style="max-width:720px;display:none;margin-top:20px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;">
+      <h2 id="resultTitle" style="margin-top:0;font-size:1.25rem;"></h2>
+      <p id="resultText" style="font-size:1rem;line-height:1.7;"></p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:14px;">
+        Ce verdict est une aide à l’évaluation, pas un jugement juridique. En cas de doute, préférez les services officiels répertoriés dans l’annuaire.
+      </p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="shareBtn" class="btn--ghost" style="height:40px;">Copier le lien du résultat</button>
+        <button id="embedBtn" class="btn--ghost" style="height:40px;">Code à intégrer (iframe)</button>
+      </div>
+      <div id="embedBox" style="margin-top:12px;display:none;">
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Code d’intégration sur un blog</label>
+        <textarea id="embedCode" rows="4" style="width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;padding:10px;border:1px solid var(--line);border-radius:8px;" readonly></textarea>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Chaque blog qui embarque cet outil crée un lien vers FreeMovieWebsitesList.com via la mention d’attribution incluse.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const qs = [
+        'q1','q2','q3','q4','q5','q6','q7','q8'
+      ];
+      const form = document.getElementById('checkerform');
+      const quiz = document.getElementById('quiz');
+      const result = document.getElementById('result');
+      const resultTitle = document.getElementById('resulttitle');
+      const resultText = document.getElementById('resulttext');
+      const shareBtn = document.getElementById('sharebtn');
+      const embedBtn = document.getElementById('embedbtn');
+      const embedBox = document.getElementById('embedbox');
+      const embedCode = document.getElementById('embedcode');
+      const submitBtn = document.getElementById('submitbtn');
+
+      const verdicts = [
+        { label: 'Probablement légal et sûr', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea', text: 'Ce site coche presque toutes les cases d’un service légal : pas de carte bancaire, pas de domaine exotique, pas de téléchargement illégal. Restez vigilant sur les publicités, mais le profil est rassurant.' },
+        { label: 'À vérifier avec précaution', tone: 'warn', color: '#9a6200', bg: '#fff4e5', text: 'Quelques signaux d’alerte apparaissent. Cela peut rester un service légal (compte obligatoire, publicités), mais vérifiez que c’est bien le domaine officiel et n’installez aucun lecteur ou extension tiers.' },
+        { label: 'Probablement illégal ou risqué', tone: 'bad', color: '#b00020', bg: '#fdecea', text: 'Plusieurs signaux forts pointent vers un site non officiel : carte bancaire demandée, contenu récent gratuit, pop-ups agressifs ou téléchargement de films protégés. Évitez d’y saisir vos données personnelles ou bancaires.' },
+      ];
+
+      function yesCount() {
+        let n = 0;
+        for (const id of qs) {
+          const el = form.elements[id];
+          if (el && el.value === '1') n++;
+        }
+        return n;
+      }
+
+      function buildAnswersString() {
+        return qs.map((id) => {
+          const el = form.elements[id];
+          return el ? el.value : '0';
+        }).join('');
+      }
+
+      function showResult() {
+        const n = yesCount();
+        const v = verdicts[Math.min(n, 3) === 3 ? 2 : n <= 1 ? 0 : 1];
+        resultTitle.innerHTML = '<span style="display:inline-block;padding:4px 10px;border-radius:10px;background:' + v.bg + ';color:' + v.color + ';font-weight:700;font-size:0.8rem;margin-right:8px;">' + v.label + '</span> ' + (n) + ' réponse' + (n > 1 ? 's' : '') + ' « Oui » sur 8.';
+        resultText.textContent = v.text;
+        const params = new URLSearchParams();
+        params.set('ans', buildAnswersString());
+        const resultUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+        quiz.style.display = 'none';
+        result.style.display = '';
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        shareBtn.onclick = () => {
+          navigator.clipboard.writeText(resultUrl).then(() => {
+            const old = shareBtn.textContent;
+            shareBtn.textContent = 'Lien copié !';
+            setTimeout(() => { shareBtn.textContent = old; }, 1400);
+          });
+        };
+        embedBtn.onclick = () => {
+          const open = embedBox.style.display === '';
+          embedBox.style.display = open ? 'none' : '';
+          embedBtn.textContent = open ? 'Code à intégrer (iframe)' : 'Masquer le code';
+          if (!open) {
+            const iframeSrc = window.location.origin + window.location.pathname + '?embed=1';
+            embedCode.value = '&lt;iframe src="' + iframeSrc + '" style="width:100%;height:700px;border:none;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;\n&lt;p&gt;&lt;small&gt;Outil par &lt;a href="https://freemoviewebsiteslist.com/"&gt;FreeMovieWebsitesList.com&lt;/a&gt; — annuaire de 116 services de streaming légaux et gratuits.&lt;/small&gt;&lt;/p&gt;';
+          }
+        };
+      }
+
+      // Reconstituer le résultat depuis l'URL si présent
+      const params = new URLSearchParams(window.location.search);
+      const ans = params.get('ans');
+      const embed = params.get('embed');
+      if (ans && ans.length === 8 && !embed) {
+        for (let i = 0; i < 8; i++) {
+          const el = form.elements['q' + (i + 1)];
+          if (el) el.value = ans[i];
+        }
+        form.dispatchEvent(new Event('submit'));
+      } else if (embed) {
+        // mode embarqué : simplifier l'affichage
+        document.querySelector('header')?.style.setProperty('display', 'none');
+        document.querySelector('footer')?.style.setProperty('display', 'none');
+        const h1 = document.querySelector('h1');
+        if (h1) h1.style.textAlign = 'center';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let allFilled = true;
+        for (const id of qs) {
+          if (!form.elements[id] || !form.elements[id].value) { allFilled = false; break; }
+        }
+        if (!allFilled) {
+          submitBtn.textContent = 'Répondez à toutes les questions';
+          setTimeout(() => { submitBtn.textContent = 'Obtenir le verdict'; }, 1200);
+          return;
+        }
+        showResult();
+      });
+    })();
+  </script>
+
+  <style>
+    #quiz fieldset legend { margin-bottom: 10px; }
+    #result h2 { font-size: 1.25rem; margin-top: 0; }
+    textarea { resize: vertical; }
+  </style>
+</BaseLayout>

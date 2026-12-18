@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import barometre from '../../research/barometre-2026-12-18/raw.json';
+
+const services: any[] = barometre.services;
+const generatedAt = barometre.generatedAt;
+
+const reachable = services.filter((s) => s.crawl.httpStatus >= 200 && s.crawl.httpStatus < 300 && s.crawl.bodyBytes > 0).length;
+const blocked = services.filter((s) => s.crawl.httpStatus === 403 || s.crawl.httpStatus === 452 || s.crawl.challenge).length;
+const withAdTech = services.filter((s) => s.crawl.adTech && s.crawl.adTech.length > 0).length;
+const withAnalytics = services.filter((s) => s.crawl.analytics && s.crawl.analytics.length > 0).length;
+const withConsent = services.filter((s) => s.crawl.consent && s.crawl.consent.length > 0).length;
+const withVideo = services.filter((s) => s.crawl.video && s.crawl.video.length > 0).length;
+const creditCard = services.filter((s) => s.crawl.text && s.crawl.text.creditCard > 0).length;
+const freeTrial = services.filter((s) => s.crawl.text && s.crawl.text.freeTrial > 0).length;
+const adFree = services.filter((s) => s.crawl.text && s.crawl.text.adFree > 0).length;
+
+const accessLabel: Record<string, string> = {
+  'no-account': 'Aucun compte',
+  'free-account': 'Compte gratuit',
+  'library-card': 'Carte de bibliothèque',
+  'to-check': 'À vérifier',
+};
+const adsLabel: Record<string, string> = {
+  'with-ads': 'Avec publicités',
+  'none-expected': 'Sans pub attendue',
+  'to-check': 'À vérifier',
+};
+const statusLabel: Record<string, string> = {
+  tested: 'Testé',
+  partial: 'Partiel',
+  blocked: 'Bloqué',
+};
+const statusTone: Record<string, string> = {
+  tested: 'tested',
+  partial: 'partial',
+  blocked: 'blocked',
+};
+
+function vendorList(arr: any[]): string {
+  return (arr || []).map((v) => v.label).join(', ');
+}
+
+function countTotal(arr: any[]): number {
+  return (arr || []).reduce((sum, v) => sum + (v.count || 0), 0);
+}
+---
+
+<BaseLayout
+  title="Free streaming barometer — 116 services tested"
+  description="Baromètre des 116 services de streaming gratuits et légaux : publicité, traceurs, inscription, carte bancaire, disponibilité. Méthodologie datée et CSV téléchargeable."
+  canonical="/barometre/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Barometer',
+      'item': `${site.url}/barometre/`,
+    }],
+  })} />
+
+  <section class="wrap">
+    <h1>Free streaming barometer</h1>
+    <p>Résultats du relevé technique des <strong>{services.length} services</strong> de l'annuaire, effectué le {new Date(generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} depuis l'Europe, sans compte, sans carte bancaire et sans contournement de géoblocage. Ce baromètre mesure l'<strong>empreinte technique</strong> des pages d'accueil (publicité, traceurs, lecteurs), pas le nombre de publicités vues à l'écran ni la lecture vidéo.</p>
+
+    <div class="stat-cards" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin:24px 0;">
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Services dans l'annuaire</div>
+        <div style="font-size:1.5rem;font-weight:700;">{services.length}</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Pages d'accueil analysables</div>
+        <div style="font-size:1.5rem;font-weight:700;">{reachable}</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Bloqués ou erreur (depuis l'Europe)</div>
+        <div style="font-size:1.5rem;font-weight:700;">{blocked}</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Avec une tech publicitaire détectée</div>
+        <div style="font-size:1.5rem;font-weight:700;">{withAdTech}</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Mention carte bancaire</div>
+        <div style="font-size:1.5rem;font-weight:700;">{creditCard}</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
+        <div class="t-label">Avec un lecteur vidéo identifiable</div>
+        <div style="font-size:1.5rem;font-weight:700;">{withVideo}</div>
+      </div>
+    </div>
+
+    <div class="filters" style="margin:24px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <label style="font-weight:600;color:var(--muted);font-size:0.9rem;">Filtrer :</label>
+      <input type="text" id="q" placeholder="Rechercher un service…" style="height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:200px;"/>
+      <select id="fStatus" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Tous les statuts</option><option value="tested">Testé</option><option value="partial">Partiel</option><option value="blocked">Bloqué</option></select>
+      <select id="fAccess" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Accès</option><option value="no-account">Aucun compte</option><option value="free-account">Compte gratuit</option><option value="library-card">Carte de bibliothèque</option><option value="to-check">À vérifier</option></select>
+      <select id="fAds" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Modèle pub</option><option value="with-ads">Avec publicités</option><option value="none-expected">Sans pub attendue</option><option value="to-check">À vérifier</option></select>
+      <button id="csvBtn" class="btn" style="height:40px;padding:0 16px;">Télécharger le CSV</button>
+    </div>
+
+    <div class="table-wrap" style="overflow:auto;margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);">
+      <table id="baroTable" style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+        <thead>
+          <tr style="background:var(--bg-soft);text-align:left;">
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Service</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Pays</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Modèle</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Accès</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Publicité</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Statut</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Géo (depuis l'Europe)</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Scripts</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Tech pub</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Traceurs / consentement</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Lecteur vidéo</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Carte bancaire</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Essai gratuit</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Sans pub</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => {
+            const c = s.crawl;
+            const geo = c.redirected ? (c.finalUrl || '') : '—';
+            const tone = statusTone[s.statusTone || 'tested'] || 'tested';
+            return (
+              <tr data-status={s.statusTone} data-access={s.accessFilter} data-ads={s.adsFilter}>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">
+                  <a href={s.officialUrl} target="_blank" rel="noopener" style="font-weight:600;color:var(--brand);">{s.name}</a>
+                  {s.crawl.challenge ? <span style="color:#b00020;font-size:0.75rem;margin-left:6px;">Anti-bot</span> : null}
+                </td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{s.country}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{s.model}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{accessLabel[s.accessFilter] || s.accessFilter}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{adsLabel[s.adsFilter] || s.adsFilter}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);"><span style="display:inline-block;padding:2px 8px;border-radius:10px;background:{tone === 'blocked' ? '#fdecea' : tone === 'partial' ? '#fff4e5' : '#e8f5ea'};color:{tone === 'blocked' ? '#b00020' : tone === 'partial' ? '#9a6200' : '#1e7a3c'};font-size:0.75rem;font-weight:600;">{statusLabel[s.statusTone] || s.statusTone}</span></td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{c.redirected ? 'Redirigé' : 'Non'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{c.scriptsTotal ?? 0}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.adTech) || '—'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.analytics) || '—'} {vendorList(c.consent) ? '· ' + vendorList(c.consent) : ''}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.video) || '—'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.creditCard > 0) ? 'Oui' : 'Non'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.freeTrial > 0) ? 'Oui' : 'Non'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.adFree > 0) ? 'Oui' : 'Non'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p id="count" style="padding:8px 12px;color:var(--muted);font-size:0.85rem;text-align:right;">{services.length} services affichés</p>
+    </div>
+
+    <div style="margin:40px 0;">
+      <h2>Comment lire ce tableau</h2>
+      <ul style="line-height:1.8;">
+        <li><strong>Statut :</strong> « Testé » = page d'accueil lisible et analysable. « Partiel » = page vide ou erreur partielle. « Bloqué » = 403/452/CAPTCHA depuis l'Europe, le service n'a pas pu être analysé.</li>
+        <li><strong>Géo :</strong> « Redirigé » signifie que le service a renvoyé vers une page internationale ou de blocage géographique depuis notre connexion européenne (ex. Tubi vers gdpr.tubi.tv, Pluto TV vers /intl/). Cela ne préjuge pas de l'accès depuis les États-Unis.</li>
+        <li><strong>Tech pub :</strong> régies et enchères détectées dans le code source de la page d'accueil (DoubleClick, AdSense, Prebid, Amazon Ads…). Un service sans ligne ici peut charger sa régie plus tard ou bloquer son catalogue aux visiteurs européens.</li>
+        <li><strong>Traceurs / consentement :</strong> outils de mesure d'audience et plateformes de consentement cookies détectés dans le code.</li>
+        <li><strong>Carte bancaire / essai gratuit / sans pub :</strong> mentions relevées dans le texte visible de la page d'accueil. Ce sont des indices, pas une preuve des conditions réelles après connexion.</li>
+      </ul>
+    </div>
+
+    <h2>Méthodologie</h2>
+    <p>Chaque service a été crawlé une fois, le {new Date(generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}, avec le robot identifié <code>FreeMovieWebsitesListBot/1.0</code>. Nous lisons uniquement la page d'accueil publique : aucun compte créé, aucune carte bancaire saisie, aucun VPN ou proxy pour contourner un blocage, aucun contournement de CAPTCHA. Les 8 services non analysables sont signalés comme tels, jamais remplacés par une estimation. Une seule passe, à une date donnée : une page peut changer le lendemain. Les détections reposent sur des noms de domaines et chaînes connus ; une régie maison ou non référencée échappe au comptage.</p>
+    <p>Source brute et script réexécutable : <code>research/barometre-2026-12-18/</code> dans le dépôt du site.</p>
+
+    <div style="margin-top:24px;">
+      <a href="/barometre/barometre-2026-12-18.csv" class="btn" style="height:44px;">Télécharger le tableau complet (CSV)</a>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('#barotable tbody tr'));
+      const countEl = document.getElementById('count');
+      const filters = { q: document.getElementById('q'), status: document.getElementById('fstatus'), access: document.getElementById('faccess'), ads: document.getElementById('fads') };
+      function render() {
+        const q = filters.q.value.toLowerCase();
+        const st = filters.status.value;
+        const ac = filters.access.value;
+        const ad = filters.ads.value;
+        let n = 0;
+        for (const tr of rows) {
+          const text = tr.innerText.toLowerCase();
+          const ok = (!q || text.includes(q)) && (!st || tr.dataset.status === st) && (!ac || tr.dataset.access === ac) && (!ad || tr.dataset.ads === ad);
+          tr.style.display = ok ? '' : 'none';
+          if (ok) n++;
+        }
+        countEl.textContent = n + ' services affichés';
+      }
+      for (const key in filters) filters[key].addEventListener('input', render);
+      document.getElementById('csvbtn').addEventListener('click', function () {
+        const link = document.createElement('a');
+        link.href = '/barometre/barometre-2026-12-18.csv';
+        link.download = 'barometre-streaming-2026-12-18.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    })();
+  </script>
+
+  <style>
+    .stat-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--bg-soft); }
+    .stat-card .t-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .table-wrap { overflow: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table-wrap th { background: var(--bg-soft); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 600; white-space: nowrap; }
+    .table-wrap td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  </style>
+</BaseLayout>
