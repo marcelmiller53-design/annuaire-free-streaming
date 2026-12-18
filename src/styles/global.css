@@ -80,13 +80,13 @@ html, body {
   font-weight: 800;
 }
 
-/* Image de fond du hero : pleine largeur, hauteur proportionnelle 1920 x 800 px */
+/* Image de fond du hero : pleine largeur, bannière 1920 x 600 px */
 .hero-image img {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 1920 / 800;
+  aspect-ratio: 1920 / 600;
   margin: 0 auto;
   object-fit: cover;
   object-position: center center;
@@ -94,6 +94,10 @@ html, body {
 
 /* Hero sur mobile : titre réduit pour rester dans l'image (5 lignes vers 390px) */
 @media (max-width: 720px) {
+  .hero-image img {
+    /* bannière plus haute sur petit écran pour que le titre tienne dedans */
+    aspect-ratio: 1920 / 800;
+  }
   .hero-image h1 {
     font-size: clamp(1.15rem, 5.5vw, 1.6rem);
     line-height: 1.25;
