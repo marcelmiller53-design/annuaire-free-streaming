@@ -17,20 +17,20 @@ const freeTrial = services.filter((s) => s.crawl.text && s.crawl.text.freeTrial 
 const adFree = services.filter((s) => s.crawl.text && s.crawl.text.adFree > 0).length;
 
 const accessLabel: Record<string, string> = {
-  'no-account': 'Aucun compte',
-  'free-account': 'Compte gratuit',
-  'library-card': 'Carte de bibliothèque',
-  'to-check': 'À vérifier',
+  'no-account': 'No account',
+  'free-account': 'Free account',
+  'library-card': 'Library card',
+  'to-check': 'To check',
 };
 const adsLabel: Record<string, string> = {
-  'with-ads': 'Avec publicités',
-  'none-expected': 'Sans pub attendue',
-  'to-check': 'À vérifier',
+  'with-ads': 'With ads',
+  'none-expected': 'Ad-free expected',
+  'to-check': 'To check',
 };
 const statusLabel: Record<string, string> = {
-  tested: 'Testé',
-  partial: 'Partiel',
-  blocked: 'Bloqué',
+  tested: 'Tested',
+  partial: 'Partial',
+  blocked: 'Blocked',
 };
 const statusTone: Record<string, string> = {
   tested: 'tested',
@@ -49,7 +49,7 @@ function countTotal(arr: any[]): number {
 
 <BaseLayout
   title="Free streaming barometer — 116 services tested"
-  description="Baromètre des 116 services de streaming gratuits et légaux : publicité, traceurs, inscription, carte bancaire, disponibilité. Méthodologie datée et CSV téléchargeable."
+  description="Barometer of the 116 free and legal streaming services: advertising, trackers, sign-up, credit card, availability. Dated methodology and downloadable CSV."
   canonical="/barometre/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
@@ -71,42 +71,42 @@ function countTotal(arr: any[]): number {
 
   <section class="wrap">
     <h1>Free streaming barometer</h1>
-    <p>Résultats du relevé technique des <strong>{services.length} services</strong> de l'annuaire, effectué le {new Date(generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} depuis l'Europe, sans compte, sans carte bancaire et sans contournement de géoblocage. Ce baromètre mesure l'<strong>empreinte technique</strong> des pages d'accueil (publicité, traceurs, lecteurs), pas le nombre de publicités vues à l'écran ni la lecture vidéo.</p>
+    <p>Results of the technical survey of the directory's <strong>{services.length} services</strong>, carried out on {new Date(generatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })} from Europe, with no account, no credit card and no geo-blocking workaround. This barometer measures the <strong>technical footprint</strong> of homepages (advertising, trackers, players), not the number of ads watched on screen or video playback.</p>
 
     <div class="stat-cards" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin:24px 0;">
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Services dans l'annuaire</div>
+        <div class="t-label">Services in the directory</div>
         <div style="font-size:1.5rem;font-weight:700;">{services.length}</div>
       </div>
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Pages d'accueil analysables</div>
+        <div class="t-label">Homepages analysable</div>
         <div style="font-size:1.5rem;font-weight:700;">{reachable}</div>
       </div>
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Bloqués ou erreur (depuis l'Europe)</div>
+        <div class="t-label">Blocked or error (from Europe)</div>
         <div style="font-size:1.5rem;font-weight:700;">{blocked}</div>
       </div>
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Avec une tech publicitaire détectée</div>
+        <div class="t-label">With ad tech detected</div>
         <div style="font-size:1.5rem;font-weight:700;">{withAdTech}</div>
       </div>
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Mention carte bancaire</div>
+        <div class="t-label">Credit card mentioned</div>
         <div style="font-size:1.5rem;font-weight:700;">{creditCard}</div>
       </div>
       <div class="stat-card" style="background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;">
-        <div class="t-label">Avec un lecteur vidéo identifiable</div>
+        <div class="t-label">With an identifiable video player</div>
         <div style="font-size:1.5rem;font-weight:700;">{withVideo}</div>
       </div>
     </div>
 
     <div class="filters" style="margin:24px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-      <label style="font-weight:600;color:var(--muted);font-size:0.9rem;">Filtrer :</label>
-      <input type="text" id="q" placeholder="Rechercher un service…" style="height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:200px;"/>
-      <select id="fStatus" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Tous les statuts</option><option value="tested">Testé</option><option value="partial">Partiel</option><option value="blocked">Bloqué</option></select>
-      <select id="fAccess" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Accès</option><option value="no-account">Aucun compte</option><option value="free-account">Compte gratuit</option><option value="library-card">Carte de bibliothèque</option><option value="to-check">À vérifier</option></select>
-      <select id="fAds" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Modèle pub</option><option value="with-ads">Avec publicités</option><option value="none-expected">Sans pub attendue</option><option value="to-check">À vérifier</option></select>
-      <button id="csvBtn" class="btn" style="height:40px;padding:0 16px;">Télécharger le CSV</button>
+      <label style="font-weight:600;color:var(--muted);font-size:0.9rem;">Filter:</label>
+      <input type="text" id="q" placeholder="Search a service…" style="height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:200px;"/>
+      <select id="fStatus" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">All statuses</option><option value="tested">Tested</option><option value="partial">Partial</option><option value="blocked">Blocked</option></select>
+      <select id="fAccess" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Access</option><option value="no-account">No account</option><option value="free-account">Free account</option><option value="library-card">Library card</option><option value="to-check">To check</option></select>
+      <select id="fAds" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);"><option value="">Ad model</option><option value="with-ads">With ads</option><option value="none-expected">Ad-free expected</option><option value="to-check">To check</option></select>
+      <button id="csvBtn" class="btn" style="height:40px;padding:0 16px;">Download CSV</button>
     </div>
 
     <div class="table-wrap" style="overflow:auto;margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);">
@@ -114,19 +114,19 @@ function countTotal(arr: any[]): number {
         <thead>
           <tr style="background:var(--bg-soft);text-align:left;">
             <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Service</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Pays</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Modèle</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Accès</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Publicité</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Statut</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Géo (depuis l'Europe)</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Country</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Model</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Access</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Advertising</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Status</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Geo (from Europe)</th>
             <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Scripts</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Tech pub</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Traceurs / consentement</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Lecteur vidéo</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Carte bancaire</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Essai gratuit</th>
-            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Sans pub</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Ad tech</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Trackers / consent</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Video player</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Credit card</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Free trial</th>
+            <th style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;">Ad-free</th>
           </tr>
         </thead>
         <tbody>
@@ -145,39 +145,39 @@ function countTotal(arr: any[]): number {
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{accessLabel[s.accessFilter] || s.accessFilter}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{adsLabel[s.adsFilter] || s.adsFilter}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);"><span style="display:inline-block;padding:2px 8px;border-radius:10px;background:{tone === 'blocked' ? '#fdecea' : tone === 'partial' ? '#fff4e5' : '#e8f5ea'};color:{tone === 'blocked' ? '#b00020' : tone === 'partial' ? '#9a6200' : '#1e7a3c'};font-size:0.75rem;font-weight:600;">{statusLabel[s.statusTone] || s.statusTone}</span></td>
-                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{c.redirected ? 'Redirigé' : 'Non'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{c.redirected ? 'Redirected' : 'No'}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);">{c.scriptsTotal ?? 0}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.adTech) || '—'}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.analytics) || '—'} {vendorList(c.consent) ? '· ' + vendorList(c.consent) : ''}</td>
                 <td style="padding:8px 12px;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--muted);">{vendorList(c.video) || '—'}</td>
-                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.creditCard > 0) ? 'Oui' : 'Non'}</td>
-                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.freeTrial > 0) ? 'Oui' : 'Non'}</td>
-                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.adFree > 0) ? 'Oui' : 'Non'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.creditCard > 0) ? 'Yes' : 'No'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.freeTrial > 0) ? 'Yes' : 'No'}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--line);text-align:center;">{(c.text && c.text.adFree > 0) ? 'Yes' : 'No'}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <p id="count" style="padding:8px 12px;color:var(--muted);font-size:0.85rem;text-align:right;">{services.length} services affichés</p>
+      <p id="count" style="padding:8px 12px;color:var(--muted);font-size:0.85rem;text-align:right;">{services.length} services shown</p>
     </div>
 
     <div style="margin:40px 0;">
-      <h2>Comment lire ce tableau</h2>
+      <h2>How to read this table</h2>
       <ul style="line-height:1.8;">
-        <li><strong>Statut :</strong> « Testé » = page d'accueil lisible et analysable. « Partiel » = page vide ou erreur partielle. « Bloqué » = 403/452/CAPTCHA depuis l'Europe, le service n'a pas pu être analysé.</li>
-        <li><strong>Géo :</strong> « Redirigé » signifie que le service a renvoyé vers une page internationale ou de blocage géographique depuis notre connexion européenne (ex. Tubi vers gdpr.tubi.tv, Pluto TV vers /intl/). Cela ne préjuge pas de l'accès depuis les États-Unis.</li>
-        <li><strong>Tech pub :</strong> régies et enchères détectées dans le code source de la page d'accueil (DoubleClick, AdSense, Prebid, Amazon Ads…). Un service sans ligne ici peut charger sa régie plus tard ou bloquer son catalogue aux visiteurs européens.</li>
-        <li><strong>Traceurs / consentement :</strong> outils de mesure d'audience et plateformes de consentement cookies détectés dans le code.</li>
-        <li><strong>Carte bancaire / essai gratuit / sans pub :</strong> mentions relevées dans le texte visible de la page d'accueil. Ce sont des indices, pas une preuve des conditions réelles après connexion.</li>
+        <li><strong>Status:</strong> "Tested" = homepage readable and analysable. "Partial" = empty page or partial error. "Blocked" = 403/452/CAPTCHA from Europe, the service could not be analysed.</li>
+        <li><strong>Geo:</strong> "Redirected" means the service redirected to an international or geo-blocking page from our European connection (e.g. Tubi to gdpr.tubi.tv, Pluto TV to /intl/). It does not predict access from the United States.</li>
+        <li><strong>Ad tech:</strong> ad exchanges and auctions detected in the homepage source code (DoubleClick, AdSense, Prebid, Amazon Ads…). A service with no entry here may load its ad stack later or block its catalogue from European visitors.</li>
+        <li><strong>Trackers / consent:</strong> analytics tools and cookie consent platforms detected in the code.</li>
+        <li><strong>Credit card / free trial / ad-free:</strong> mentions found in the visible text of the homepage. These are hints, not proof of the actual terms after sign-in.</li>
       </ul>
     </div>
 
-    <h2>Méthodologie</h2>
-    <p>Chaque service a été crawlé une fois, le {new Date(generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}, avec le robot identifié <code>FreeMovieWebsitesListBot/1.0</code>. Nous lisons uniquement la page d'accueil publique : aucun compte créé, aucune carte bancaire saisie, aucun VPN ou proxy pour contourner un blocage, aucun contournement de CAPTCHA. Les 8 services non analysables sont signalés comme tels, jamais remplacés par une estimation. Une seule passe, à une date donnée : une page peut changer le lendemain. Les détections reposent sur des noms de domaines et chaînes connus ; une régie maison ou non référencée échappe au comptage.</p>
-    <p>Source brute et script réexécutable : <code>research/barometre-2026-12-18/</code> dans le dépôt du site.</p>
+    <h2>Methodology</h2>
+    <p>Each service was crawled once, on {new Date(generatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}, with the identified robot <code>FreeMovieWebsitesListBot/1.0</code>. We read only the public homepage: no account created, no credit card entered, no VPN or proxy to bypass a block, no CAPTCHA bypass. The 8 services that could not be analysed are reported as such, never replaced by an estimate. A single pass, on a single date: a page can change the next day. Detections rely on known domain names and strings; a homegrown or unlisted ad stack escapes the count.</p>
+    <p>Raw data and re-runnable script: <code>research/barometre-2026-12-18/</code> in the site repository.</p>
 
     <div style="margin-top:24px;">
-      <a href="/barometre/barometre-2026-12-18.csv" class="btn" style="height:44px;">Télécharger le tableau complet (CSV)</a>
+      <a href="/barometre/barometre-2026-12-18.csv" class="btn" style="height:44px;">Download the full table (CSV)</a>
     </div>
   </section>
 
@@ -198,7 +198,7 @@ function countTotal(arr: any[]): number {
           tr.style.display = ok ? '' : 'none';
           if (ok) n++;
         }
-        countEl.textContent = n + ' services affichés';
+        countEl.textContent = n + ' services shown';
       }
       for (const key in filters) filters[key].addEventListener('input', render);
       document.getElementById('csvbtn').addEventListener('click', function () {

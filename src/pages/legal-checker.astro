@@ -5,56 +5,56 @@ import { site } from '../data/site';
 const questions = [
   {
     id: 'q1',
-    text: 'Demande-t-elle une carte bancaire avant de pouvoir regarder ?',
-    hint: 'Un service gratuit légal ne demande jamais de carte bancaire pour l’accès gratuit.',
+    text: 'Does it ask for a credit card before you can watch?',
+    hint: 'A legal free service never asks for a credit card for free access.',
   },
   {
     id: 'q2',
-    text: 'Faut-il créer un compte pour regarder ?',
-    hint: 'L’inscription optionnelle (liste de lecture) est acceptable ; le compte obligatoire l’est moins.',
+    text: 'Do you have to create an account to watch?',
+    hint: 'Optional sign-up (for a watchlist) is acceptable; a mandatory account is a smaller plus.',
   },
   {
     id: 'q3',
-    text: 'Le nom de domaine est-il inconnu ou différent du service officiel ?',
-    hint: 'Méfiez-vous des sous-domaines exotiques et des miroirs qui copient une marque connue.',
+    text: 'Is the domain name unknown or different from the official service?',
+    hint: 'Beware of exotic subdomains and mirrors that copy a well-known brand.',
   },
   {
     id: 'q4',
-    text: 'Demande-t-elle d’installer un lecteur, un codec, une extension ou un VPN ?',
-    hint: 'Un service de streaming légal fonctionne dans le navigateur ou via son application officielle.',
+    text: 'Does it ask you to install a player, a codec, an extension or a VPN?',
+    hint: 'A legal streaming service works in the browser or through its official app.',
   },
   {
     id: 'q5',
-    text: 'Propose-t-elle des films sortis tout récemment au cinéma, gratuitement ?',
-    hint: 'Les films encore en salle ne sont pas proposés gratuitement et légalement sur des sites inconnus.',
+    text: 'Does it offer movies that are still in theaters, for free?',
+    hint: 'Movies still in theaters are not offered free and legally on unknown sites.',
   },
   {
     id: 'q6',
-    text: 'Le site est-il envahi de pop-ups, de fausses boutons « Lecture » et de redirections publicitaires ?',
-    hint: 'Une régie publicitaire agressive est le signe d’un modèle illégal ou peu recommandable.',
+    text: 'Is the site overflowing with pop-ups, fake "Play" buttons and advertising redirects?',
+    hint: 'An aggressive ad setup is the sign of an illegal or shady model.',
   },
   {
     id: 'q7',
-    text: 'Demande-t-elle une adresse e-mail ou un compte jetable pour accéder au catalogue ?',
-    hint: 'Le catalogue d’un service légal est consultable sans donner d’adresse e-mail.',
+    text: 'Does it ask for an email address or a disposable account to browse the catalogue?',
+    hint: 'A legal service catalogue is browsable without giving an email address.',
   },
   {
     id: 'q8',
-    text: 'Propose-t-elle de télécharger des films protégés par le droit d’auteur ?',
-    hint: 'Le téléchargement de films sous copyright depuis un site non officiel est illégal.',
+    text: 'Does it offer downloads of copyrighted movies?',
+    hint: 'Downloading copyrighted movies from an unofficial site is illegal.',
   },
 ];
 
 function verdict(yesCount: number) {
-  if (yesCount <= 1) return { label: 'Probablement légal et sûr', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea' };
-  if (yesCount <= 3) return { label: 'À vérifier avec précaution', tone: 'warn', color: '#9a6200', bg: '#fff4e5' };
-  return { label: 'Probablement illégal ou risqué', tone: 'bad', color: '#b00020', bg: '#fdecea' };
+  if (yesCount <= 1) return { label: 'Probably legal and safe', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea' };
+  if (yesCount <= 3) return { label: 'Check with caution', tone: 'warn', color: '#9a6200', bg: '#fff4e5' };
+  return { label: 'Probably illegal or risky', tone: 'bad', color: '#b00020', bg: '#fdecea' };
 }
 ---
 
 <BaseLayout
   title="Is this streaming site legal? — free checker"
-  description="Outil gratuit pour évaluer si un site de streaming est légal et sûr. Huit questions, verdict immédiat, code à intégrer sur votre blog avec lien d’attribution."
+  description="Free tool to assess whether a streaming site is legal and safe. Eight questions, instant verdict, embed code for your blog with an attribution link."
   canonical="/legal-checker/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
@@ -75,8 +75,8 @@ function verdict(yesCount: number) {
   })} />
 
   <section class="wrap">
-    <h1>Ce site de streaming est-il légal ?</h1>
-    <p>Outil gratuit pour évaluer un site de streaming avant de l’utiliser. Répondez aux huit questions ci-dessous : vous obtenez un verdict immédiat et une note expliquant pourquoi. Aucune donnée n’est envoyée à un serveur — tout se passe dans votre navigateur.</p>
+    <h1>Is this streaming site legal?</h1>
+    <p>Free tool to assess a streaming site before using it. Answer the eight questions below: you get an instant verdict and a note explaining why. No data is sent to a server — everything happens in your browser.</p>
 
     <div id="quiz" style="max-width:720px;">
       <form id="checkerForm" style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;">
@@ -85,14 +85,14 @@ function verdict(yesCount: number) {
             <legend style="font-weight:700;font-size:1rem;color:var(--text);margin-bottom:8px;display:block;">{q.text}</legend>
             <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px 0;">{q.hint}</p>
             <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px 0;cursor:pointer;">
-              <input type="radio" name={q.id} value="1" /> Oui
+              <input type="radio" name={q.id} value="1" /> Yes
             </label>
             <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px 0;cursor:pointer;">
-              <input type="radio" name={q.id} value="0" /> Non
+              <input type="radio" name={q.id} value="0" /> No
             </label>
           </fieldset>
         ))}
-        <button type="submit" class="btn" id="submitBtn" style="height:48px;">Obtenir le verdict</button>
+        <button type="submit" class="btn" id="submitBtn" style="height:48px;">Get the verdict</button>
       </form>
     </div>
 
@@ -100,16 +100,16 @@ function verdict(yesCount: number) {
       <h2 id="resultTitle" style="margin-top:0;font-size:1.25rem;"></h2>
       <p id="resultText" style="font-size:1rem;line-height:1.7;"></p>
       <p style="font-size:0.85rem;color:var(--muted);margin-top:14px;">
-        Ce verdict est une aide à l’évaluation, pas un jugement juridique. En cas de doute, préférez les services officiels répertoriés dans l’annuaire.
+        This verdict is an assessment aid, not a legal judgement. When in doubt, prefer the official services listed in the directory.
       </p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="shareBtn" class="btn--ghost" style="height:40px;">Copier le lien du résultat</button>
-        <button id="embedBtn" class="btn--ghost" style="height:40px;">Code à intégrer (iframe)</button>
+        <button id="shareBtn" class="btn--ghost" style="height:40px;">Copy result link</button>
+        <button id="embedBtn" class="btn--ghost" style="height:40px;">Embed code (iframe)</button>
       </div>
       <div id="embedBox" style="margin-top:12px;display:none;">
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Code d’intégration sur un blog</label>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Embed code for a blog</label>
         <textarea id="embedCode" rows="4" style="width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;padding:10px;border:1px solid var(--line);border-radius:8px;" readonly></textarea>
-        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Chaque blog qui embarque cet outil crée un lien vers FreeMovieWebsitesList.com via la mention d’attribution incluse.</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Every blog that embeds this tool creates a link to FreeMovieWebsitesList.com through the included attribution mention.</p>
       </div>
     </div>
   </section>
@@ -131,9 +131,9 @@ function verdict(yesCount: number) {
       const submitBtn = document.getElementById('submitbtn');
 
       const verdicts = [
-        { label: 'Probablement légal et sûr', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea', text: 'Ce site coche presque toutes les cases d’un service légal : pas de carte bancaire, pas de domaine exotique, pas de téléchargement illégal. Restez vigilant sur les publicités, mais le profil est rassurant.' },
-        { label: 'À vérifier avec précaution', tone: 'warn', color: '#9a6200', bg: '#fff4e5', text: 'Quelques signaux d’alerte apparaissent. Cela peut rester un service légal (compte obligatoire, publicités), mais vérifiez que c’est bien le domaine officiel et n’installez aucun lecteur ou extension tiers.' },
-        { label: 'Probablement illégal ou risqué', tone: 'bad', color: '#b00020', bg: '#fdecea', text: 'Plusieurs signaux forts pointent vers un site non officiel : carte bancaire demandée, contenu récent gratuit, pop-ups agressifs ou téléchargement de films protégés. Évitez d’y saisir vos données personnelles ou bancaires.' },
+        { label: 'Probably legal and safe', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea', text: 'This site checks almost every box of a legal service: no credit card, no exotic domain, no illegal downloads. Stay alert to ads, but the profile is reassuring.' },
+        { label: 'Check with caution', tone: 'warn', color: '#9a6200', bg: '#fff4e5', text: 'A few warning signs appear. It can still be a legal service (mandatory account, ads), but check it is the official domain and do not install any third-party player or extension.' },
+        { label: 'Probably illegal or risky', tone: 'bad', color: '#b00020', bg: '#fdecea', text: 'Several strong signals point to an unofficial site: credit card requested, recent content for free, aggressive pop-ups or downloads of copyrighted movies. Avoid entering personal or banking details.' },
       ];
 
       function yesCount() {
@@ -155,7 +155,7 @@ function verdict(yesCount: number) {
       function showResult() {
         const n = yesCount();
         const v = verdicts[Math.min(n, 3) === 3 ? 2 : n <= 1 ? 0 : 1];
-        resultTitle.innerHTML = '<span style="display:inline-block;padding:4px 10px;border-radius:10px;background:' + v.bg + ';color:' + v.color + ';font-weight:700;font-size:0.8rem;margin-right:8px;">' + v.label + '</span> ' + (n) + ' réponse' + (n > 1 ? 's' : '') + ' « Oui » sur 8.';
+        resultTitle.innerHTML = '<span style="display:inline-block;padding:4px 10px;border-radius:10px;background:' + v.bg + ';color:' + v.color + ';font-weight:700;font-size:0.8rem;margin-right:8px;">' + v.label + '</span> ' + (n) + (n > 1 ? ' "Yes" answers' : ' "Yes" answer') + ' out of 8.';
         resultText.textContent = v.text;
         const params = new URLSearchParams();
         params.set('ans', buildAnswersString());
@@ -166,22 +166,22 @@ function verdict(yesCount: number) {
         shareBtn.onclick = () => {
           navigator.clipboard.writeText(resultUrl).then(() => {
             const old = shareBtn.textContent;
-            shareBtn.textContent = 'Lien copié !';
+            shareBtn.textContent = 'Link copied!';
             setTimeout(() => { shareBtn.textContent = old; }, 1400);
           });
         };
         embedBtn.onclick = () => {
           const open = embedBox.style.display === '';
           embedBox.style.display = open ? 'none' : '';
-          embedBtn.textContent = open ? 'Code à intégrer (iframe)' : 'Masquer le code';
+          embedBtn.textContent = open ? 'Embed code (iframe)' : 'Hide the code';
           if (!open) {
             const iframeSrc = window.location.origin + window.location.pathname + '?embed=1';
-            embedCode.value = '&lt;iframe src="' + iframeSrc + '" style="width:100%;height:700px;border:none;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;\n&lt;p&gt;&lt;small&gt;Outil par &lt;a href="https://freemoviewebsiteslist.com/"&gt;FreeMovieWebsitesList.com&lt;/a&gt; — annuaire de 116 services de streaming légaux et gratuits.&lt;/small&gt;&lt;/p&gt;';
+            embedCode.value = '&lt;iframe src="' + iframeSrc + '" style="width:100%;height:700px;border:none;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;\n&lt;p&gt;&lt;small&gt;Tool by &lt;a href="https://freemoviewebsiteslist.com/"&gt;FreeMovieWebsitesList.com&lt;/a&gt; — directory of 116 legal, free streaming services.&lt;/small&gt;&lt;/p&gt;';
           }
         };
       }
 
-      // Reconstituer le résultat depuis l'URL si présent
+      // Rebuild the result from the URL if present
       const params = new URLSearchParams(window.location.search);
       const ans = params.get('ans');
       const embed = params.get('embed');
@@ -192,7 +192,7 @@ function verdict(yesCount: number) {
         }
         form.dispatchEvent(new Event('submit'));
       } else if (embed) {
-        // mode embarqué : simplifier l'affichage
+        // embed mode: simplify the display
         document.querySelector('header')?.style.setProperty('display', 'none');
         document.querySelector('footer')?.style.setProperty('display', 'none');
         const h1 = document.querySelector('h1');
@@ -206,8 +206,8 @@ function verdict(yesCount: number) {
           if (!form.elements[id] || !form.elements[id].value) { allFilled = false; break; }
         }
         if (!allFilled) {
-          submitBtn.textContent = 'Répondez à toutes les questions';
-          setTimeout(() => { submitBtn.textContent = 'Obtenir le verdict'; }, 1200);
+          submitBtn.textContent = 'Please answer every question';
+          setTimeout(() => { submitBtn.textContent = 'Get the verdict'; }, 1200);
           return;
         }
         showResult();
