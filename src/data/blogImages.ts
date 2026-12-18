@@ -1,7 +1,7 @@
 // Couvertures d'articles et crédits. Ce fichier est séparé de posts.ts pour
 // que les textes éditoriaux restent la propriété du rédacteur SEO.
 // Toutes les photos viennent de Wikimedia Commons avec une licence libre
-// vérifiée le 14 décembre 2026.
+// vérifiée le 18 décembre 2026.
 
 export type BlogImage = {
   src: string;
@@ -28,6 +28,14 @@ export const blogImages: Record<string, BlogImage> = {
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Television_remote_control_-_unbranded-4028.jpg',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'best-free-movies-on-youtube': {
+    src: '/images/blog/best-free-movies-on-youtube.jpg',
+    alt: 'Child watching a movie at home on the sofa with a big bowl of popcorn',
+    credit: 'Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Child_enjoys_movie_night_at_home_with_popcorn_and_a_gaming_console_in_a_cozy_living_room_setting.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
   },
   'free-movie-websites-reddit-checked': {
     src: '/images/blog/free-movie-websites-reddit-checked.jpg',

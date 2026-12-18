@@ -23,6 +23,95 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'best-free-movies-on-youtube',
+    title: 'Best Free Movies on YouTube: How to Find Them and Watch Legally',
+    excerpt:
+      'YouTube hosts a rotating catalogue of complete, legal, free movies supported by ads. This guide explains how the free section works, how to reach it on any device, why we refuse to publish a fixed list of titles, and which editorial selections we trust instead. All the mechanics are verified on official Google and YouTube pages.',
+    date: '2026-12-18',
+    readTime: '8 min read',
+    keyword: 'best free movies on youtube',
+    serviceSlug: 'youtube-free-movies',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'YouTube is best known for music videos and tutorials, but it also runs a smaller catalogue that most viewers never notice: complete, licensed movies that you can watch legally for free. They are paid for by advertising, they sit next to paid rentals in the same Movies & TV hub, and the selection rotates regularly. This guide explains exactly how that free catalogue works, how to reach it on any device, and how we verify that a film on YouTube is a legal free upload and not an unofficial copy.',
+      },
+      {
+        type: 'paragraph',
+        text: 'One honest limit up front, the same one we state on the YouTube Free Movies fiche: we checked the film hub from Poland on 14 December 2026 and it returned no films, because availability depends on the country. Google\\u2019s own help pages confirm the catalogue varies by country and by title. So this article describes how the feature works in the United States, where the free selection is largest, and we never use bypass tools to claim access we could not test.',
+      },
+      { type: 'heading', text: 'What "free with ads" on YouTube actually means' },
+      {
+        type: 'list',
+        items: [
+          'The movies live in YouTube\\u2019s official Movies & TV hub, reachable at youtube.com/movies on the web.',
+          'Free titles carry a "Free with ads" label; a "Free to Watch" filter gathers them in one row.',
+          'There is no subscription and no credit card: the film pays for itself with ad breaks during playback.',
+          'Watching does not require an account, on desktop or in the mobile apps, exactly like any public YouTube video.',
+          'Paid rentals and purchases appear in the same hub, so the label, not the position, tells you whether a title is genuinely free.',
+        ],
+      },
+      { type: 'source', title: 'YouTube, Movies & TV hub (official free movies section)', url: 'https://www.youtube.com/movies' },
+      { type: 'source', title: 'Google Support, Watch movies and TV shows on YouTube (official help page)', url: 'https://support.google.com/youtube/answer/4347644' },
+      { type: 'heading', text: 'How to find the free movies section, step by step' },
+      {
+        type: 'list',
+        items: [
+          'Open YouTube and go to the Movies & TV hub: on the web, youtube.com/movies; in the apps, look for "Movies" or "Movies & TV" in the side menu or the bottom bar.',
+          'Scroll to or select the "Free to Watch" row, or apply the "Free with ads" filter inside the hub.',
+          'Before pressing play, check the label on the title page: it must say "Free with ads", not "Rent" or "Buy".',
+          'Check the channel that uploaded the film. Legal free titles come from official studio and distributor channels; full movies posted by random channels are unofficial uploads that get taken down.',
+          'Press play and expect ad breaks: that is the trade-off that makes the film free.',
+        ],
+      },
+      { type: 'heading', text: 'How to tell a legal free movie from an unofficial upload' },
+      {
+        type: 'paragraph',
+        text: 'This is where our four-rule legal filter, the same one we apply across the directory, matters. A film is safe to watch when it plays from the official YouTube hub or from a verified studio channel, when it is complete rather than a trailer or a compilation, and when its label says "Free with ads". Uploads of full movies on unverified channels, or links promising "free new releases" outside the hub, are unofficial copies: they disappear without warning and they are not legal. If a title cannot be found in the official hub with a free label, we do not recommend it, no matter how good the search result looks.',
+      },
+      { type: 'heading', text: 'Why we do not publish a fixed list of film titles' },
+      {
+        type: 'paragraph',
+        text: 'Most articles ranking for this topic are static lists of 50 or 100 titles, and their dates betray them: the most prominent one was last updated in August 2025. YouTube\\u2019s free catalogue rotates, so a fixed list rots quietly: titles leave, links break, and readers land on dead recommendations. We prefer to point you at selections that are actively maintained, then give you the checklist above to judge any title yourself.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Rotten Tomatoes maintains an editorial guide to the best free movies on YouTube, refreshed periodically.',
+          'Popular Science keeps an up-to-date how-to that explains the same "Free with ads" mechanics we describe here.',
+          'Inside YouTube itself, the "Free to Watch" row of the Movies & TV hub is the only list that is always current, because it is generated from the live catalogue.',
+        ],
+      },
+      { type: 'source', title: 'Rotten Tomatoes, 100 Best Free Movies on YouTube (editorial guide)', url: 'https://editorial.rottentomatoes.com/guide/best-free-youtube-movies/' },
+      { type: 'source', title: 'Popular Science, How to find free movies on YouTube', url: 'https://www.popsci.com/diy/how-to-find-free-movies-on-youtube/' },
+      { type: 'heading', text: 'Devices: where the free movies hub appears' },
+      {
+        type: 'list',
+        items: [
+          'Web: youtube.com/movies in any browser, no sign-in needed to start watching.',
+          'Mobile: the YouTube app for Android and iOS, under Movies & TV.',
+          'Smart TVs and streaming devices: the Movies & TV section inside the YouTube app on Roku, Fire TV, Chromecast, game consoles and smart TVs.',
+        ],
+      },
+      { type: 'heading', text: 'What this means for the directory' },
+      {
+        type: 'paragraph',
+        text: 'YouTube Free Movies stays in our directory as a legitimate, ad-supported free option, with its country limit stated plainly: the hub returned no films from Poland during our December 2026 check, and the United States ad load still needs a hands-on test. If you are in the United States, open the hub, apply the "Free to Watch" filter, verify the label and the channel, and you are watching legally within a minute. If a title you planned to finish disappears, it left the rotating catalogue, not your account.',
+      },
+      { type: 'heading', text: 'Sources and method' },
+      {
+        type: 'list',
+        items: [
+          'Google and YouTube official help pages for the free-with-ads mechanics and country availability.',
+          'Our own dated check of the YouTube film hub from Poland (14 December 2026).',
+          'Rotten Tomatoes and Popular Science editorial pages, used as maintained selections, never as proof of legality.',
+        ],
+      },
+      {
+        type: 'source', title: 'Google Support, Watch movies and TV shows on YouTube', url: 'https://support.google.com/youtube/answer/4347644' },
+    ],
+  },
+  {
     slug: 'best-movies-on-tubi',
     title: 'Best Movies on Tubi Right Now: How We Pick and Recheck Them',
     excerpt:
