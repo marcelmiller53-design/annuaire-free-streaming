@@ -321,7 +321,7 @@ Statut à mettre à jour après chaque publication. `⬜ à publier` / `✅ publ
 
 | # | Date prévue | Slug | Statut | Date réelle | URL |
 |---:|---|---|---|---|---|
-| 1 | 19/12/2026 | best-free-streaming-sites | ⬜ à publier | | |
+| 1 | 19/12/2026 | best-free-streaming-sites | ✅ publié | 19/12/2026 | /blog/best-free-streaming-sites/ |
 | 2 | 20/12/2026 | best-streaming-sites | ⬜ à publier | | |
 | 3 | 21/12/2026 | tubi-vs-pluto-tv-vs-roku | ⬜ à publier | | |
 | 4 | 22/12/2026 | why-is-pluto-tv-free | ⬜ à publier | | |
