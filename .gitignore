@@ -21,3 +21,6 @@ preview.log
 .DS_Store
 Thumbs.db
 .wrangler/
+
+# Local browser profile (contains session data)
+.chrome-mobile/
