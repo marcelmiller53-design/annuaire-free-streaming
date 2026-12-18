@@ -92,6 +92,15 @@ html, body {
   object-position: center center;
 }
 
+/* Hero sur mobile : titre réduit pour rester dans l'image (5 lignes vers 390px) */
+@media (max-width: 720px) {
+  .hero-image h1 {
+    font-size: clamp(1.15rem, 5.5vw, 1.6rem);
+    line-height: 1.25;
+    width: 92%;
+  }
+}
+
 /* Blog : image statique plein cadre, sans bordure autour */
 .hero--fixed { width: 100%; padding: 0; text-align: center; }
 .hero--fixed .hero-img { display: block; width: 100%; height: auto; }
