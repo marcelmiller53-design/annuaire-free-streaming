@@ -1,4 +1,4 @@
-Ôªø---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { services } from '../data/services';
@@ -6,7 +6,7 @@ import { site } from '../data/site';
 
 const faqs = [
   { q: 'Are all of these services really legal and free?', a: 'Yes. Every service in this directory is an official company with its own website or app. Each fiche links only to the official site, states whether the service is free with ads, free with a library card, or free with an optional account, and carries a dated check note. We never list unofficial mirrors, torrents or bypass tools.' },
-  { q: 'Why does a service say ‚Äúplayback blocked here‚Äù?', a: 'Our checks were run from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly on the fiche and never use a workaround to claim access we could not verify. A hands-on test from the United States is still needed for those services.' },
+  { q: 'Why does a service say ìplayback blocked hereî?', a: 'Our checks were run from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly on the fiche and never use a workaround to claim access we could not verify. A hands-on test from the United States is still needed for those services.' },
   { q: 'Do I need an account or a credit card?', a: 'Most services play without an account and never ask for a card; an optional free account is usually only for a watchlist. Library services such as Kanopy and Hoopla are free with a participating library card. Each fiche spells out the exact access conditions before you click.' },
   { q: 'What are the best free movie websites right now?', a: 'Among legal free movie streaming websites, Tubi offers one of the largest on-demand catalogues of free movies and TV in the United States, The Roku Channel adds free movies, shows and live channels with no sign-in needed for the free tier, and Pluto TV mixes live channels with on-demand titles. YouTube Free Movies carries official studio films with ads (availability varies by country and title), and Plex Free Movies and Internet Archive round out the shortlist. This directory ranks services by verified access, advertising model, devices and last check date rather than by catalogue size alone, so compare fiches before you choose.' },
   { q: 'What is the difference between legal free streaming sites and unofficial streaming sites?', a: 'A legal free streaming site is an official service that pays for its catalogue with advertising, a library licence or public domain rights, and plays films from its own website or app. Unofficial streaming sites host or link to films without those rights, change domains to avoid takedowns, and cannot guarantee that a title will still be there tomorrow. That is why this directory links only to official sites and refuses mirrors, torrents and bypass tools, even when unofficial sites rank highly in search results.' },
@@ -19,7 +19,7 @@ const faqs = [
 <BaseLayout
   title="Free Movie Websites: Legal Sites, Checked"
   description="Free movie websites checked and dated: Tubi, Pluto TV, Plex, The Roku Channel and more legal free streaming, no subscription and no credit card."
-  ogImage="/images/backgrounds/hero-home.png"
+  ogImage="/images/backgrounds/hero-home.jpg"
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -32,11 +32,11 @@ const faqs = [
     }],
   })} />
 
-  <!-- Hero: image fixe fournie par le propri√©taire, affich√©e en pleine largeur, sans texte par-dessus -->
+  <!-- Hero: image fixe fournie par le propriÈtaire, affichÈe en pleine largeur, sans texte par-dessus -->
   <section class="hero-image full-width-section">
     <h1>Free Movie Websites: Legal Streaming, No Subscription</h1>
     <img
-      src="/images/backgrounds/hero-home.png"
+      src="/images/backgrounds/hero-home.jpg"
       alt="Free movie websites directory: your guide to legal free movies, TV shows, and live channels"
       width="1920"
       height="800"
@@ -54,16 +54,16 @@ const faqs = [
     </p>
   </section>
 
-  <!-- Tous les services v√©rifi√©s, sur la page d'accueil -->
+  <!-- Tous les services vÈrifiÈs, sur la page d'accueil -->
   <section class="section" aria-labelledby="all-title">
     <h2 class="section-title" id="all-title">Featured Free Services</h2>
-    <p class="section-sub">{services.length} verified services ¬∑ Last checked 14 December 2026 ¬∑ Official sites only, no subscription, no credit card.</p>
+    <p class="section-sub">{services.length} verified services ∑ Last checked 14 December 2026 ∑ Official sites only, no subscription, no credit card.</p>
     <div class="card-grid">
       {services.map((service) => <ServiceCard service={service} />)}
     </div>
   </section>
 
-  <!-- M√©thode -->
+  <!-- MÈthode -->
   <section class="section" aria-labelledby="method-title">
     <h2 class="section-title" id="method-title">How we test</h2>
     <p class="section-sub">

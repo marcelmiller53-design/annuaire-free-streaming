@@ -9,6 +9,6 @@ export const site = {
   author: 'Free Streaming',
   email: 'contact@freemoviewebsiteslist.com',
   twitter: '@freestreaming',
-  defaultImage: '/images/backgrounds/hero-home.png',
+  defaultImage: '/images/backgrounds/hero-home.jpg',
   locale: 'en-US',
 } as const;
