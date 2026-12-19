@@ -35,5 +35,6 @@ Tubi, YouTube Free Movies et Pluto TV n'ont pas d'image de service : leur site �
 | `public/images/blog/best-movies-on-tubi.jpg` | Best Movies on Tubi | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Family_watches_television_together_at_home.jpg) |
 | `public/images/blog/new-movies-streaming-now.jpg` | New Movies Streaming Now | Raimond Spekking | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Television_remote_control_-_unbranded-4028.jpg) |
 | `public/images/blog/free-movie-websites-reddit-checked.jpg` | Reddit Checked | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg) |
+| `public/images/blog/best-streaming-sites.jpg` | Best Streaming Sites | Nenad Stojkovic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Parent_using_a_remote_control_and_young_girl_in_front_of_a_television_in_a_blurry_background.jpg) |
 
 Les crédits et liens de licence sont aussi affichés sous chaque image dans les pages du blog. Les textes alternatifs sont en anglais et décrivent l'image, pas le sujet de l'article.

@@ -53,4 +53,12 @@ export const blogImages: Record<string, BlogImage> = {
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
   },
+  'best-streaming-sites': {
+    src: '/images/blog/best-streaming-sites.jpg',
+    alt: 'Parent holding a remote control with a television in a blurry background',
+    credit: 'Photo: Nenad Stojkovic, CC BY 2.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Parent_using_a_remote_control_and_young_girl_in_front_of_a_television_in_a_blurry_background.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
 };
