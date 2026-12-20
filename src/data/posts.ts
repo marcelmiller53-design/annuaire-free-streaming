@@ -23,6 +23,100 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'tubi-vs-pluto-tv-vs-roku',
+    title: 'Tubi vs Pluto TV vs The Roku Channel: Which Free Service Wins?',
+    excerpt:
+      'Tubi, Pluto TV and The Roku Channel compared criterion by criterion: catalogue, account, ads, devices, countries and downloads. Tested from Poland in December 2026, with official sources and a verdict for every situation — no invented titles, no illegal mirrors.',
+    date: '2026-12-21',
+    readTime: '9 min read',
+    keyword: 'free movie websites',
+    serviceSlug: 'tubi',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Which free streaming service is actually worth your time — Tubi, Pluto TV or The Roku Channel? All three are legal, ad-supported services owned by major American companies: Tubi by Fox Corporation, Pluto TV by Paramount, and The Roku Channel by Roku. But they are not interchangeable. Tubi is built around a large catalogue of films and series. Pluto TV mixes live linear channels with on-demand titles. The Roku Channel plays in any web browser, and you don\'t need a Roku device to try it. We compared them criterion by criterion — catalogue, account requirement, ads, devices, countries and offline download — and checked every claim against the official sites. All tests were run from Poland in December 2026, without a VPN or any bypass tool. Where a service is limited to the United States, we say so plainly. For details on each service, see our guides for [Tubi](/services/tubi/), [Pluto TV](/services/pluto-tv/) and [The Roku Channel](/services/the-roku-channel/).',
+      },
+      { type: 'heading', text: 'The short answer: one winner per situation' },
+      {
+        type: 'list',
+        items: [
+          'Best free service for films and series: Tubi, with the largest catalogue of the three (United States only).',
+          'Best mix of live channels and on-demand movies: Pluto TV, which combines linear channels with a film catalogue.',
+          'Best free service that needs no special device: The Roku Channel, which runs in a browser, on mobile, on Fire TV and on Samsung TVs.',
+          'Best option from outside the United States: none of the three is built for Europe. Plex played from Poland in our test, but it is not part of this comparison.',
+        ],
+      },
+      { type: 'heading', text: 'How we compared them' },
+      {
+        type: 'paragraph',
+        text: 'We used the same four-rule test applied across this directory: the service runs on an official domain owned by a real company, playback starts on the official website or app, there are no torrents or mirror links, and the ad-supported model is confirmed on an official page. We opened tubitv.com, pluto.tv and therokuchannel.roku.com, plus the help center of each service, and noted what loads, what asks for an account, and what is available where. What follows describes what the services present on their official pages in December 2026. Catalogues rotate, so we do not list individual film titles.',
+      },
+      { type: 'heading', text: 'Tubi: the largest free film catalogue' },
+      {
+        type: 'paragraph',
+        text: 'Tubi, owned by Fox Corporation, is the biggest of the three for films and series. Its home page organizes content by genre and by editorial hubs such as new arrivals and titles leaving soon, and playback starts without an account. Ads appear before and during films. The catch is geographic: Tubi is documented for the United States and does not serve playback from Europe. In our test from Poland, Tubi showed a regional restriction instead of a film. No VPN was used, and we do not recommend one to work around the limit.',
+      },
+      { type: 'heading', text: 'Pluto TV: live channels plus on demand' },
+      {
+        type: 'paragraph',
+        text: 'Pluto TV, owned by Paramount, mixes two experiences: live linear channels (news, sports, entertainment) and an on-demand catalogue of films and series. An account is optional; having one lets you resume where you stopped and build a watchlist. Like Tubi, Pluto TV is United States focused, and its full catalogue is not advertised for Europe. Ads fund the service, so expect commercial breaks during playback.',
+      },
+      { type: 'heading', text: 'The Roku Channel: no Roku device required' },
+      {
+        type: 'paragraph',
+        text: 'Despite the name, The Roku Channel does not require a Roku box or any Roku hardware. It runs in a web browser, on Android and iOS, on Fire TV and on many Samsung smart TVs. A free Roku account is optional and unlocks the watchlist and resume features. The catalogue mixes films, series and live channels, all ad supported. Of the three services, this is the easiest one to try immediately from any device with a browser.',
+      },
+      { type: 'heading', text: 'Criterion by criterion' },
+      {
+        type: 'list',
+        items: [
+          'Catalogue: Tubi leads on film and series volume. Pluto TV balances live channels with on-demand titles. The Roku Channel offers a smaller mixed catalogue.',
+          'Account required: none of the three asks for an account to start watching; all three offer optional accounts for watchlist and resume.',
+          'Ads: all three are ad supported. Commercial breaks cannot be removed, because these services have no paid tier.',
+          'Devices: Tubi and Pluto TV work on phones, tablets, smart TVs and streaming boxes through official apps. The Roku Channel also works in any web browser.',
+          'Countries: Tubi, Pluto TV and the full The Roku Channel catalogue are United States focused. Availability outside the United States varies by title and by service.',
+          'Download: none of the three offers offline download on the free tier. Streaming only.',
+        ],
+      },
+      { type: 'heading', text: 'Geographic honesty: what works from Europe' },
+      {
+        type: 'paragraph',
+        text: 'This site is edited from Poland, and every test was done from Poland without a VPN. Tubi, Pluto TV and the full The Roku Channel catalogue are documented for the United States. A viewer in Europe should not expect these services to play, and we did not use any bypass tool to claim otherwise. If you are outside the United States, start with Plex — which played from Poland in our test — or the Internet Archive, and treat Tubi, Pluto TV and The Roku Channel as United States services.',
+      },
+      { type: 'heading', text: 'The verdict by situation' },
+      {
+        type: 'list',
+        items: [
+          'Choose Tubi if you are in the United States and want the largest free film catalogue without creating an account.',
+          'Choose Pluto TV if you want live channels in the background plus on-demand films, still from the United States.',
+          'Choose The Roku Channel if you want to start watching immediately in a browser, with no device and no account.',
+          'Choose none of the three if you are in Europe: use Plex or Internet Archive instead.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'For the broader picture, see our [full free streaming guide](/blog/best-free-streaming-sites/). The [Tubi movie guide](/blog/best-movies-on-tubi/) covers what is on Tubi right now, without repeating a title list.',
+      },
+      { type: 'heading', text: 'Frequently asked questions' },
+      {
+        type: 'list',
+        items: [
+          'Q: Are Tubi, Pluto TV and The Roku Channel legal? A: Yes. All three are official services owned by public companies, and they confirm their ad-supported model on their official pages.',
+          'Q: Do I need an account? A: No. All three start playing without an account; an account is optional for watchlist and resume.',
+          'Q: Do they work in Europe? A: Not reliably. All three are United States focused, and our test from Poland showed regional restrictions for Tubi. No VPN was used.',
+          'Q: Can I download films for offline viewing? A: No. These are free streaming services only; downloads belong to paid tiers on other platforms.',
+          'Q: Does The Roku Channel require a Roku device? A: No. It runs in a browser and on mobile, Fire TV and Samsung TVs.',
+        ],
+      },
+      { type: 'heading', text: 'Sources' },
+      { type: 'source', title: 'Tubi official site', url: 'https://tubitv.com/' },
+      { type: 'source', title: 'Tubi Help Center', url: 'https://help.tubitv.com/' },
+      { type: 'source', title: 'Pluto TV official site', url: 'https://pluto.tv/' },
+      { type: 'source', title: 'The Roku Channel official site', url: 'https://therokuchannel.roku.com/' },
+      { type: 'source', title: 'Roku Support', url: 'https://support.roku.com/' },
+    ],
+  },
+  {
     slug: 'best-streaming-sites',
     title: 'Best Streaming Sites: Free and Paid, Ranked and Explained',
     excerpt: 'Paid and free streaming services in one table, verified against official pages. Netflix, Disney Plus, Prime Video and Max on one side; Tubi, The Roku Channel, Pluto TV and Plex on the other. A verdict by budget and by country, with no illegal mirrors and no invented numbers.',

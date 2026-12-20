@@ -61,4 +61,12 @@ export const blogImages: Record<string, BlogImage> = {
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
   },
+  'tubi-vs-pluto-tv-vs-roku': {
+    src: '/images/blog/tubi-vs-pluto-tv-vs-roku.jpg',
+    alt: 'Vintage Siemens infrared remote control on a white background',
+    credit: 'Photo: Mister rf, CC BY-SA 4.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Siemens_-_IR_remote_control_03.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
 };
