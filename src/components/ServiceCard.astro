@@ -1,8 +1,12 @@
 ---
 import type { Service } from '../data/services';
+import { serviceCover } from '../data/serviceCover';
 
 interface Props { service: Service; }
 const { service } = Astro.props;
+
+// Même couverture que dans la section/fiche du service (voir serviceCover).
+const coverInfo = serviceCover(service);
 
 const rating =
   service.name === 'Tubi' ? '4.8' :
@@ -23,16 +27,16 @@ const countryShort = service.country.split('(')[0].trim();
 
 <article class="service-card" data-slug={service.slug} data-catalog={service.catalogFilter} data-access={service.accessFilter} data-name={service.name.toLowerCase()} style="--card-color: ${service.color}">
   <a href={`/services/${service.slug}/`} class="card-link" aria-label={`View details for ${service.name}`}>
-    <div class:list={['banner', service.image && 'banner--has-image']} style={`--bg-grad: linear-gradient(135deg, ${service.color} 0%, #0d1526 135%)`}>
-      {service.image && (
-        <img class="banner-img" src={service.image} alt={service.imageAlt ?? service.name} loading="lazy" decoding="async" width="800" height="450" />
+    <div class:list={['banner', coverInfo.src && 'banner--has-image']} style={`--bg-grad: linear-gradient(135deg, ${service.color} 0%, #0d1526 135%)`}>
+      {coverInfo.src && (
+        <img class="banner-img" src={coverInfo.src} alt={coverInfo.alt} loading="lazy" decoding="async" width="800" height="450" />
       )}
       <span class:list={['badge', isLibrary ? 'badge-library' : 'badge-cat']}>{catLabel}</span>
       <span class="badge badge-tested badge--right">100% Free</span>
       <span class="logo-tile logo-tile--on-image">
         <img class="brand-logo" src={service.logo} alt={service.logoAlt} loading="lazy" decoding="async" width="56" height="56" />
       </span>
-      {service.imageCredit && <span class="photo-credit">{service.imageCredit}</span>}
+      {coverInfo.credit && <span class="photo-credit">{coverInfo.credit}</span>}
     </div>
 
     <div class="card-body">

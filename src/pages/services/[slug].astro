@@ -3,9 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { services, type Service } from '../../data/services';
 import { posts } from '../../data/posts';
 import { site } from '../../data/site';
+import { serviceCover } from '../../data/serviceCover';
 
 interface Props { service: Service; }
 const { service } = Astro.props;
+// Même couverture que sur la carte du service (voir serviceCover).
+const coverInfo = serviceCover(service);
 const relatedPosts = posts.filter((post) => post.serviceSlug === service.slug);
 
 export function getStaticPaths() {
@@ -22,7 +25,7 @@ export function getStaticPaths() {
     ? `${service.name} — ${service.keyword.term}. ${service.summary} Official site, access conditions, advertising model and devices. Last checked ${service.checkedOn}.`
     : `${service.name} on the legal free streaming directory: catalogue, country availability, access conditions, advertising notes and official link, with a dated page check.`}
   canonical={`/services/${service.slug}/`}
-  ogImage={service.image}
+  ogImage={coverInfo.src}
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -83,10 +86,10 @@ export function getStaticPaths() {
       <a class="button button-ghost" href={`mailto:${site.email}?subject=${encodeURIComponent('Report a change: ' + service.name)}`}>Report a change</a>
     </div>
 
-    {service.image && (
+    {coverInfo.src && (
       <figure class="service-figure">
-        <img src={service.image} alt={service.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
-        {service.imageCredit && <figcaption>{service.imageCredit}</figcaption>}
+        <img src={coverInfo.src} alt={coverInfo.alt} width="1200" height="675" loading="lazy" decoding="async" />
+        {coverInfo.credit && <figcaption>{coverInfo.credit}</figcaption>}
       </figure>
     )}
 
