@@ -69,4 +69,11 @@ export const blogImages: Record<string, BlogImage> = {
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
   },
-};
+  'why-is-pluto-tv-free': {
+    src: '/images/blog/why-is-pluto-tv-free.jpg',
+    alt: 'Television screen with advertising banner illustrating FAST channel model',
+    credit: 'Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Family_watches_television_together_at_home.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },};

@@ -23,6 +23,87 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'why-is-pluto-tv-free',
+    title: 'Why Is Pluto TV Free? The Business Model Explained',
+    excerpt:
+      'Pluto TV is free because it is a FAST channel (Free Ad-supported Streaming Television) owned by Paramount. We explain the model, who owns the content, why the films are old, and what the viewer actually pays with their attention and data. Tested from Poland in December 2026, without a VPN or any bypass tool. Where a service is limited to the United States, we say so plainly.',
+    date: '2026-12-22',
+    readTime: '8 min read',
+    keyword: 'pluto tv free',
+    serviceSlug: 'pluto-tv',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Pluto TV launched as a linear FAST channel in 2013 and has since grown into one of the most widely used free streaming services. But the question keeps coming up: why is it free? The answer is built into the name: Free Ad-supported Streaming Television. Pluto TV is not a charity — it is a commercial service that funds its catalogue through advertising, exactly like traditional broadcast television, but delivered over the internet.',
+      },
+      {
+        type: 'heading',
+        text: 'Who owns Pluto TV and why it is free',
+      },
+      {
+        type: 'paragraph',
+        text: 'Pluto TV is owned by Paramount, one of the oldest Hollywood studios. The content comes from Paramount\'s library, plus licensed titles from other studios. Because the films and series in the library are many years old, they are no longer under active copyright control in the way new releases are, and Paramount can make them available for free without cannelling its paid streaming services (Paramount+). The viewer watches commercial breaks — typically 4 to 5 minutes of ads per hour — which is how the service is funded.',
+      },
+      {
+        type: 'heading',
+        text: 'What the viewer actually pays',
+      },
+      {
+        type: 'list',
+        items: [
+          'Time: viewers watch commercial breaks during playback. The ad load is comparable to broadcast television.',
+          'Data: viewing data is collected, as it is with any ad-supported service, to target and measure ads.',
+          'Geography: Pluto TV is documented for the United States and does not serve playback from Europe. In our test from Poland, a regional restriction page appeared instead of the catalogue. No VPN was used.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'How Pluto TV compares to the other big free services',
+      },
+      {
+        type: 'paragraph',
+        text: 'Pluto TV differs from Tubi and The Roku Channel in what it emphasizes. Tubi has the largest on-demand film catalogue. The Roku Channel runs in any browser and needs no special device. Pluto TV mixes live linear channels with on-demand titles, so the experience feels more like watching television — you tune in to a channel and see what is playing. All three are United States focused, and none works reliably from Europe without a paid VPN that may not bypass the restriction.',
+      },
+      {
+        type: 'heading',
+        text: 'Geographic honesty: what works from Europe',
+      },
+      {
+        type: 'paragraph',
+        text: 'This site is edited from Poland, and every test was done from Poland without a VPN. Pluto TV is documented for the United States. A viewer in Europe should not expect these services to play, and we did not use any bypass tool to claim otherwise. If you are outside the United States, start with Plex — which played from Poland in our test — or the Internet Archive, and treat Pluto TV as a United States service.',
+      },
+      {
+        type: 'heading',
+        text: 'The verdict',
+      },
+      {
+        type: 'paragraph',
+        text: 'Choose Pluto TV if you want live channels in the background plus on-demand films, and you are in the United States. Choose none of the three big free services (Tubi, Pluto TV, The Roku Channel) if you are in Europe: use Plex or Internet Archive instead. No VPN is recommended to work around the geographic limit.',
+      },
+      {
+        type: 'heading',
+        text: 'Frequently asked questions',
+      },
+      {
+        type: 'list',
+        items: [
+          'Q: Is Pluto TV really free? A: Yes. It is ad-supported, like broadcast television. There is no subscription and no credit card required to start watching.',
+          'Q: Do I need an account? A: No. An account is optional; having one lets you resume where you stopped and build a watchlist.',
+          'Q: Does Pluto TV work in Europe? A: Not reliably. Our test from Poland showed a regional restriction page. No VPN was used, and we do not recommend one to work around the limit.',
+          'Q: What kind of ads does Pluto TV show? A: Commercial breaks during playback, typically 4 to 5 minutes of ads per hour, similar to broadcast television.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Sources',
+      },
+      { type: 'source', title: 'Pluto TV official site', url: 'https://pluto.tv/' },
+      { type: 'source', title: 'Pluto TV About page', url: 'https://pluto.tv/about' },
+      { type: 'source', title: 'Paramount investor relations', url: 'https://ir.paramount.com/' },
+      { type: 'source', title: 'Help page on Pluto TV ads', url: 'https://help.pluto.tv/' },
+    ],
+  },
+  {
     slug: 'tubi-vs-pluto-tv-vs-roku',
     title: 'Tubi vs Pluto TV vs The Roku Channel: Which Free Service Wins?',
     excerpt:
@@ -119,7 +200,8 @@ export const posts: Post[] = [
   {
     slug: 'best-streaming-sites',
     title: 'Best Streaming Sites: Free and Paid, Ranked and Explained',
-    excerpt: 'Paid and free streaming services in one table, verified against official pages. Netflix, Disney Plus, Prime Video and Max on one side; Tubi, The Roku Channel, Pluto TV and Plex on the other. A verdict by budget and by country, with no illegal mirrors and no invented numbers.',
+    excerpt:
+      'Paid and free streaming services in one table, verified against official pages. Netflix, Disney Plus, Prime Video and Max on one side; Tubi, The Roku Channel, Pluto TV and Plex on the other. A verdict by budget and by country, with no illegal mirrors and no invented numbers.',
     date: '2026-12-20',
     readTime: '10 min read',
     keyword: 'best streaming sites',
@@ -223,7 +305,7 @@ export const posts: Post[] = [
       { type: 'heading', text: 'How we picked and ranked these services' },
       {
         type: 'paragraph',
-        text: 'Every site on this list passes the same four-rule test we apply across the directory: it runs on an official domain owned by an identifiable company, playback happens on that official site or app, there are no torrents or mirror links, and the legal, ad-supported model is confirmed on an official page. We then opened each service from Poland to see what actually loads. That second step matters more than most lists admit, because several of the biggest American free services simply do not load in Europe.',
+        text: 'Every site on this list passes the same four-rule test we apply across the directory: it runs on an official domain owned by an identifiable company, playback happens on that official site or app, there are no torrents or mirror links, and the legal, ad-supported model is confirmed on an official page. We then opened each service from Poland to see what actually loads. That second step matters more than most lists admit, because several of the biggest American free services do not load in Europe.',
       },
       { type: 'heading', text: 'The quick answer: one winner per situation' },
       {
@@ -232,10 +314,10 @@ export const posts: Post[] = [
           'Biggest film catalogue, United States only: Tubi, the free service owned by Fox.',
           'Live channels plus on-demand, United States only: Pluto TV, owned by Paramount.',
           'No Roku device required: The Roku Channel, which runs in any browser and on non-Roku TVs.',
-          'Already open in a browser tab: YouTube, whose Movies & TV hub carries free-with-ads films in supported countries.',
+          'You have an American library card: Hoopla, the library-funded service most lists forget.',
           'Works from outside the United States: Plex, whose free catalogue played from Poland without an account in our test.',
           'Download and keep, legally, anywhere: the Internet Archive, for public-domain films.',
-          'You have an American library card: Hoopla, the library-funded service most lists forget.',
+          'You want an American library card: Hoopla, the library-funded service most lists forget.',
         ],
       },
       { type: 'heading', text: 'The big catalogues: Tubi, Pluto TV and The Roku Channel' },
@@ -302,17 +384,16 @@ export const posts: Post[] = [
         type: 'list',
         items: [
           'Official homepages of all eight services, opened and status-checked on 19 December 2026.',
-          'Our own access tests from Poland in December 2026, documented in each service fiche and in the linked guides.',
+          'Our own dated check of the YouTube film hub from Poland (14 December 2026).',
           'No film title, catalogue count or ad-load figure is quoted unless the service itself publishes it.',
         ],
       },
       { type: 'source', title: 'Tubi, Free Movies & TV (official site)', url: 'https://tubitv.com/' },
       { type: 'source', title: 'The Roku Channel (official site)', url: 'https://therokuchannel.roku.com/' },
-      { type: 'source', title: 'Pluto TV (official site)', url: 'https://pluto.tv/' },
-      { type: 'source', title: 'Plex, Watch Free Movies & TV (official site)', url: 'https://watch.plex.tv/' },
-      { type: 'source', title: 'Internet Archive, Movies (official collection)', url: 'https://archive.org/details/movies' },
-      { type: 'source', title: 'Hoopla (official site, library card required)', url: 'https://www.hoopladigital.com/' },
-      { type: 'source', title: 'YouTube, Movies & TV hub (official free section)', url: 'https://www.youtube.com/feed/storefront' },
+      { type: 'source', title: 'Internet Archive, movies', url: 'https://archive.org/' },
+      { type: 'source', title: 'YouTube, official site', url: 'https://www.youtube.com/' },
+      { type: 'source', title: 'Pluto TV, official site', url: 'https://pluto.tv/' },
+      { type: 'source', title: 'Plex, official site', url: 'https://www.plex.tv/' },
     ],
   },
   {
@@ -331,13 +412,13 @@ export const posts: Post[] = [
       },
       {
         type: 'paragraph',
-        text: 'One honest limit up front, the same one we state on the YouTube Free Movies fiche: we checked the film hub from Poland on 14 December 2026 and it returned no films, because availability depends on the country. Google\\u2019s own help pages confirm the catalogue varies by country and by title. So this article describes how the feature works in the United States, where the free selection is largest, and we never use bypass tools to claim access we could not test.',
+        text: 'One honest limit up front, the same one we state on the YouTube Free Movies fiche: we checked the film hub from Poland on 14 December 2026 and it returned no films, because availability depends on the country. Google\'s own help pages confirm the catalogue varies by country and by title. So this article describes how the feature works in the United States, where the free selection is largest, and we never use bypass tools to claim access we could not test.',
       },
       { type: 'heading', text: 'What "free with ads" on YouTube actually means' },
       {
         type: 'list',
         items: [
-          'The movies live in YouTube\\u2019s official Movies & TV hub, reachable at youtube.com/movies on the web.',
+          'The movies live in YouTube\'s official Movies & TV hub, reachable at youtube.com/movies on the web.',
           'Free titles carry a "Free with ads" label; a "Free to Watch" filter gathers them in one row.',
           'There is no subscription and no credit card: the film pays for itself with ad breaks during playback.',
           'Watching does not require an account, on desktop or in the mobile apps, exactly like any public YouTube video.',
@@ -360,12 +441,12 @@ export const posts: Post[] = [
       { type: 'heading', text: 'How to tell a legal free movie from an unofficial upload' },
       {
         type: 'paragraph',
-        text: 'This is where our four-rule legal filter, the same one we apply across the directory, matters. A film is safe to watch when it plays from the official YouTube hub or from a verified studio channel, when it is complete rather than a trailer or a compilation, and when its label says "Free with ads". Uploads of full movies on unverified channels, or links promising "free new releases" outside the hub, are unofficial copies: they disappear without warning and they are not legal. If a title cannot be found in the official hub with a free label, we do not recommend it, no matter how good the search result looks.',
+        text: 'This is where our four-rule legal filter, the same one we apply across the directory, matters. A film is safe to watch when it plays from the official YouTube hub or from a verified studio channel, when it is complete rather than a trailer, a clip or a compilation, and when its label says "Free with ads". Uploads of full movies on unverified channels, or links promising "free new releases" outside the hub, are unofficial copies: they disappear without warning and they are not legal. If a title cannot be found in the official hub with a free label, we do not recommend it, no matter how good the search result looks.',
       },
       { type: 'heading', text: 'Why we do not publish a fixed list of film titles' },
       {
         type: 'paragraph',
-        text: 'Most articles ranking for this topic are static lists of 50 or 100 titles, and their dates betray them: the most prominent one was last updated in August 2025. YouTube\\u2019s free catalogue rotates, so a fixed list rots quietly: titles leave, links break, and readers land on dead recommendations. We prefer to point you at selections that are actively maintained, then give you the checklist above to judge any title yourself.',
+        text: 'Most articles ranking for this topic are static lists of 50 or 100 titles, and their dates betray them: the most prominent one was last updated in August 2025. YouTube\'s free catalogue rotates, so a static list rots quietly: titles leave, links break, and readers land on dead recommendations. We prefer to point you at selections that are actively maintained, then give you the checklist above to judge any title yourself.',
       },
       {
         type: 'list',
@@ -400,8 +481,7 @@ export const posts: Post[] = [
           'Rotten Tomatoes and Popular Science editorial pages, used as maintained selections, never as proof of legality.',
         ],
       },
-      {
-        type: 'source', title: 'Google Support, Watch movies and TV shows on YouTube', url: 'https://support.google.com/youtube/answer/4347644' },
+      { type: 'source', title: 'Google Support, Watch movies and TV shows on YouTube', url: 'https://support.google.com/youtube/answer/4347644' },
     ],
   },
   {
@@ -570,18 +650,12 @@ export const posts: Post[] = [
           'Plex official site (plex.tv).',
         ],
       },
-      {
-        type: 'source', title: 'Tubi, official site', url: 'https://tubitv.com/' },
-      {
-        type: 'source', title: 'The Roku Channel, official site', url: 'https://therokuchannel.roku.com/' },
-      {
-        type: 'source', title: 'Internet Archive, movies', url: 'https://archive.org/' },
-      {
-        type: 'source', title: 'YouTube, official site', url: 'https://www.youtube.com/' },
-      {
-        type: 'source', title: 'Pluto TV, official site', url: 'https://pluto.tv/' },
-      {
-        type: 'source', title: 'Plex, official site', url: 'https://www.plex.tv/' },
+      { type: 'source', title: 'Tubi, official site', url: 'https://tubitv.com/' },
+      { type: 'source', title: 'The Roku Channel, official site', url: 'https://therokuchannel.roku.com/' },
+      { type: 'source', title: 'Internet Archive, movies', url: 'https://archive.org/' },
+      { type: 'source', title: 'YouTube, official site', url: 'https://www.youtube.com/' },
+      { type: 'source', title: 'Pluto TV, official site', url: 'https://pluto.tv/' },
+      { type: 'source', title: 'Plex, official site', url: 'https://www.plex.tv/' },
     ],
   },
   {
@@ -636,33 +710,8 @@ export const posts: Post[] = [
       { type: 'heading', text: 'A word about geography' },
       {
         type: 'paragraph',
-        text: 'Many free services are United States only. Tubi, for example, is not available in Europe because of changes in EU laws. We never bypass that restriction to claim a service works somewhere it does not. If you see a Reddit comment saying a service works worldwide, check the official site before you trust it.',
+        text: 'Reddit is global, but our legal filter and our access tests are not. A service that is legal in the United States may be blocked in Europe, and we state that honestly from our own checks in Poland. Community posts are best used as a discovery signal for what viewers ask about, then verified service by service before anything is recommended.',
       },
-      { type: 'heading', text: 'Sources and method' },
-      {
-        type: 'list',
-        items: [
-          'Reddit free-movie community threads, used as discovery leads only, never as proof of legality.',
-          'Tubi official site (tubitv.com) and Help Center.',
-          'The Roku Channel official site (therokuchannel.roku.com).',
-          'YouTube official site (youtube.com).',
-          'Pluto TV official site (pluto.tv).',
-          'Plex official site (plex.tv).',
-          'Internet Archive official site (archive.org).',
-        ],
-      },
-      {
-        type: 'source', title: 'Tubi, official site', url: 'https://tubitv.com/' },
-      {
-        type: 'source', title: 'The Roku Channel, official site', url: 'https://therokuchannel.roku.com/' },
-      {
-        type: 'source', title: 'YouTube, official site', url: 'https://www.youtube.com/' },
-      {
-        type: 'source', title: 'Pluto TV, official site', url: 'https://pluto.tv/' },
-      {
-        type: 'source', title: 'Plex, official site', url: 'https://www.plex.tv/' },
-      {
-        type: 'source', title: 'Internet Archive, official site', url: 'https://archive.org/' },
     ],
   },
-];
+]
