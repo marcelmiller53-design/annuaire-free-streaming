@@ -23,6 +23,75 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'tubi-free-movies-and-tv-shows',
+    title: 'Tubi Free Movies and TV Shows: The Complete Guide',
+    excerpt:
+      'Tubi is a legal, free, ad-supported streaming service owned by Fox Corporation. We explain how it works, whether you need an account, which devices it runs on, what the ads are like, and why it is a United States service. Tested from Poland in December 2026, without a VPN.',
+    date: '2026-12-23',
+    readTime: '9 min read',
+    keyword: 'tubi free movies and tv shows',
+    serviceSlug: 'tubi',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Tubi is one of the largest legal free streaming services in the United States. It is owned by Fox Corporation, it costs nothing, and it asks for no credit card. The trade-off is advertising: commercial breaks play during films and series, and those ads pay for the catalogue. This guide explains how Tubi works, whether you need an account, which devices it runs on, and where it is available. Every claim was checked against Tubi\'s official pages, and every test was run from Poland in December 2026 without a VPN or any bypass tool. Where Tubi is limited to the United States, we say so plainly. If you are looking for specific titles, remember that Tubi\'s catalogue rotates: instead of a frozen list, check the official catalogue directly, as our companion piece [Best Movies on Tubi Right Now](/blog/best-movies-on-tubi/) explains.',
+      },
+      { type: 'heading', text: 'What Tubi is and who owns it' },
+      {
+        type: 'paragraph',
+        text: 'Tubi is a free, ad-supported streaming service owned by Fox Corporation. It launched in 2014 and Fox acquired it in 2020. The service earns its money from advertising, not from subscriptions: there is no ad-free tier and no paid plan. Viewers watch commercial breaks during playback, and that advertising funds the films and series in the catalogue. Tubi is a legal service. The titles it shows are licensed from studios and distributors, so nothing on Tubi is a pirate copy, an unofficial mirror, or a cam recording.',
+      },
+      { type: 'heading', text: 'No account, no credit card: how to start watching' },
+      {
+        type: 'paragraph',
+        text: 'Tubi does not require an account. You can open the official website, pick a film or a series, and start watching immediately. No credit card is needed, because there is nothing to pay. Creating an account is free and optional: it stores your watchlist and remembers where you stopped in a film, so you can resume later on another device. Without an account, playback still works, but your progress and your watchlist do not carry over.',
+      },
+      { type: 'list', items: [
+          'Watch without registering: no email and no password required.',
+          'Free optional account: watchlist and resume playback across devices.',
+          'No credit card ever: Tubi has nothing to sell you.',
+        ] },
+      { type: 'heading', text: 'Devices: web browser, mobile apps, smart TVs' },
+      {
+        type: 'paragraph',
+        text: 'Tubi runs in a web browser on any computer, and as free apps for iPhone and Android phones. It is also available on smart TVs and streaming devices, including Amazon Fire TV, Android TV, Apple TV, Chromecast, Roku, Samsung smart TVs, and game consoles. On a television, you install the free Tubi app, open it, and pick a title: no Roku account and no Amazon subscription are required, just the free Tubi app. Supported devices change over time, so Tubi\'s official devices page is the best place to check whether your model is covered.',
+      },
+      { type: 'heading', text: 'Ads: what to expect' },
+      {
+        type: 'paragraph',
+        text: 'Because Tubi is free with advertising, commercial breaks play during films and series. The number and length of the breaks depend on the title, and there is no way to remove them inside Tubi: there is no paid ad-free option. If you want to watch without ads, the alternative is a paid service such as Disney+, Max or Netflix, which is a different business model. Tubi\'s model is the same one as broadcast television: you pay with your time and attention instead of with money.',
+      },
+      { type: 'heading', text: 'The catalogue: films and series, without fixed titles' },
+      {
+        type: 'paragraph',
+        text: 'Tubi\'s catalogue changes regularly. Licences expire and new ones are added, so a film available this month can leave the service next month. For that reason we do not publish a list of titles here: a printed list would be wrong within weeks. Open Tubi\'s official home page or the Tubi app and browse the categories instead: films, series, and sections such as new arrivals or titles leaving soon. Nothing you find there is a pirated upload: every title on Tubi is licensed. For help checking the official catalogue without trusting third-party link lists, see [Best Movies on Tubi Right Now](/blog/best-movies-on-tubi/).',
+      },
+      { type: 'heading', text: 'Geographic honesty: Tubi is a United States service' },
+      {
+        type: 'paragraph',
+        text: 'Tubi is documented for the United States. We tested Tubi from Poland in December 2026, without a VPN or any bypass tool. From Poland, tubitv.com redirected to a regional notice page and no film or series started playing. A viewer in Poland, or anywhere else in Europe, should not expect Tubi to work, and we did not use any tool to work around that limit. If you are outside the United States, treat Tubi as a US-only service. The legal free alternatives we tested from Poland include Plex, which played without an account, and the public domain films of the Internet Archive.',
+      },
+      { type: 'heading', text: 'The verdict' },
+      {
+        type: 'paragraph',
+        text: 'Tubi is a strong choice for free, legal streaming in the United States: no subscription, no credit card, a large rotating catalogue, and apps on most devices. The catches are honest ones: advertising plays during everything you watch, and the service is built for the United States. Our test from Poland confirmed that Tubi does not play from Europe. For viewers inside the United States, start with the official site and the free app. For viewers outside, look at Plex or Internet Archive instead.',
+      },
+      { type: 'heading', text: 'Frequently asked questions' },
+      {
+        type: 'list', items: [
+          'Q: Is Tubi really free? A: Yes. Tubi is ad-supported, like broadcast television. There is no subscription, no credit card, and no ad-free tier.',
+          'Q: Do I need an account to watch Tubi? A: No. An account is optional; it only stores your watchlist and your playback progress.',
+          'Q: Can I watch Tubi in Europe or from Poland? A: Not reliably. Our test from Poland showed a regional notice page and no playback, with no VPN used. Tubi is a United States service.',
+          'Q: Does Tubi have an ad-free option? A: No. Ads fund the catalogue and cannot be removed inside Tubi.',
+          'Q: Where can I see what movies are on Tubi right now? A: On Tubi\'s official home page and in the official app. The catalogue changes, so check there rather than in third-party lists.',
+        ] },
+      { type: 'heading', text: 'Sources' },
+      { type: 'source', title: 'Tubi, official site', url: 'https://tubitv.com/' },
+      { type: 'source', title: 'Tubi Help Center', url: 'https://tubitv.com/help-center' },
+      { type: 'source', title: 'Tubi, supported devices', url: 'https://tubitv.com/static/devices' },
+    ],
+  },
+  {
     slug: 'why-is-pluto-tv-free',
     title: 'Why Is Pluto TV Free? The Business Model Explained',
     excerpt:

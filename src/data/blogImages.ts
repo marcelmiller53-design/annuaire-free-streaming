@@ -76,4 +76,12 @@ export const blogImages: Record<string, BlogImage> = {
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Family_watches_television_together_at_home.jpg',
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'tubi-free-movies-and-tv-shows': {
+    src: '/images/blog/tubi-free-movies-and-tv-shows.jpg',
+    alt: 'Woman arranging a colorful blanket on a sofa in a bright living room',
+    credit: 'Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Woman_arranging_colorful_blanket_on_sofa_in_cozy_living_room_during_daytime.jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
   },};

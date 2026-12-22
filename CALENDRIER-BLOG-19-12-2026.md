@@ -324,7 +324,7 @@ Statut à mettre à jour après chaque publication. `⬜ à publier` / `✅ publ
 | 1 | 19/12/2026 | best-free-streaming-sites | ✅ publié | 19/12/2026 | /blog/best-free-streaming-sites/ |
 | 2 | 20/12/2026 | best-streaming-sites | ✅ publié | 20/12/2026 | /blog/best-streaming-sites/ |
 | 3 | 21/12/2026 | tubi-vs-pluto-tv-vs-roku | ✅ publié | 21/12/2026 | /blog/tubi-vs-pluto-tv-vs-roku/ |
-| 4 | 22/12/2026 | why-is-pluto-tv-free | ⬜ à publier | | |
+| 4 | 22/12/2026 | why-is-pluto-tv-free | ✅ publié | 22/12/2026 | /blog/why-is-pluto-tv-free/ | |
 | 5 | 23/12/2026 | tubi-free-movies-and-tv-shows | ⬜ à publier | | |
 | 6 | 24/12/2026 | roku-channel-free-movies | ⬜ à publier | | |
 | 7 | 25/12/2026 | internet-archive-movies | ⬜ à publier | | |
