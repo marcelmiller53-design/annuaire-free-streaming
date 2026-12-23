@@ -481,7 +481,7 @@ export const posts: Post[] = [
       },
       {
         type: 'paragraph',
-        text: 'One honest limit up front, the same one we state on the YouTube Free Movies fiche: we checked the film hub from Poland on 14 December 2026 and it returned no films, because availability depends on the country. Google\'s own help pages confirm the catalogue varies by country and by title. So this article describes how the feature works in the United States, where the free selection is largest, and we never use bypass tools to claim access we could not test.',
+        text: 'One honest limit up front, the same one we state on the YouTube Free Movies page: we checked the film hub from Poland on 14 December 2026 and it returned no films, because availability depends on the country. Google\'s own help pages confirm the catalogue varies by country and by title. So this article describes how the feature works in the United States, where the free selection is largest, and we never use bypass tools to claim access we could not test.',
       },
       { type: 'heading', text: 'What "free with ads" on YouTube actually means' },
       {
@@ -773,7 +773,7 @@ export const posts: Post[] = [
           'Open the official website or app, not a link shared in a comment.',
           'Run the full test: playback without an account, complete film, acceptable quality and ad load.',
           'Confirm the service is legal in the United States and note any geographic limit.',
-          'Only then add a fiche to the directory, with the test date and the official link.',
+          'Only then add a page to the directory, with the test date and the official link.',
         ],
       },
       { type: 'heading', text: 'A word about geography' },

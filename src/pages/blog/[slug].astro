@@ -99,7 +99,7 @@ export function getStaticPaths() {
         <strong>Access note for this article</strong>
         <p>
           Our check on {linkedService.checkedOn} from Poland could not confirm United States playback for {linkedService.name}.
-          The <a href={`/services/${linkedService.slug}/`}>service fiche</a> gives the exact status and source.
+          The <a href={`/services/${linkedService.slug}/`}>service page</a> gives the exact status and source.
         </p>
       </div>
     )}
@@ -114,7 +114,7 @@ export function getStaticPaths() {
     })}
 
     {linkedService && (
-      <p>Service tested in this article: <a href={`/services/${linkedService.slug}/`}>{linkedService.name} fiche</a>.</p>
+      <p>Service tested in this article: <a href={`/services/${linkedService.slug}/`}>{linkedService.name} page</a>.</p>
     )}
     <p><a href="/blog/">More articles</a> · <a href="/services/">Open the directory</a></p>
   </article>

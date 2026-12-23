@@ -51,7 +51,7 @@ export function getStaticPaths() {
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    'name': `${service.name} — Free Streaming Service Fiche`,
+    'name': `${service.name} — Free Streaming Service Page`,
     'url': `${site.url}/services/${service.slug}/`,
     'description': service.summary,
     'keywords': service.keyword ? service.keyword.term : undefined,
@@ -79,7 +79,7 @@ export function getStaticPaths() {
     <p class="lede">{service.summary}</p>
 
     <p class="service-seo">
-      {service.name} is a {service.model.toLowerCase()} for {service.catalog.toLowerCase()}. Available {service.country}. {service.accessLabel.toLowerCase()}. {service.adsLabel}. Stream on {service.devices.toLowerCase()}. This fiche was last checked on {service.checkedOn} and links only to the official website at {service.officialUrl}.{service.keyword ? ` It targets the search term "${service.keyword.term}".` : ''}
+      {service.name} is a {service.model.toLowerCase()} for {service.catalog.toLowerCase()}. Available {service.country}. {service.accessLabel.toLowerCase()}. {service.adsLabel}. Stream on {service.devices.toLowerCase()}. This page was last checked on {service.checkedOn} and links only to the official website at {service.officialUrl}.{service.keyword ? ` It targets the search term "${service.keyword.term}".` : ''}
     </p>
 
     <div class="button-row">
@@ -117,7 +117,7 @@ export function getStaticPaths() {
       {service.steps.map((step) => <li>{step}</li>)}
     </ol>
 
-    <h2>Official sources for this fiche</h2>
+    <h2>Official sources for this page</h2>
     <ul class="source-list">
       {service.sources.map((source) => (
         <li><a href={source.url} target="_blank" rel="noopener">{source.label}</a></li>

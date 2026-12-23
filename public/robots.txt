@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://freemoviewebsiteslist.com/sitemap.xml
 Sitemap: https://freemoviewebsiteslist.com/sitemap-index.xml
 
 # Domain: freemoviewebsiteslist.com
