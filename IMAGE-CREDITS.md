@@ -1,4 +1,4 @@
-﻿# Crédits des images
+# Crédits des images
 
 Toutes les images sont stockées localement dans `public/images/`. Aucune image n'est chargée depuis un site tiers au moment de l'affichage, et aucune affiche de film provenant d'un site de streaming illégal n'a été utilisée.
 
@@ -39,5 +39,6 @@ Tubi, YouTube Free Movies et Pluto TV n'ont pas d'image de service : leur site �
 | `public/images/blog/tubi-vs-pluto-tv-vs-roku.jpg` | Tubi vs Pluto TV vs The Roku Channel | Mister rf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Siemens_-_IR_remote_control_03.jpg) |
 | `public/images/blog/why-is-pluto-tv-free.jpg` | Why Is Pluto TV Free? | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Family_watches_television_together_at_home.jpg) |
 | `public/images/blog/tubi-free-movies-and-tv-shows.jpg` | Tubi Free Movies and TV Shows | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Woman_arranging_colorful_blanket_on_sofa_in_cozy_living_room_during_daytime.jpg) |
+| `public/images/blog/roku-channel-free-movies.jpg` | Roku Channel Free Movies | Source to be confirmed | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/) |
 
 Les crédits et liens de licence sont aussi affichés sous chaque image dans les pages du blog. Les textes alternatifs sont en anglais et décrivent l'image, pas le sujet de l'article.

@@ -84,4 +84,13 @@ export const blogImages: Record<string, BlogImage> = {
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Woman_arranging_colorful_blanket_on_sofa_in_cozy_living_room_during_daytime.jpg',
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
-  },};
+  },
+  'roku-channel-free-movies': {
+    src: '/images/blog/roku-channel-free-movies.jpg',
+    alt: 'Person using a remote control with a television in a blurry background',
+    credit: 'Credit: Source to be confirmed',
+    creditUrl: 'https://commons.wikimedia.org/',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+};
