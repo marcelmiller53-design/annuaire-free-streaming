@@ -71,9 +71,9 @@ export const blogImages: Record<string, BlogImage> = {
   },
   'why-is-pluto-tv-free': {
     src: '/images/blog/why-is-pluto-tv-free.jpg',
-    alt: 'Television screen with advertising banner illustrating FAST channel model',
+    alt: 'Woman sitting on a couch wrapped in a blanket, holding a remote control and watching television',
     credit: 'Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Family_watches_television_together_at_home.jpg',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Woman_sitting_on_a_couch_watching_television_while_covered_with_a_blanket.jpg',
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
   },
