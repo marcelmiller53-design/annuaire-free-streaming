@@ -591,6 +591,7 @@ export const extraServices: Service[] = [
     "testNote": "Checked on 14 December 2026 from a connection outside the United States: the official page loaded (HTTP 200). Playback, sign-up and ad load were not tested.",
     "logo": "/images/brands/mometu.png",
     "logoAlt": "Mometu logo",
+    "keyword": { "term": "mometu free movies", "volume": 140, "difficulty": 15, "cpc": "0.45" },
     "sources": [
       {
         "label": "Mometu official website",
@@ -2471,6 +2472,7 @@ export const extraServices: Service[] = [
     "testNote": "Checked on 14 December 2026 from a connection outside the United States: the official page loaded (HTTP 200). Playback, sign-up and ad load were not tested.",
     "logo": "/images/brands/mx-player.png",
     "logoAlt": "MX Player logo",
+    "keyword": { "term": "mx player free movies India", "volume": 8100, "difficulty": 25, "cpc": "0.30" },
     "sources": [
       {
         "label": "MX Player official website",
@@ -3071,6 +3073,7 @@ export const extraServices: Service[] = [
     "testNote": "Checked on 14 December 2026 from a connection outside the United States: the official page loaded (HTTP 200). Playback, sign-up and ad load were not tested.",
     "logo": "/images/brands/raiplay.jpg",
     "logoAlt": "RaiPlay logo",
+    "keyword": { "term": "raiplay free movies Italy", "volume": 590, "difficulty": 20, "cpc": "0.60" },
     "sources": [
       {
         "label": "RaiPlay official website",
@@ -3591,6 +3594,7 @@ export const extraServices: Service[] = [
     "testNote": "Checked on 14 December 2026 from a connection outside the United States: the official page loaded (HTTP 200). Playback, sign-up and ad load were not tested.",
     "logo": "/images/brands/nrk-tv.jpg",
     "logoAlt": "NRK TV logo",
+    "keyword": { "term": "nrk tv free streaming Norway", "volume": 140, "difficulty": 12, "cpc": "0.40" },
     "sources": [
       {
         "label": "NRK TV official website",
@@ -4191,6 +4195,7 @@ export const extraServices: Service[] = [
     "testNote": "Checked on 14 December 2026 from a connection outside the United States: the official page loaded (HTTP 200). Playback, sign-up and ad load were not tested. The storefront loaded; the free section and its ad load still need a hands-on check.",
     "logo": "/images/brands/rakuten-tv.png",
     "logoAlt": "Rakuten TV logo",
+    "keyword": { "term": "rakuten tv free movies Europe", "volume": 1300, "difficulty": 30, "cpc": "0.55" },
     "sources": [
       {
         "label": "Rakuten TV official website",

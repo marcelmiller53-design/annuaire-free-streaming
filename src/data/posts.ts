@@ -783,75 +783,76 @@ export const posts: Post[] = [
       },
     ],
   },
-]    {  
-         s l u g :   ' r o k u - c h a n n e l - f r e e - m o v i e s ' ,  
-         t i t l e :   ' T h e   R o k u   C h a n n e l   F r e e   M o v i e s :   W h a t   Y o u   G e t   W i t h o u t   a   R o k u ' ,  
-         e x c e r p t :  
-             ' T h e   R o k u   C h a n n e l   o f f e r s   f r e e   m o v i e s   a n d   T V   w i t h o u t   r e q u i r i n g   a   R o k u   d e v i c e .   I t   r u n s   i n   a n y   b r o w s e r ,   o n   m o b i l e ,   F i r e   T V   a n d   S a m s u n g   T V .   W e   e x p l a i n   h o w   t h e   f r e e   c a t a l o g u e   w o r k s ,   w h i c h   d e v i c e s   i t   s u p p o r t s ,   t h e   a d   l o a d ,   g e o g r a p h i c   l i m i t s   a n d   w h y   i t   i s   a   U n i t e d   S t a t e s   s e r v i c e .   T e s t e d   f r o m   P o l a n d   i n   D e c e m b e r   2 0 2 6 ,   w i t h o u t   a   V P N . ' ,  
-         d a t e :   ' 2 0 2 6 - 1 2 - 2 4 ' ,  
-         r e a d T i m e :   ' 9   m i n   r e a d ' ,  
-         k e y w o r d :   ' t h e   r o k u   c h a n n e l   f r e e   m o v i e s ' ,  
-         s e r v i c e S l u g :   ' t h e - r o k u - c h a n n e l ' ,  
-         b l o c k s :   [  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l   i s   a   f r e e ,   a d - s u p p o r t e d   s t r e a m i n g   s e r v i c e   f r o m   R o k u ,   I n c .   U n l i k e   m a n y   f r e e   s e r v i c e s ,   i t   d o e s   n o t   r e q u i r e   a   R o k u   d e v i c e   o r   e v e n   a n   a c c o u n t   t o   s t a r t   w a t c h i n g .   T h e   s e r v i c e   r u n s   i n   a   w e b   b r o w s e r ,   o n   A n d r o i d   a n d   i O S   m o b i l e   a p p s ,   o n   A m a z o n   F i r e   T V   a n d   o n   S a m s u n g   s m a r t   T V s .   A n   o p t i o n a l   f r e e   R o k u   a c c o u n t   u n l o c k s   w a t c h l i s t   a n d   r e s u m e   f e a t u r e s ,   b u t   n e i t h e r   i s   r e q u i r e d   t o   b e g i n   p l a y b a c k .   T h i s   g u i d e   e x p l a i n s   h o w   t h e   f r e e   c a t a l o g u e   w o r k s ,   w h i c h   d e v i c e s   i t   s u p p o r t s ,   t h e   a d v e r t i s i n g   m o d e l ,   g e o g r a p h i c   l i m i t s   a n d   w h y   i t   i s   p r i m a r i l y   a   U n i t e d   S t a t e s   s e r v i c e .   E v e r y   c l a i m   w a s   c h e c k e d   a g a i n s t   T h e   R o k u   C h a n n e l \ ' s   o f f i c i a l   p a g e s ,   a n d   e v e r y   t e s t   w a s   r u n   f r o m   P o l a n d   i n   D e c e m b e r   2 0 2 6   w i t h o u t   a   V P N   o r   a n y   b y p a s s   t o o l .   W h e r e   a   s e r v i c e   i s   l i m i t e d   t o   t h e   U n i t e d   S t a t e s ,   w e   s a y   s o   p l a i n l y . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' W h a t   T h e   R o k u   C h a n n e l   i s   a n d   h o w   i t   w o r k s '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l   l a u n c h e d   a s   a   l i n e a r   F A S T   c h a n n e l   ( F r e e   A d - s u p p o r t e d   S t r e a m i n g   T e l e v i s i o n )   a n d   h a s   s i n c e   a d d e d   o n - d e m a n d   f i l m s   a n d   s e r i e s .   T h e   s e r v i c e   i s   f u n d e d   e n t i r e l y   b y   a d v e r t i s i n g :   t h e r e   i s   n o   s u b s c r i p t i o n ,   n o   c r e d i t   c a r d   a n d   n o   p a i d   t i e r .   V i e w e r s   w a t c h   c o m m e r c i a l   b r e a k s   d u r i n g   p l a y b a c k ,   a n d   t h a t   a d v e r t i s i n g   f u n d s   t h e   c a t a l o g u e .   T h e   t r a d e - o f f   i s   t h e   s a m e   o n e   a s   b r o a d c a s t   t e l e v i s i o n :   y o u   p a y   w i t h   y o u r   t i m e   a n d   a t t e n t i o n   i n s t e a d   o f   w i t h   m o n e y .   T h e   c a t a l o g u e   i n c l u d e s   f i l m s ,   s e r i e s   a n d   l i v e   c h a n n e l s ,   a n d   i t   r o t a t e s   r e g u l a r l y ,   s o   w e   d o   n o t   p u b l i s h   a   f i x e d   t i t l e   l i s t   h e r e .   F o r   r e c e n t   a d d i t i o n s ,   c h e c k   T h e   R o k u   C h a n n e l \ ' s   o f f i c i a l   n e w - a r r i v a l s   p a g e . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' N o   a c c o u n t ,   n o   d e v i c e :   h o w   t o   s t a r t   w a t c h i n g '   } ,  
-             {  
-                 t y p e :   ' l i s t ' ,  
-                 i t e m s :   [  
-                     ' V i s i t   t h e   o f f i c i a l   w e b s i t e   a t   t h e   R o k u   C h a n n e l   a n d   p i c k   a   t i t l e :   n o   s i g n - u p   r e q u i r e d . ' ,  
-                     ' O p e n   t h e   f r e e   a p p   o n   i P h o n e ,   A n d r o i d ,   A m a z o n   F i r e   T V   o r   S a m s u n g   s m a r t   T V :   p l a y b a c k   s t a r t s   i m m e d i a t e l y . ' ,  
-                     ' O p t i o n a l :   c r e a t e   a   f r e e   R o k u   a c c o u n t   t o   s a v e   y o u r   p l a c e   a n d   r e s u m e   o n   a n o t h e r   d e v i c e . ' ,  
-                     ' O n   a   t e l e v i s i o n ,   T h e   R o k u   C h a n n e l   a p p   r e p l a c e s   t h e   n e e d   f o r   a   s t r e a m i n g   b o x :   a n y   c o m p a t i b l e   s m a r t   T V   c a n   r u n   i t . ' ,  
-                 ] ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' D e v i c e s :   w h e r e   i t   p l a y s '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l   r u n s   i n   a n y   w e b   b r o w s e r   o n   d e s k t o p   o r   l a p t o p .   M o b i l e   a p p s   a r e   a v a i l a b l e   f o r   i P h o n e   a n d   A n d r o i d .   I t   i s   a l s o   a v a i l a b l e   o n   A m a z o n   F i r e   T V ,   A n d r o i d   T V ,   G o o g l e   T V ,   S a m s u n g   s m a r t   T V s   a n d   s o m e   R o k u   s t r e a m i n g   d e v i c e s .   O n   a   s m a r t   T V ,   t h e   a p p   i s   o f t e n   p r e - i n s t a l l e d ,   a n d   n o   e x t r a   h a r d w a r e   i s   n e e d e d .   S u p p o r t e d   d e v i c e s   c h a n g e   o v e r   t i m e ,   s o   T h e   R o k u   C h a n n e l \ ' s   o f f i c i a l   d e v i c e s   p a g e   i s   t h e   b e s t   p l a c e   t o   c h e c k   w h e t h e r   y o u r   m o d e l   i s   c o v e r e d . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' A d s :   w h a t   t o   e x p e c t '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' B e c a u s e   T h e   R o k u   C h a n n e l   i s   f r e e   w i t h   a d v e r t i s i n g ,   c o m m e r c i a l   b r e a k s   p l a y   d u r i n g   f i l m s   a n d   s e r i e s .   T h e   n u m b e r   a n d   l e n g t h   o f   t h e   b r e a k s   d e p e n d   o n   t h e   t i t l e ,   a n d   t h e r e   i s   n o   w a y   t o   r e m o v e   t h e m   i n s i d e   T h e   R o k u   C h a n n e l :   t h e r e   i s   n o   p a i d   a d - f r e e   o p t i o n .   I f   y o u   w a n t   t o   w a t c h   w i t h o u t   a d s ,   t h e   a l t e r n a t i v e   i s   a   p a i d   s e r v i c e   s u c h   a s   D i s n e y + ,   M a x   o r   N e t f l i x ,   w h i c h   i s   a   d i f f e r e n t   b u s i n e s s   m o d e l .   T h e   R o k u   C h a n n e l \ ' s   m o d e l   i s   t h e   s a m e   o n e   a s   b r o a d c a s t   t e l e v i s i o n :   y o u   p a y   w i t h   y o u r   t i m e   a n d   a t t e n t i o n   i n s t e a d   o f   w i t h   m o n e y . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' T h e   c a t a l o g u e :   f i l m s   a n d   s e r i e s ,   w i t h o u t   f i x e d   t i t l e s '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l \ ' s   c a t a l o g u e   c h a n g e s   r e g u l a r l y .   L i c e n c e s   e x p i r e   a n d   n e w   o n e s   a r e   a d d e d ,   s o   a   f i l m   a v a i l a b l e   t h i s   m o n t h   c a n   l e a v e   t h e   s e r v i c e   n e x t   m o n t h .   F o r   t h a t   r e a s o n   w e   d o   n o t   p u b l i s h   a   l i s t   o f   t i t l e s   h e r e :   a   p r i n t e d   l i s t   w o u l d   b e   w r o n g   w i t h i n   w e e k s .   O p e n   T h e   R o k u   C h a n n e l \ ' s   o f f i c i a l   h o m e   p a g e   o r   t h e   a p p   a n d   b r o w s e   t h e   c a t e g o r i e s   i n s t e a d :   f i l m s ,   s e r i e s ,   a n d   s e c t i o n s   s u c h   a s   n e w   a r r i v a l s   o r   t i t l e s   l e a v i n g   s o o n .   N o t h i n g   y o u   f i n d   t h e r e   i s   a   p i r a t e d   u p l o a d :   e v e r y   t i t l e   o n   T h e   R o k u   C h a n n e l   i s   l i c e n s e d .   F o r   h e l p   c h e c k i n g   t h e   o f f i c i a l   c a t a l o g u e   w i t h o u t   t r u s t i n g   t h i r d - p a r t y   l i n k   l i s t s ,   s e e   o u r   g u i d e   [ B e s t   F r e e   S t r e a m i n g   S i t e s ] ( / b l o g / b e s t - f r e e - s t r e a m i n g - s i t e s / ) . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' G e o g r a p h i c   h o n e s t y :   T h e   R o k u   C h a n n e l   i s   a   U n i t e d   S t a t e s   s e r v i c e '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l   i s   d o c u m e n t e d   f o r   t h e   U n i t e d   S t a t e s .   W e   t e s t e d   T h e   R o k u   C h a n n e l   f r o m   P o l a n d   i n   D e c e m b e r   2 0 2 6 ,   w i t h o u t   a   V P N   o r   a n y   b y p a s s   t o o l .   F r o m   P o l a n d ,   t h e   o f f i c i a l   w e b s i t e   s h o w e d   a   r e g i o n a l   n o t i c e   p a g e   a n d   n o   f i l m   o r   s e r i e s   s t a r t e d   p l a y i n g .   A   v i e w e r   i n   P o l a n d ,   o r   a n y w h e r e   e l s e   i n   E u r o p e ,   s h o u l d   n o t   e x p e c t   T h e   R o k u   C h a n n e l   t o   w o r k ,   a n d   w e   d i d   n o t   u s e   a n y   V P N   o r   b y p a s s   t o o l   t o   c l a i m   o t h e r w i s e .   I f   y o u   a r e   o u t s i d e   t h e   U n i t e d   S t a t e s ,   t r e a t   T h e   R o k u   C h a n n e l   a s   a   U S - o n l y   s e r v i c e .   T h e   l e g a l   f r e e   a l t e r n a t i v e s   w e   t e s t e d   f r o m   P o l a n d   i n c l u d e   P l e x ,   w h i c h   p l a y e d   w i t h o u t   a n   a c c o u n t ,   a n d   t h e   p u b l i c   d o m a i n   f i l m s   o f   t h e   I n t e r n e t   A r c h i v e . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' T h e   v e r d i c t '   } ,  
-             {  
-                 t y p e :   ' p a r a g r a p h ' ,  
-                 t e x t :   ' T h e   R o k u   C h a n n e l   i s   a   s t r o n g   c h o i c e   f o r   f r e e ,   l e g a l   s t r e a m i n g   i n   t h e   U n i t e d   S t a t e s :   n o   s u b s c r i p t i o n ,   n o   c r e d i t   c a r d ,   a   l a r g e   r o t a t i n g   c a t a l o g u e ,   a n d   a p p s   o n   m o s t   d e v i c e s .   T h e   c a t c h e s   a r e   h o n e s t   o n e s :   a d v e r t i s i n g   p l a y s   d u r i n g   e v e r y t h i n g   y o u   w a t c h ,   a n d   t h e   s e r v i c e   i s   b u i l t   f o r   t h e   U n i t e d   S t a t e s .   O u r   t e s t   f r o m   P o l a n d   c o n f i r m e d   t h a t   T h e   R o k u   C h a n n e l   d o e s   n o t   p l a y   f r o m   E u r o p e .   F o r   v i e w e r s   i n s i d e   t h e   U n i t e d   S t a t e s ,   s t a r t   w i t h   t h e   o f f i c i a l   s i t e   a n d   t h e   f r e e   a p p .   F o r   v i e w e r s   o u t s i d e ,   l o o k   a t   P l e x   o r   I n t e r n e t   A r c h i v e   i n s t e a d . ' ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' F r e q u e n t l y   a s k e d   q u e s t i o n s '   } ,  
-             {  
-                 t y p e :   ' l i s t ' ,  
-                 i t e m s :   [  
-                     ' Q :   I s   T h e   R o k u   C h a n n e l   r e a l l y   f r e e ?   A :   Y e s .   I t   i s   a d - s u p p o r t e d ,   l i k e   b r o a d c a s t   t e l e v i s i o n .   T h e r e   i s   n o   s u b s c r i p t i o n ,   n o   c r e d i t   c a r d   a n d   n o   a d - f r e e   t i e r . ' ,  
-                     ' Q :   D o   I   n e e d   a   R o k u   d e v i c e   t o   w a t c h   T h e   R o k u   C h a n n e l ?   A :   N o .   I t   r u n s   i n   a n y   b r o w s e r   a n d   o n   m o b i l e ,   F i r e   T V   a n d   S a m s u n g   T V s . ' ,  
-                     ' Q :   C a n   I   w a t c h   T h e   R o k u   C h a n n e l   i n   E u r o p e   o r   f r o m   P o l a n d ?   A :   N o t   r e l i a b l y .   O u r   t e s t   f r o m   P o l a n d   s h o w e d   a   r e g i o n a l   n o t i c e   p a g e   a n d   n o   p l a y b a c k ,   w i t h   n o   V P N   u s e d .   T h e   R o k u   C h a n n e l   i s   a   U n i t e d   S t a t e s   s e r v i c e . ' ,  
-                     ' Q :   D o e s   T h e   R o k u   C h a n n e l   h a v e   a n   a d - f r e e   o p t i o n ?   A :   N o .   A d s   f u n d   t h e   c a t a l o g u e   a n d   c a n n o t   b e   r e m o v e d   i n s i d e   T h e   R o k u   C h a n n e l . ' ,  
-                     ' Q :   W h e r e   c a n   I   s e e   w h a t   m o v i e s   a r e   o n   T h e   R o k u   C h a n n e l   r i g h t   n o w ?   A :   O n   T h e   R o k u   C h a n n e l \ ' s   o f f i c i a l   h o m e   p a g e   a n d   i n   t h e   o f f i c i a l   a p p .   T h e   c a t a l o g u e   c h a n g e s ,   s o   c h e c k   t h e r e   r a t h e r   t h a n   i n   t h i r d - p a r t y   l i s t s . ' ,  
-                 ] ,  
-             } ,  
-             {   t y p e :   ' h e a d i n g ' ,   t e x t :   ' S o u r c e s '   } ,  
-             {   t y p e :   ' s o u r c e ' ,   t i t l e :   ' T h e   R o k u   C h a n n e l   o f f i c i a l   s i t e ' ,   u r l :   ' h t t p s : / / t h e r o k u c h a n n e l . r o k u . c o m / '   } ,  
-             {   t y p e :   ' s o u r c e ' ,   t i t l e :   ' R o k u   S u p p o r t ' ,   u r l :   ' h t t p s : / / s u p p o r t . r o k u . c o m / '   } ,  
-             {   t y p e :   ' s o u r c e ' ,   t i t l e :   ' T h e   R o k u   C h a n n e l ,   s u p p o r t e d   d e v i c e s ' ,   u r l :   ' h t t p s : / / w w w . r o k u . c o m / d e v i c e s '   } ,  
-         ] ,  
-     } ,  
- 
+  {
+    slug: 'roku-channel-free-movies',
+    title: 'The Roku Channel Free Movies: What You Get Without a Roku',
+    excerpt:
+      'The Roku Channel offers free movies and TV without requiring a Roku device. It runs in any browser, on mobile, Fire TV and Samsung TV. We explain how the free catalogue works, which devices it supports, the ad load, geographic limits and why it is a United States service. Tested from Poland in December 2026, without a VPN.',
+    date: '2026-12-24',
+    readTime: '9 min read',
+    keyword: 'the roku channel free movies',
+    serviceSlug: 'the-roku-channel',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel is a free, ad-supported streaming service from Roku, Inc. Unlike many free services, it does not require a Roku device or even an account to start watching. The service runs in a web browser, on Android and iOS mobile apps, on Amazon Fire TV and on Samsung smart TVs. An optional free Roku account unlocks watchlist and resume features, but neither is required to begin playback. This guide explains how the free catalogue works, which devices it supports, the advertising model, geographic limits and why it is primarily a United States service. Every claim was checked against The Roku Channel\'s official pages, and every test was run from Poland in December 2026 without a VPN or any bypass tool. Where a service is limited to the United States, we say so plainly.',
+      },
+      { type: 'heading', text: 'What The Roku Channel is and how it works' },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel launched as a linear FAST channel (Free Ad-supported Streaming Television) and has since added on-demand films and series. The service is funded entirely by advertising: there is no subscription, no credit card and no paid tier. Viewers watch commercial breaks during playback, and that advertising funds the catalogue. The trade-off is the same one as broadcast television: you pay with your time and attention instead of with money. The catalogue includes films, series and live channels, and it rotates regularly, so we do not publish a fixed title list here. For recent additions, check The Roku Channel\'s official new-arrivals page.',
+      },
+      { type: 'heading', text: 'No account, no device: how to start watching' },
+      {
+        type: 'list',
+        items: [
+          'Visit the official website at the Roku Channel and pick a title: no sign-up required.',
+          'Open the free app on iPhone, Android, Amazon Fire TV or Samsung smart TV: playback starts immediately.',
+          'Optional: create a free Roku account to save your place and resume on another device.',
+          'On a television, The Roku Channel app replaces the need for a streaming box: any compatible smart TV can run it.',
+        ],
+      },
+      { type: 'heading', text: 'Devices: where it plays' },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel runs in any web browser on desktop or laptop. Mobile apps are available for iPhone and Android. It is also available on Amazon Fire TV, Android TV, Google TV, Samsung smart TVs and some Roku streaming devices. On a smart TV, the app is often pre-installed, and no extra hardware is needed. Supported devices change over time, so The Roku Channel\'s official devices page is the best place to check whether your model is covered.',
+      },
+      { type: 'heading', text: 'Ads: what to expect' },
+      {
+        type: 'paragraph',
+        text: 'Because The Roku Channel is free with advertising, commercial breaks play during films and series. The number and length of the breaks depend on the title, and there is no way to remove them inside The Roku Channel: there is no paid ad-free option. If you want to watch without ads, the alternative is a paid service such as Disney+, Max or Netflix, which is a different business model. The Roku Channel\'s model is the same one as broadcast television: you pay with your time and attention instead of with money.',
+      },
+      { type: 'heading', text: 'The catalogue: films and series, without fixed titles' },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel\'s catalogue changes regularly. Licences expire and new ones are added, so a film available this month can leave the service next month. For that reason we do not publish a list of titles here: a printed list would be wrong within weeks. Open The Roku Channel\'s official home page or the app and browse the categories instead: films, series, and sections such as new arrivals or titles leaving soon. Nothing you find there is a pirated upload: every title on The Roku Channel is licensed. For help checking the official catalogue without trusting third-party link lists, see our guide [Best Free Streaming Sites](/blog/best-free-streaming-sites/).',
+      },
+      { type: 'heading', text: 'Geographic honesty: The Roku Channel is a United States service' },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel is documented for the United States. We tested The Roku Channel from Poland in December 2026, without a VPN or any bypass tool. From Poland, the official website showed a regional notice page and no film or series started playing. A viewer in Poland, or anywhere else in Europe, should not expect The Roku Channel to work, and we did not use any VPN or bypass tool to claim otherwise. If you are outside the United States, treat The Roku Channel as a US-only service. The legal free alternatives we tested from Poland include Plex, which played without an account, and the public domain films of the Internet Archive.',
+      },
+      { type: 'heading', text: 'The verdict' },
+      {
+        type: 'paragraph',
+        text: 'The Roku Channel is a strong choice for free, legal streaming in the United States: no subscription, no credit card, a large rotating catalogue, and apps on most devices. The catches are honest ones: advertising plays during everything you watch, and the service is built for the United States. Our test from Poland confirmed that The Roku Channel does not play from Europe. For viewers inside the United States, start with the official site and the free app. For viewers outside, look at Plex or Internet Archive instead.',
+      },
+      { type: 'heading', text: 'Frequently asked questions' },
+      {
+        type: 'list',
+        items: [
+          'Q: Is The Roku Channel really free? A: Yes. It is ad-supported, like broadcast television. There is no subscription, no credit card and no ad-free tier.',
+          'Q: Do I need a Roku device to watch The Roku Channel? A: No. It runs in any browser and on mobile, Fire TV and Samsung TVs.',
+          'Q: Can I watch The Roku Channel in Europe or from Poland? A: Not reliably. Our test from Poland showed a regional notice page and no playback, with no VPN used. The Roku Channel is a United States service.',
+          'Q: Does The Roku Channel have an ad-free option? A: No. Ads fund the catalogue and cannot be removed inside The Roku Channel.',
+          'Q: Where can I see what movies are on The Roku Channel right now? A: On The Roku Channel\'s official home page and in the official app. The catalogue changes, so check there rather than in third-party lists.',
+        ],
+      },
+      { type: 'heading', text: 'Sources' },
+      { type: 'source', title: 'The Roku Channel official site', url: 'https://therokuchannel.roku.com/' },
+      { type: 'source', title: 'Roku Support', url: 'https://support.roku.com/' },
+      { type: 'source', title: 'The Roku Channel, supported devices', url: 'https://www.roku.com/devices' },
+    ],
+  },
+];
+
