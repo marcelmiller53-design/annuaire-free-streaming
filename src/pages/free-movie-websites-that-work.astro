@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const tested = services.filter((s) => s.statusTone === 'tested');
+const noAccountTested = tested.filter((s) => s.accessFilter === 'no-account');
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="Free Movie Websites That Work: Tested Services"
+  description="Free movie websites where playback was actually tested, with honest geographic limits. Plex, Internet Archive and the services checked against official sources."
+  canonical="/free-movie-websites-that-work/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Free movie websites that work',
+      'item': `${site.url}/free-movie-websites-that-work/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Free Movie Websites That Work: Tested Services',
+    'url': `${site.url}/free-movie-websites-that-work/`,
+    'description': 'Free movie websites where playback was actually tested, with honest geographic limits. Plex, Internet Archive and the services checked against official sources.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / Free movie websites that work</p>
+    <h1>Free Movie Websites That Work: Tested Services</h1>
+    <p class="guide-lede">
+      Many lists of free movie websites are just link collections. This page is different: it covers services where we actually opened the official page and, where reachable, started playback. We state plainly what worked, what did not, and which services are blocked from Europe — so you do not waste time on a service that will not play where you are.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{tested.length}</strong>
+        <span>services where playback or official access was tested</span>
+      </div>
+      <div class="stat-box">
+        <strong>{noAccountTested.length}</strong>
+        <span>tested services with no account needed</span>
+      </div>
+      <div class="stat-box">
+        <strong>from Poland, 14 Dec 2026</strong>
+        <span>no VPN or bypass tool used</span>
+      </div>
+    </div>
+
+    <h2>How we test</h2>
+    <p>
+      Every check was run from Poland on 14 December 2026, with no account created, no credit card entered, no VPN or proxy, and no CAPTCHA bypass. We opened the official homepage of each service, noted whether it loaded, whether playback started, and what access conditions the official pages state. Where a service blocked our connection, we report "blocked" rather than guessing at the American catalogue.
+    </p>
+    <ul>
+      <li><strong>Tested:</strong> the official page loaded and playback could be confirmed (where reachable).</li>
+      <li><strong>Partial:</strong> the page loaded or partly loaded, but full playback could not be confirmed.</li>
+      <li><strong>Blocked:</strong> the official page returned a regional restriction, anti-bot error or could not be analysed from Europe.</li>
+    </ul>
+
+    <h2>Services where playback was tested</h2>
+    <p>
+      Plex is the service where we could confirm playback: its free catalogue opened and a title started playing from Poland without an account. The Internet Archive also loads and its public-domain films can be played and downloaded. The American services (Tubi, Pluto TV, YouTube Free Movies and The Roku Channel) showed regional restriction pages from Europe, so their US playback remains unverified by us.
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>What we could verify</th>
+            <th>Account</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Official site</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => {
+            const note = s.statusTone === 'tested'
+              ? 'Official page loaded; playback started in our test.'
+              : s.statusTone === 'partial'
+                ? 'Official page reached; full playback not confirmed.'
+                : 'Official page blocked or region-restricted from our test location.';
+            return (
+              <tr>
+                <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+                <td>{note}</td>
+                <td>{s.accessLabel}</td>
+                <td>{s.country}</td>
+                <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+                <td><a href={s.officialUrl} target="_blank" rel="noopener">Visit official site</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="guide-note">All {services.length} directory services checked on 14 December 2026 from Europe, without a VPN. "Playback blocked here" is a geographic limit, not a judgement on legality.</p>
+    </div>
+
+    <h2>What works from outside the United States</h2>
+    <div class="callout callout--ok">
+      <p><strong>Plex</strong> is the clearest option from outside the United States: its free catalogue opened and played from Poland without an account in our test. The <strong>Internet Archive</strong> is worldwide, with public-domain films you can stream and download legally.</p>
+    </div>
+    <p>
+      Tubi, Pluto TV and YouTube Free Movies are documented for the United States. From our European test connection they showed a regional restriction instead of the catalogue. We do not use a VPN or bypass tool to claim access we could not verify. If you are in Europe, start with Plex or the Internet Archive; if you are in the United States, the full directory is open to you.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Why do so many services say "blocked from Europe"?</summary>
+        <p>Streaming rights are sold territory by territory. Services such as Tubi and Pluto TV focus on the United States and show a regional restriction page outside it. We state that honestly rather than pretending the catalogue is available.</p>
+      </details>
+      <details>
+        <summary>Does "tested" mean you watched a full film?</summary>
+        <p>No. "Tested" means the official page loaded and, where reachable, a title started playing in the player. We did not watch full films or measure every ad break. Each service page explains the exact scope of its test.</p>
+      </details>
+      <details>
+        <summary>Will a blocked service work for me in the United States?</summary>
+        <p>Probably, but we cannot guarantee it from our test location. Check the service's official page and help centre from the United States before relying on it.</p>
+      </details>
+      <details>
+        <summary>Is this different from the directory?</summary>
+        <p>Yes. The directory lists every service with its facts; this page focuses on what we could actually verify by opening and playing, with honest limits stated up front.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/safe-free-movie-websites/">
+          <strong>Safe free movie websites</strong>
+          <span>How to tell legal from unofficial, with the legal checker.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-no-sign-up/">
+          <strong>Free movie websites with no sign-up</strong>
+          <span>Services you can watch without creating an account.</span>
+        </a>
+        <a class="guide-card" href="/new-free-movie-websites/">
+          <strong>New free movie websites</strong>
+          <span>Recently checked services and catalogue changes.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026.
+    </p>
+  </section>
+</BaseLayout>

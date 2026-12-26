@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="Legal Alternatives to 123Movies and Soap2Day"
+  description="Legal alternatives to 123Movies and Soap2Day: Tubi, Pluto TV, The Roku Channel, Plex and more. Only official licensed services, no links to pirate sites."
+  canonical="/free-movie-websites-like-123movies/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Legal alternatives to 123Movies',
+      'item': `${site.url}/free-movie-websites-like-123movies/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Legal Alternatives to 123Movies and Soap2Day',
+    'url': `${site.url}/free-movie-websites-like-123movies/`,
+    'description': 'Legal alternatives to 123Movies and Soap2Day: Tubi, Pluto TV, The Roku Channel, Plex and more. Only official licensed services, no links to pirate sites.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / Legal alternatives to 123Movies</p>
+    <h1>Legal Alternatives to 123Movies and Soap2Day</h1>
+    <p class="guide-lede">
+      Looking for sites like 123Movies or Soap2Day? The honest alternative is a legal free streaming service: official, licensed, and safe. Below are the best legal options that cover the same need — free films and series — with only official links. We do not link to 123Movies, Soap2Day, mirrors, torrents or bypass tools, and we never will.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{services.length}</strong>
+        <span>legal services in the directory</span>
+      </div>
+      <div class="stat-box">
+        <strong>0</strong>
+        <span>links to pirate sites or mirrors</span>
+      </div>
+      <div class="stat-box">
+        <strong>Free, no credit card</strong>
+        <span>on every service below</span>
+      </div>
+    </div>
+
+    <div class="callout callout--danger">
+      <p><strong>Why we avoid 123Movies, Soap2Day and similar mirrors.</strong> These sites host or link to films without the rights, change domains when they are taken down, and cannot guarantee a title will still be there tomorrow. They also carry aggressive pop-ups, fake "Play" buttons and advertising redirects. Using them is not the same as using a licensed service.</p>
+    </div>
+
+    <h2>Legal alternatives, service by service</h2>
+    <p>
+      Each service below is an official company with its own website or app. They are free with advertising (no subscription, no credit card to start), and every link goes to the official site only.
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Best for</th>
+            <th>Model</th>
+            <th>Account</th>
+            <th>Country</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => {
+            const bestFor = s.catalogFilter === 'movies' ? 'Films' : 'Films and TV';
+            return (
+              <tr>
+                <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+                <td>{bestFor}</td>
+                <td>{s.model}</td>
+                <td>{s.accessLabel}</td>
+                <td>{s.country}</td>
+                <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="guide-note">{services.length} legal services, checked against official pages on 14 December 2026. "Playback blocked here" is a geographic limit from our European test location.</p>
+    </div>
+
+    <h2>Which legal service to choose</h2>
+    <ul>
+      <li><strong>Largest film catalogue (United States):</strong> Tubi — free, ad-supported, no account needed to start.</li>
+      <li><strong>Live channels plus on-demand films (United States):</strong> Pluto TV — linear channels and a film catalogue.</li>
+      <li><strong>Works in a browser, no device needed:</strong> The Roku Channel — free tier, optional account.</li>
+      <li><strong>Works from outside the United States:</strong> Plex — its free catalogue played from Poland in our test.</li>
+      <li><strong>Public domain films to download:</strong> Internet Archive — no ads, no account, legal to keep.</li>
+    </ul>
+
+    <h2>What to expect on a legal free service</h2>
+    <ul>
+      <li>Advertising plays during films and series — that is what pays for the catalogue.</li>
+      <li>No credit card and no subscription on the free tier.</li>
+      <li>The catalogue rotates: titles come and go as licences expire and are renewed.</li>
+      <li>Availability depends on your country — several American services do not play from Europe.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Are Tubi, Pluto TV and The Roku Channel really free?</summary>
+        <p>Yes. They are free with advertising. There is no subscription, no credit card, and no paid tier on most of them. An optional free account can save your watchlist.</p>
+      </details>
+      <details>
+        <summary>Do these services have recent films?</summary>
+        <p>They have licensed films and series, but the catalogue is mostly older and rotating titles rather than the newest blockbusters. New releases usually appear on paid services first.</p>
+      </details>
+      <details>
+        <summary>Can I watch from outside the United States?</summary>
+        <p>It depends on the service. Plex worked from our test in Poland, and the Internet Archive is worldwide. Tubi, Pluto TV and several others are United States focused and showed a regional restriction from Europe.</p>
+      </details>
+      <details>
+        <summary>Why not just link to 123Movies?</summary>
+        <p>Because it is an unofficial site that copies films without permission. We only link to official, licensed services, and we refuse mirrors, torrents and bypass tools even when they rank highly in search results.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/safe-free-movie-websites/">
+          <strong>Safe free movie websites</strong>
+          <span>How to tell legal from unofficial, with the legal checker.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-no-sign-up/">
+          <strong>Free movie websites with no sign-up</strong>
+          <span>Services you can watch without creating an account.</span>
+        </a>
+        <a class="guide-card" href="/services/">
+          <strong>Full directory</strong>
+          <span>All {services.length} checked legal free streaming services.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026.
+    </p>
+  </section>
+</BaseLayout>

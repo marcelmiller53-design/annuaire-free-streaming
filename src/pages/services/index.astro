@@ -68,6 +68,28 @@ import { site } from '../../data/site';
       Directory edited by <a href={site.authorUrl}>{site.author}</a>, {site.authorRole.toLowerCase()}. <a href="/methodology/">How we check each service</a>.
     </p>
 
+    <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--line);">
+      <h2 style="font-size:1.35rem;margin:0 0 10px;">Related guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        <a class="ServiceCard" href="/safe-free-movie-websites/">
+          <div style="font-weight:800;font-size:1rem;color:var(--text);margin-bottom:4px;">Safe free movie websites</div>
+          <div style="color:var(--muted);font-size:0.88rem;">Legal checker, AVOD/FAST definitions, legal vs unofficial.</div>
+        </a>
+        <a class="ServiceCard" href="/free-movie-websites-no-sign-up/">
+          <div style="font-weight:800;font-size:1rem;color:var(--text);margin-bottom:4px;">No sign-up required</div>
+          <div style="color:var(--muted);font-size:0.88rem;">Services you can watch without creating an account.</div>
+        </a>
+        <a class="ServiceCard" href="/free-movie-websites-that-work/">
+          <div style="font-weight:800;font-size:1rem;color:var(--text);margin-bottom:4px;">Services that work</div>
+          <div style="color:var(--muted);font-size:0.88rem;">Services where playback was actually tested.</div>
+        </a>
+        <a class="ServiceCard" href="/free-movie-websites-like-123movies/">
+          <div style="font-weight:800;font-size:1rem;color:var(--text);margin-bottom:4px;">Legal alternatives to 123Movies</div>
+          <div style="color:var(--muted);font-size:0.88rem;">Same need, only official licensed services.</div>
+        </a>
+      </div>
+    </div>
+
     <div class="card-grid" id="service-grid">
       {services.map((service) => <ServiceCard service={service} />)}
     </div>

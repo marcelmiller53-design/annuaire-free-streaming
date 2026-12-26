@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="New Free Movie Websites: Recently Checked Services"
+  description="Recently checked free movie websites and catalogue changes. Dated updates, newly added services and what to recheck next, verified against official sources."
+  canonical="/new-free-movie-websites/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'New free movie websites',
+      'item': `${site.url}/new-free-movie-websites/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'New Free Movie Websites: Recently Checked Services',
+    'url': `${site.url}/new-free-movie-websites/`,
+    'description': 'Recently checked free movie websites and catalogue changes. Dated updates, newly added services and what to recheck next, verified against official sources.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / New free movie websites</p>
+    <h1>New Free Movie Websites: Recently Checked Services</h1>
+    <p class="guide-lede">
+      Free streaming catalogues rotate, services change their access rules, and new platforms appear. This page is our dated log of what is new or rechecked in the directory. Every entry is tied to an official page and carries the date of our last check. It is refreshed whenever we recheck a service or add a new one.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{services.length}</strong>
+        <span>services in the directory</span>
+      </div>
+      <div class="stat-box">
+        <strong>14 December 2026</strong>
+        <span>date of the last full check</span>
+      </div>
+      <div class="stat-box">
+        <strong>None since last check</strong>
+        <span>new service added this cycle</span>
+      </div>
+    </div>
+
+    <h2>Last full check — 14 December 2026</h2>
+    <p>
+      On 14 December 2026 we rechecked every service in the directory against its official website or app. We recorded whether the homepage loaded, the access conditions (no account, free account, library card), the advertising model, compatible devices, and whether playback could be confirmed from our European test connection. No VPN or bypass tool was used.</p>
+    <p>
+      Because several large American services block access from Europe, most entries carry the status "playback blocked here" — that is a geographic limit recorded on that date, not a permanent judgement.
+    </p>
+
+    <h2>What changes we track</h2>
+    <ul>
+      <li>A service becomes paid, adds a subscription tier, or removes its free option.</li>
+      <li>A service closes, changes domain, or stops loading from its official site.</li>
+      <li>A service changes its account requirement or its advertising model.</li>
+      <li>A new legal free service launches and is added after an official-page check.</li>
+    </ul>
+
+    <h2>All services, last checked 14 December 2026</h2>
+    <p>
+      The full directory below shows every service and its last check date. Use the status pill to see whether we could confirm access from our test location.
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Model</th>
+            <th>Access</th>
+            <th>Ads</th>
+            <th>Country</th>
+            <th>Checked</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => (
+            <tr>
+              <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+              <td>{s.model}</td>
+              <td>{s.accessLabel}</td>
+              <td>{s.adsLabel}</td>
+              <td>{s.country}</td>
+              <td>{s.checkedOn}</td>
+              <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="guide-note">{services.length} services, all checked against official pages on 14 December 2026. Catalogue rights and access rules can change at any time; each service page carries its own dated check note.</p>
+    </div>
+
+    <h2>Report a change</h2>
+    <p>
+      If you notice that a service has become paid, closed, changed its catalogue, or started working from a new country, use the "Report a change" link on that service's page. Your report goes into our recheck list and we verify it against official sources before updating the directory.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How often is this page updated?</summary>
+        <p>Whenever we recheck a service or add a new one. The full directory was last checked on 14 December 2026, and we plan to refresh it on a regular cycle. Each service page shows its own last check date.</p>
+      </details>
+      <details>
+        <summary>Are new services added regularly?</summary>
+        <p>Only after we can trace them to an official company and check their official pages. We do not add unofficial mirrors, torrent sites, or services we cannot verify.</p>
+      </details>
+      <details>
+        <summary>Why is there nothing "new" since the last check?</summary>
+        <p>Because no new service passed our verification checks since 14 December 2026. We would rather leave this section honest than list services we could not confirm.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/safe-free-movie-websites/">
+          <strong>Safe free movie websites</strong>
+          <span>How to tell legal from unofficial, with the legal checker.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-that-work/">
+          <strong>Free movie websites that work</strong>
+          <span>Services where playback was actually tested.</span>
+        </a>
+        <a class="guide-card" href="/services/">
+          <strong>Full directory</strong>
+          <span>All {services.length} checked legal free streaming services.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026.
+    </p>
+  </section>
+</BaseLayout>

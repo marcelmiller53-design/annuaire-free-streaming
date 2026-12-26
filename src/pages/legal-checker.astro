@@ -112,23 +112,86 @@ function verdict(yesCount: number) {
         <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Every blog that embeds this tool creates a link to FreeMovieWebsitesList.com through the included attribution mention.</p>
       </div>
     </div>
+
+    <h2>What the words mean</h2>
+    <dl class="definitions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin:0 0 18px;">
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">AVOD</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Ad-supported Video on Demand. Films and series are free because advertising plays during playback. Tubi, Pluto TV and The Roku Channel work this way.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">FAST</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Free Ad-supported Streaming Television. Live linear channels, like broadcast TV, funded by ads. Pluto TV and The Roku Channel include FAST channels.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">Public domain</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Works whose copyright has expired. They can be streamed and downloaded legally, for example on the Internet Archive.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">Library streaming</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Free films and series for holders of a participating library card, with no ads. Kanopy and Hoopla are examples.</dd>
+      </div>
+    </dl>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Is a free movie site legal if it asks for no credit card?</summary>
+        <p>Not automatically. The absence of a credit card is reassuring, but a legal service must also stream from an official domain, license its catalogue and fund itself with advertising or a library licence. Use the eight questions above and prefer official services.</p>
+      </details>
+      <details>
+        <summary>Does this tool send my answers to a server?</summary>
+        <p>No. Everything happens in your browser. No answer is stored or transmitted, and no account is needed to use the tool.</p>
+      </details>
+      <details>
+        <summary>Can I embed this checker on my blog?</summary>
+        <p>Yes. Click "Embed code (iframe)" after getting a verdict, copy the iframe code, and paste it into your page. The code includes an attribution link to FreeMovieWebsitesList.com.</p>
+      </details>
+      <details>
+        <summary>Does a "Probably legal" verdict guarantee the site is safe?</summary>
+        <p>No. It is an assessment aid based on the eight signals you answered, not a legal judgement. When in doubt, use the services listed in the directory.</p>
+      </details>
+    </div>
+
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [{
+      '@type': 'Question',
+      'name': 'Is a free movie site legal if it asks for no credit card?',
+      'acceptedAnswer': { '@type': 'Answer', 'text': 'Not automatically. The absence of a credit card is reassuring, but a legal service must also stream from an official domain, license its catalogue and fund itself with advertising or a library licence. Use the eight questions above and prefer official services.' }
+    }, {
+      '@type': 'Question',
+      'name': 'Does this tool send my answers to a server?',
+      'acceptedAnswer': { '@type': 'Answer', 'text': 'No. Everything happens in your browser. No answer is stored or transmitted, and no account is needed to use the tool.' }
+    }, {
+      '@type': 'Question',
+      'name': 'Can I embed this checker on my blog?',
+      'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. Click "Embed code (iframe)" after getting a verdict, copy the iframe code, and paste it into your page. The code includes an attribution link to FreeMovieWebsitesList.com.' }
+    }, {
+      '@type': 'Question',
+      'name': 'Does a "Probably legal" verdict guarantee the site is safe?',
+      'acceptedAnswer': { '@type': 'Answer', 'text': 'No. It is an assessment aid based on the eight signals you answered, not a legal judgement. When in doubt, use the services listed in the directory.' }
+    }]
+  })} />
 
   <script>
     (function () {
       const qs = [
         'q1','q2','q3','q4','q5','q6','q7','q8'
       ];
-      const form = document.getElementById('checkerform');
+      const form = document.getElementById('checkerForm');
       const quiz = document.getElementById('quiz');
       const result = document.getElementById('result');
-      const resultTitle = document.getElementById('resulttitle');
-      const resultText = document.getElementById('resulttext');
-      const shareBtn = document.getElementById('sharebtn');
-      const embedBtn = document.getElementById('embedbtn');
-      const embedBox = document.getElementById('embedbox');
-      const embedCode = document.getElementById('embedcode');
-      const submitBtn = document.getElementById('submitbtn');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultText = document.getElementById('resultText');
+      const shareBtn = document.getElementById('shareBtn');
+      const embedBtn = document.getElementById('embedBtn');
+      const embedBox = document.getElementById('embedBox');
+      const embedCode = document.getElementById('embedCode');
+      const submitBtn = document.getElementById('submitBtn');
 
       const verdicts = [
         { label: 'Probably legal and safe', tone: 'ok', color: '#1e7a3c', bg: '#e8f5ea', text: 'This site checks almost every box of a legal service: no credit card, no exotic domain, no illegal downloads. Stay alert to ads, but the profile is reassuring.' },

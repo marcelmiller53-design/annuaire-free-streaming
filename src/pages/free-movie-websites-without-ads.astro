@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="Free Movie Websites Without Ads"
+  description="Are there legal free movie websites without ads? Public domain and library options compared to ad-supported services, checked against official sources."
+  canonical="/free-movie-websites-without-ads/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Free movie websites without ads',
+      'item': `${site.url}/free-movie-websites-without-ads/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Free Movie Websites Without Ads',
+    'url': `${site.url}/free-movie-websites-without-ads/`,
+    'description': 'Are there legal free movie websites without ads? Public domain and library options compared to ad-supported services, checked against official sources.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / Free movie websites without ads</p>
+    <h1>Free Movie Websites Without Ads</h1>
+    <p class="guide-lede">
+      Are there legal free movie websites without ads? The honest answer is: they are rare, but they exist. Most free services are ad-supported — you watch commercial breaks instead of paying a subscription. The exceptions are public domain archives and library-funded services, which carry no ads. This page explains the difference and points to the options we can verify.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{services.length}</strong>
+        <span>services in this directory</span>
+      </div>
+      <div class="stat-box">
+        <strong>{services.filter((s) => s.adsFilter === 'with-ads').length}</strong>
+        <span>services confirmed ad-supported</span>
+      </div>
+      <div class="stat-box">
+        <strong>0</strong>
+        <span>directory services confirmed ad-free</span>
+      </div>
+    </div>
+
+    <div class="callout callout--warn">
+      <p><strong>No directory service is confirmed ad-free today.</strong> Every service in this directory that we checked is funded by advertising on the free tier. If you want to watch without any ads at all, the options below are outside this directory but are legal and verifiable.</p>
+    </div>
+
+    <h2>How free services are funded</h2>
+    <p>
+      Free movie websites generally follow one of three models:
+    </p>
+    <ul>
+      <li><strong>Ad-supported (AVOD/FAST):</strong> you watch commercial breaks during playback. Tubi, Pluto TV, The Roku Channel and Plex work this way. No subscription, no credit card, but ads cannot be removed on the free tier.</li>
+      <li><strong>Public domain:</strong> the copyright has expired, so the films can be streamed and downloaded legally with no ads. The Internet Archive is the best-known example.</li>
+      <li><strong>Library streaming:</strong> free for holders of a participating library card, funded by that library partnership, with no ads. Kanopy and Hoopla are examples — they are not in this directory because access requires a library card rather than being open to everyone.</li>
+    </ul>
+
+    <h2>Options closest to ad-free</h2>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Model</th>
+            <th>Ads</th>
+            <th>Access</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Internet Archive</strong></td>
+            <td>Public domain</td>
+            <td>No ads</td>
+            <td>Open to all</td>
+            <td>Thousands of public-domain films, silent era to documentaries. Legal to download and keep. Video quality varies.</td>
+          </tr>
+          <tr>
+            <td><strong>Kanopy</strong></td>
+            <td>Library streaming</td>
+            <td>No ads expected</td>
+            <td>Participating library card</td>
+            <td>Not in this directory (requires a library card). Films and series funded by libraries.</td>
+          </tr>
+          <tr>
+            <td><strong>Hoopla</strong></td>
+            <td>Library streaming</td>
+            <td>No ads expected</td>
+            <td>Participating library card</td>
+            <td>Not in this directory (requires a library card). Films, series and audiobooks.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="guide-note">Kanopy and Hoopla are mentioned as verified external options; they are not part of this directory because a library card is required. The Internet Archive is a public-domain archive, not a subscription-free ad-supported service.</p>
+    </div>
+
+    <h2>What "no ads" does not mean</h2>
+    <p>
+      A site claiming to offer brand-new blockbusters completely free, with no ads and no account, is almost certainly unofficial. New releases are licensed and expensive; a legal service either shows ads (to pay for them) or requires a subscription. If a site offers recent films for free, with no ads and no identifiable owner, treat it as unsafe — see the <a href="/legal-checker/">legal checker</a>.
+    </p>
+
+    <h2>If you accept ads: ad-supported services in this directory</h2>
+    <p>
+      Most viewers accept advertising in exchange for a large, recent catalogue. The services below are ad-supported but free, with no subscription and no credit card:
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Model</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Official site</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => (
+            <tr>
+              <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+              <td>{s.model}</td>
+              <td>{s.country}</td>
+              <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+              <td><a href={s.officialUrl} target="_blank" rel="noopener">Visit official site</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="guide-note">All {services.length} directory services are ad-supported on the free tier, checked against official pages on 14 December 2026.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Are there really no legal free movie sites without ads?</summary>
+        <p>There are a few: public domain archives (Internet Archive) and library streaming services (Kanopy, Hoopla). They carry no ads because they are funded differently — by expired copyright or by library partnerships. But they are not ad-supported movie catalogues with recent studio releases.</p>
+      </details>
+      <details>
+        <summary>Can I remove ads on free services?</summary>
+        <p>No. On the services in this directory, the free tier is ad-supported and there is no paid ad-free option. Ads are what pay for the catalogue.</p>
+      </details>
+      <details>
+        <summary>Why do most lists show ad-free free movie sites?</summary>
+        <p>Many lists mix official services with unofficial mirrors. An unofficial site may appear ad-free at first but usually shows pop-ups, fake "Play" buttons and redirects — and the films disappear without warning. We do not list those.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/safe-free-movie-websites/">
+          <strong>Safe free movie websites</strong>
+          <span>How to tell legal from unofficial, with the legal checker.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-no-sign-up/">
+          <strong>Free movie websites with no sign-up</strong>
+          <span>Services you can watch without creating an account.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-that-work/">
+          <strong>Free movie websites that work</strong>
+          <span>Services where playback was actually tested.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026.
+    </p>
+  </section>
+</BaseLayout>

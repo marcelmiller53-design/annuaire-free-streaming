@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const noAccount = services.filter((s) => s.accessFilter === 'no-account');
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="Free Movie Websites With No Sign-Up"
+  description="Legal free movie websites you can watch without creating an account. Tubi, The Roku Channel, Plex and more, checked against official sources."
+  canonical="/free-movie-websites-no-sign-up/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Free movie websites no sign-up',
+      'item': `${site.url}/free-movie-websites-no-sign-up/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Free Movie Websites With No Sign-Up',
+    'url': `${site.url}/free-movie-websites-no-sign-up/`,
+    'description': 'Legal free movie websites you can watch without creating an account. Tubi, The Roku Channel, Plex and more, checked against official sources.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / Free movie websites no sign-up</p>
+    <h1>Free Movie Websites With No Sign-Up</h1>
+    <p class="guide-lede">
+      You want to watch free movies without creating an account, without an email address and without a credit card. The services below are legal, official, and — according to their official pages — start playing without a mandatory account. Each one links to its official website only.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{noAccount.length}</strong>
+        <span>services with no account needed to start</span>
+      </div>
+      <div class="stat-box">
+        <strong>{noAccount.filter((s) => s.adsFilter === 'with-ads').length}</strong>
+        <span>are ad-supported (free tier)</span>
+      </div>
+      <div class="stat-box">
+        <strong>{noAccount.filter((s) => s.statusTone === 'tested').length}</strong>
+        <span>services where playback was tested</span>
+      </div>
+    </div>
+
+    <h2>What "no sign-up" really means</h2>
+    <p>
+      "No account needed to start" means you can open the official website or app, pick a film or channel, and press play without registering. Many of these services still offer a free optional account — for a watchlist or to resume playback across devices — but that account is never required to begin watching, and none asks for a credit card for the free tier.
+    </p>
+    <p>
+      One honest limit: an account may be optional today and change tomorrow. Each service page in this directory carries its last check date so you can see when we verified the access conditions.
+    </p>
+
+    <h2>Services with no account needed to start</h2>
+    <p>
+      Below are all directory services whose official pages document a no-account free start. "Country" reflects the availability stated by the service. Several American services are blocked from Europe — that is stated plainly, never hidden.
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Model</th>
+            <th>Ads</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Official site</th>
+          </tr>
+        </thead>
+        <tbody>
+          {noAccount.map((s) => (
+            <tr>
+              <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+              <td>{s.model}</td>
+              <td>{s.adsLabel}</td>
+              <td>{s.country}</td>
+              <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+              <td><a href={s.officialUrl} target="_blank" rel="noopener">Visit official site</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="guide-note">{noAccount.length} services with no account needed to start, checked against official pages on 14 December 2026. "Playback blocked here" means the service could not play from our European test location.</p>
+    </div>
+
+    <h2>How to start watching without an account</h2>
+    <ol>
+      <li>Open the official website of the service (linked from its directory page).</li>
+      <li>Browse the catalogue and pick a film or channel.</li>
+      <li>Press play — if a sign-up screen appears, look for a "skip" or "watch as guest" option, or choose another service from the list.</li>
+      <li>Expect advertising on the free tier; there is no paid ad-free option on most of these services.</li>
+    </ol>
+
+    <div class="callout callout--ok">
+      <p><strong>Tip:</strong> If a service suddenly asks you to create an account, note it and use the "Report a change" link on that service's page. We re-check reported services and update the directory.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Do any of these services require a credit card?</summary>
+        <p>No. None of the services in this list asks for a credit card to start watching the free tier. A credit card mention on a homepage would be a warning sign — see the <a href="/legal-checker/">legal checker</a>.</p>
+      </details>
+      <details>
+        <summary>What is the difference between no account and optional account?</summary>
+        <p>No account means playback starts immediately. Optional account means you can register to save a watchlist or resume where you stopped, but you do not have to. All services below start without an account.</p>
+      </details>
+      <details>
+        <summary>Are these services legal?</summary>
+        <p>Yes. Every service is an official company with its own website or app, and each page links only to the official site. We never list mirrors, torrents or bypass tools.</p>
+      </details>
+      <details>
+        <summary>Can I watch these from outside the United States?</summary>
+        <p>It depends on the service. Plex worked from our test in Poland. Tubi, Pluto TV and several others are United States focused and showed a regional restriction from Europe. Check the status column and each service page.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/safe-free-movie-websites/">
+          <strong>Safe free movie websites</strong>
+          <span>How to tell legal from unofficial, with the legal checker.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-without-ads/">
+          <strong>Free movie websites without ads</strong>
+          <span>The rare legal options closest to ad-free.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-that-work/">
+          <strong>Free movie websites that work</strong>
+          <span>Services where playback was actually tested.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026.
+    </p>
+  </section>
+</BaseLayout>

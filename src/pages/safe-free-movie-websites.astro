@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const noAccount = services.filter((s) => s.accessFilter === 'no-account');
+const tested = services.filter((s) => s.statusTone === 'tested');
+const adSupported = services.filter((s) => s.adsFilter === 'with-ads');
+
+export function getStaticPaths() {
+  return [{ params: {}, props: {} }];
+}
+---
+
+<BaseLayout
+  title="Safe Free Movie Websites: Legal Checker and Verified Directory"
+  description="How to tell a safe, legal free movie website from an unofficial one. Eight-question legal checker, verified services, and plain-language definitions of AVOD, FAST and public domain."
+  canonical="/safe-free-movie-websites/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Safe free movie websites',
+      'item': `${site.url}/safe-free-movie-websites/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Safe Free Movie Websites: Legal Checker and Verified Directory',
+    'url': `${site.url}/safe-free-movie-websites/`,
+    'description': 'How to tell a safe, legal free movie website from an unofficial one. Eight-question legal checker, verified services, and plain-language definitions of AVOD, FAST and public domain.',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-27',
+    'isPartOf': {
+      '@type': 'WebSite',
+      'name': 'Free Streaming Services Directory',
+      'url': site.url,
+    },
+  })} />
+
+  <section class="guide">
+    <p class="meta-line"><a href="/">Home</a> / Safe free movie websites</p>
+    <h1>Safe Free Movie Websites: How to Tell Legal From Unofficial</h1>
+    <p class="guide-lede">
+      Not every site that says "free movies" is safe or legal. This guide explains what makes a streaming service legal, how to spot an unofficial site, and which services in this directory have been checked against official sources. Every service listed here links to its official website only — no mirrors, no torrents, no bypass tools.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <strong>{services.length}</strong>
+        <span>services in the directory</span>
+      </div>
+      <div class="stat-box">
+        <strong>{noAccount.length}</strong>
+        <span>services with no account needed to start</span>
+      </div>
+      <div class="stat-box">
+        <strong>{tested.length}</strong>
+        <span>services where playback was tested</span>
+      </div>
+    </div>
+
+    <h2>What makes a free movie website legal</h2>
+    <p>
+      A legal free movie website is run by an identifiable company on its own official domain. It streams films and series it has licensed, or works in the public domain, and it pays for the catalogue with advertising, a library partnership or public-domain rights. You never pay a subscription, you never enter a credit card to start watching, and you never download a "player" or "codec" to make a film play.
+    </p>
+    <p>
+      An unofficial site, by contrast, copies films without permission, changes domains to stay online, and cannot guarantee a title will still be there tomorrow. That is why this directory links only to official sites and refuses mirrors and bypass tools, even when unofficial pages rank higher in search results.
+    </p>
+
+    <h2>Legal checker: eight questions before you watch</h2>
+    <p>
+      Before you use a free movie site you do not know, run it through the eight-question legal checker. It gives you an instant verdict and explains why. No data leaves your browser.
+    </p>
+    <div class="callout callout--ok">
+      <p><strong>Try it:</strong> <a href="/legal-checker/">Open the legal checker</a> · You can also <a href="/legal-checker/">embed the tool</a> on your own blog with an attribution link to this directory.</p>
+    </div>
+
+    <h2>Key terms, in plain language</h2>
+    <dl class="definitions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin:0 0 18px;">
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">AVOD</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Ad-supported Video on Demand. Films and series are free because advertising plays during playback.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">FAST</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Free Ad-supported Streaming Television. Live linear channels funded by ads, like broadcast TV over the internet.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">Public domain</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Works whose copyright has expired. They can be streamed and downloaded legally, for example on the Internet Archive.</dd>
+      </div>
+      <div>
+        <dt style="font-weight:700;color:var(--text);margin-bottom:4px;">Library streaming</dt>
+        <dd style="color:#374151;line-height:1.55;margin:0;">Free films and series for holders of a participating library card, with no ads. Kanopy and Hoopla are examples.</dd>
+      </div>
+    </dl>
+
+    <h2>Verified services in the directory</h2>
+    <p>
+      Every service below is an official company with its own website or app. "Status" reflects our last check: whether the homepage loaded from our test connection and whether playback could be confirmed. Several American services are blocked from Europe — that is stated plainly, never hidden.
+    </p>
+    <div class="guide-table-wrap">
+      <table class="guide-table guide-table--wide">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Model</th>
+            <th>Account</th>
+            <th>Ads</th>
+            <th>Country</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => (
+            <tr>
+              <td><a href={`/services/${s.slug}/`}>{s.name}</a></td>
+              <td>{s.model}</td>
+              <td>{s.accessLabel}</td>
+              <td>{s.adsLabel}</td>
+              <td>{s.country}</td>
+              <td><span class={`status-pill status-pill--${s.statusTone}`}>{s.status}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="guide-note">Table covers all {services.length} directory services, checked on 14 December 2026 against official pages. "Playback blocked here" means the service could not play from our European test location — not that it is illegal.</p>
+    </div>
+
+    <h2>Legal free streaming vs pirate sites</h2>
+    <div class="callout callout--danger">
+      <p><strong>Why we never link to 123Movies, Soap2Day or similar mirrors.</strong> These sites host or link to films without the rights, change domains when they are taken down, and can disappear with your data. They also expose viewers to aggressive pop-ups and fake download buttons. Legal alternatives exist — Tubi, Pluto TV, The Roku Channel and Plex among them — and they are listed in this directory.</p>
+    </div>
+    <p>
+      If you are looking for services like 123Movies, see our guide to <a href="/free-movie-websites-like-123movies/">legal alternatives to 123Movies</a>. It covers the same need — free films and series — using only official, licensed services.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Are all services in this directory really free?</summary>
+        <p>Yes. Every service is free to watch. Most are ad-supported: you watch commercial breaks instead of paying a subscription. A few require a free account or a participating library card, but none asks for a credit card to start watching.</p>
+      </details>
+      <details>
+        <summary>Why do some services say "playback blocked here"?</summary>
+        <p>Our checks ran from Poland on 14 December 2026. Several US services cannot play in Europe, so the official page loads but playback is region-limited. We state that plainly and never use a workaround to claim access we could not verify.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>Most services play without an account. An optional free account usually only saves a watchlist. Library services such as Kanopy and Hoopla require a participating library card. Each service page states the exact access conditions.</p>
+      </details>
+      <details>
+        <summary>Can I download films legally for free?</summary>
+        <p>Yes, but only where the service allows it. The Internet Archive offers public-domain films you can legally download and keep. Most ad-supported free services stream only and do not offer offline downloads on the free tier.</p>
+      </details>
+    </div>
+
+    <div class="guide-related">
+      <h2>Related guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/free-movie-websites-no-sign-up/">
+          <strong>Free movie websites with no sign-up</strong>
+          <span>Services you can watch without creating an account.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-without-ads/">
+          <strong>Free movie websites without ads</strong>
+          <span>The rare legal options closest to ad-free.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-that-work/">
+          <strong>Free movie websites that work</strong>
+          <span>Services where playback was actually tested.</span>
+        </a>
+        <a class="guide-card" href="/free-movie-websites-like-123movies/">
+          <strong>Legal alternatives to 123Movies</strong>
+          <span>Same need, only official licensed services.</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="byline">
+      Guide edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last updated 27 December 2026. <a href="/legal-checker/">Open the legal checker</a>.
+    </p>
+  </section>
+</BaseLayout>

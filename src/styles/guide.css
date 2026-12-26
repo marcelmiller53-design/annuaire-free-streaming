@@ -1,0 +1,481 @@
+/* ------------------------------------------------------------------
+   Guides éditoriaux (pages piliers SEO) — mêmes jetons que global.css.
+   Chargé par BaseLayout après global.css.
+   ------------------------------------------------------------------ */
+
+.guide {
+  max-width: 960px;
+  padding-top: 26px;
+  padding-bottom: 22px;
+  color: var(--text);
+}
+
+.guide h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 4px 0 12px;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.guide .meta-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.guide .byline {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.guide .byline a {
+  font-weight: 600;
+}
+
+.guide-lede {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: #1f2937;
+  margin: 0 0 16px;
+}
+
+.guide-lead {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #1f2937;
+  margin: 0 0 14px;
+}
+
+.guide h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  margin: 34px 0 10px;
+  scroll-margin-top: 76px;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.guide h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 22px 0 6px;
+  scroll-margin-top: 76px;
+  color: var(--text);
+}
+
+.guide p,
+.guide li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #1f2937;
+}
+
+.guide p {
+  margin: 0 0 12px;
+}
+
+.guide ul,
+.guide ol {
+  margin: 0 0 14px;
+  padding-left: 1.3rem;
+}
+
+.guide li + li {
+  margin-top: 6px;
+}
+
+.guide strong {
+  color: var(--text);
+}
+
+.guide code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.guide pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 10px 0 16px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.guide pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Sommaire */
+.guide-toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px 12px;
+  margin: 16px 0 6px;
+}
+
+.guide-toc strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.guide-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 4px 18px;
+}
+
+.guide-toc li {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.guide-toc a {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Encadrés */
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #1f2937;
+}
+
+.callout p:last-child,
+.callout ul:last-child {
+  margin-bottom: 0;
+}
+
+.callout strong {
+  color: var(--text);
+}
+
+.callout--warn {
+  background: #fff8ec;
+  border-left-color: #b45309;
+}
+
+.callout--danger {
+  background: #fdf2f2;
+  border-left-color: #b91c1c;
+}
+
+.callout--ok {
+  background: #f0f8f2;
+  border-left-color: #1e7a3c;
+}
+
+/* Chiffres clés */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Tableaux */
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 640px;
+}
+
+.guide-table--wide {
+  min-width: 780px;
+}
+
+.guide-table th {
+  background: var(--surface);
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #374151;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.guide-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.guide-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-table td strong {
+  font-weight: 700;
+}
+
+.guide-table td small {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.guide-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: -4px 0 16px;
+}
+
+/* Pastilles de statut */
+.status-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--surface);
+  color: #374151;
+}
+
+.status-pill--tested,
+.status-pill--ok {
+  background: #e8f5ea;
+  color: #1e7a3c;
+}
+
+.status-pill--partial {
+  background: #fff4e5;
+  color: #9a6200;
+}
+
+.status-pill--geo {
+  background: #fff1e6;
+  color: #9a3412;
+}
+
+.status-pill--blocked {
+  background: #fdecea;
+  color: #b00020;
+}
+
+.status-pill--unverified {
+  background: #eef2f6;
+  color: #475569;
+}
+
+/* Cartes de liens */
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+
+.guide-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.guide-card:hover {
+  border-color: var(--brand);
+  text-decoration: none;
+}
+
+.guide-card strong {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.guide-card span {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* FAQ (même apparence que la FAQ de l'accueil) */
+.faq-list {
+  margin-top: 12px;
+}
+
+.faq-list details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.faq-list details p {
+  color: #374151;
+  margin: 10px 0 0;
+  line-height: 1.65;
+  font-size: 0.96rem;
+}
+
+/* Bloc de liens de fin de guide */
+.guide-related {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-related h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* Liens guides ajoutés sur les fiches services */
+.fiche-guides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.fiche-guides strong {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Mode iframe du legal checker : n'afficher que l'outil */
+html.embed-mode .site-header,
+html.embed-mode .site-footer,
+html.embed-mode .embed-hide,
+html.embed-mode .meta-line,
+html.embed-mode .byline {
+  display: none !important;
+}
+
+html.embed-mode .guide {
+  padding-top: 14px;
+  padding-bottom: 10px;
+}
+
+html.embed-mode .guide h1 {
+  font-size: 1.45rem;
+  margin-top: 0;
+}
+
+html.embed-mode .guide-lede {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .guide {
+    padding-top: 20px;
+  }
+
+  .guide h1 {
+    font-size: 1.7rem;
+  }
+
+  .guide h2 {
+    font-size: 1.32rem;
+    margin-top: 28px;
+  }
+
+  .guide-table {
+    font-size: 0.86rem;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    padding: 9px 10px;
+  }
+}

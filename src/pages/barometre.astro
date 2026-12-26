@@ -183,9 +183,9 @@ function countTotal(arr: any[]): number {
 
   <script>
     (function () {
-      const rows = Array.from(document.querySelectorAll('#barotable tbody tr'));
+      const rows = Array.from(document.querySelectorAll('#baroTable tbody tr'));
       const countEl = document.getElementById('count');
-      const filters = { q: document.getElementById('q'), status: document.getElementById('fstatus'), access: document.getElementById('faccess'), ads: document.getElementById('fads') };
+      const filters = { q: document.getElementById('q'), status: document.getElementById('fStatus'), access: document.getElementById('fAccess'), ads: document.getElementById('fAds') };
       function render() {
         const q = filters.q.value.toLowerCase();
         const st = filters.status.value;
@@ -201,7 +201,7 @@ function countTotal(arr: any[]): number {
         countEl.textContent = n + ' services shown';
       }
       for (const key in filters) filters[key].addEventListener('input', render);
-      document.getElementById('csvbtn').addEventListener('click', function () {
+      document.getElementById('csvBtn').addEventListener('click', function () {
         const link = document.createElement('a');
         link.href = '/barometre/barometre-2026-12-18.csv';
         link.download = 'barometre-streaming-2026-12-18.csv';
