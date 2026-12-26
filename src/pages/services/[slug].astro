@@ -4,12 +4,29 @@ import { services, type Service } from '../../data/services';
 import { posts } from '../../data/posts';
 import { site } from '../../data/site';
 import { serviceCover } from '../../data/serviceCover';
+import { isoFromLongDate, serviceDescription, serviceTitle } from '../../lib/seo';
+import { getRelatedServices } from '../../lib/related';
 
 interface Props { service: Service; }
 const { service } = Astro.props;
 // Même couverture que sur la carte du service (voir serviceCover).
 const coverInfo = serviceCover(service);
 const relatedPosts = posts.filter((post) => post.serviceSlug === service.slug);
+const checkedIso = isoFromLongDate(service.checkedOn);
+const metaDescription = serviceDescription(service);
+const metaTitle = serviceTitle(service);
+
+const RELATED_ACCESS: Record<Service['accessFilter'], string> = {
+  'no-account': 'No account needed',
+  'free-account': 'Free account optional or required',
+  'library-card': 'Library card required',
+  'to-check': 'Account rules to confirm',
+};
+const relatedServices = getRelatedServices(service, services).map((related) => ({
+  slug: related.slug,
+  name: related.name,
+  meta: `${related.country} · ${RELATED_ACCESS[related.accessFilter]} · ${related.adsFilter === 'with-ads' ? 'Ad-supported' : 'No ads expected'}`,
+}));
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -20,10 +37,8 @@ export function getStaticPaths() {
 ---
 
 <BaseLayout
-  title={service.keyword ? `${service.keyword.term} — ${service.name}` : `${service.name}: Free Access, Sign-Up and Ads Checked`}
-  description={service.keyword
-    ? `${service.name} — ${service.keyword.term}. ${service.summary} Official site, access conditions, advertising model and devices. Last checked ${service.checkedOn}.`
-    : `${service.name} on the legal free streaming directory: catalogue, country availability, access conditions, advertising notes and official link, with a dated page check.`}
+  title={metaTitle}
+  description={metaDescription}
   canonical={`/services/${service.slug}/`}
   ogImage={coverInfo.src}
 >
@@ -53,9 +68,11 @@ export function getStaticPaths() {
     '@type': 'WebPage',
     'name': `${service.name} — Free Streaming Service Page`,
     'url': `${site.url}/services/${service.slug}/`,
-    'description': service.summary,
+    'description': metaDescription,
     'keywords': service.keyword ? service.keyword.term : undefined,
     'inLanguage': site.locale,
+    'dateModified': checkedIso,
+    'lastReviewed': checkedIso,
     'isPartOf': {
       '@type': 'WebSite',
       'name': 'Free Streaming Services Directory',
@@ -79,7 +96,11 @@ export function getStaticPaths() {
     <p class="lede">{service.summary}</p>
 
     <p class="service-seo">
-      {service.name} is a {service.model.toLowerCase()} for {service.catalog.toLowerCase()}. Available {service.country}. {service.accessLabel.toLowerCase()}. {service.adsLabel}. Stream on {service.devices.toLowerCase()}. This page was last checked on {service.checkedOn} and links only to the official website at {service.officialUrl}.{service.keyword ? ` It targets the search term "${service.keyword.term}".` : ''}
+      {service.name} is a {service.model.toLowerCase()} service for {service.catalog.toLowerCase()}. Official availability: {service.country}. {service.accessLabel}. {service.adsLabel}. Stream on {service.devices.toLowerCase()}. This page was last checked on {service.checkedOn} and links only to the official website at {service.officialUrl}.
+    </p>
+
+    <p class="byline">
+      Page edited by <a href="/about/marcel-miller/">{site.author}</a>, {site.authorRole.toLowerCase()}. Last checked {service.checkedOn}. <a href="/methodology/">How we check a service</a>.
     </p>
 
     <div class="button-row">
@@ -136,6 +157,22 @@ export function getStaticPaths() {
           ))}
         </div>
       </>
+    )}
+
+    {relatedServices.length > 0 && (
+      <section class="related-services" aria-labelledby="similar-title">
+        <h2 id="similar-title">Similar free streaming services</h2>
+        <p>More checked services from the directory, chosen by country, access model and catalogue.</p>
+        <ul class="related-list">
+          {relatedServices.map((related) => (
+            <li>
+              <a href={`/services/${related.slug}/`}>{related.name}</a>
+              <span>{related.meta}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="related-hub"><a href="/services/">Browse all {services.length} legal free streaming services</a></p>
+      </section>
     )}
 
     <p><a href="/services/">Back to the full directory</a></p>

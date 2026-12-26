@@ -4,11 +4,27 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Report a change Free Streaming Services Directory"
-  description="Report a change or a problem with a service listing in the free streaming directory."
+  title="Report a Change or Broken Service Listing"
+  description="Report a free streaming service that became paid, moved, closed or changed its access rules. Send the official page as evidence and we will recheck it."
   canonical="/contact/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Report a change',
+      'item': `${site.url}/contact/`,
+    }],
+  })} />
+
   <section class="wrap article-body">
     <img
       src="/images/backgrounds/fast.jpeg"
@@ -48,12 +64,9 @@ import { site } from '../data/site';
 
     <h2>What happens next</h2>
     <p>
-      Every report is checked against the official service website. When the change is confirmed, the page is updated or removed and the change is logged on the page with its date. You do not need to create an account to report.
+      Every report is checked against the official service website by the directory's editor, <a href="/about/marcel-miller/">Marcel Miller</a>. When the change is confirmed, the page is updated or removed and the change is logged on the page with its date. You do not need to create an account to report.
     </p>
 
-    <p style="margin-top: 20px; color: var(--muted); font-size: 0.9rem;">
-      Contact email is a placeholder replace it with your personal address before going live.
-    </p>
+    <p class="byline">Contact: <a href="mailto:{site.email}">{site.email}</a> · Last updated: 26 December 2026.</p>
   </section>
 </BaseLayout>
-

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Use: Links, Content and Liability"
+  description="Terms for using Free Streaming Services Directory: information only, links to official services, acceptable use, intellectual property and contact details."
+  canonical="/terms/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'Terms of use',
+      'item': `${site.url}/terms/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'url': `${site.url}/terms/`,
+    'name': 'Terms of Use',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-26',
+    'isPartOf': { '@id': `${site.url}/#website` },
+  })} />
+
+  <section class="wrap article-body">
+    <h1>Terms of use</h1>
+    <p>
+      These terms govern access to and use of Free Streaming Services Directory at <a href="https://freemoviewebsiteslist.com/">freemoviewebsiteslist.com</a>. By using the site, you accept these terms. If you do not agree, please do not use the directory.
+    </p>
+
+    <h2>What this site is</h2>
+    <p>
+      Free Streaming Services Directory is an independent editorial directory that describes legal free movie and TV streaming services and links to their official websites and apps. The site does not host, stream, embed or distribute any film, series or live channel. All playback happens on the official service's own website or app, under that service's terms and privacy policy.
+    </p>
+
+    <h2>Information is provided as published</h2>
+    <p>
+      We check every listing against official sources and publish a check date, but streaming catalogues, prices, access rules, advertising and country availability change without notice. A listing is a description of what we found on its check date, not a promise that a service or title will be available, free or unchanged when you visit. Always confirm the current conditions on the official service before subscribing, registering or sharing any personal data.
+    </p>
+
+    <h2>No legal advice</h2>
+    <p>
+      Content on this site explains how services present their own model and availability. It is general information, not legal advice, and should not be relied on as a legal opinion about a particular service or country.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>
+      You may browse the directory, quote short excerpts with a link back to the page and use the legal checker for personal or editorial reference. You may not:
+    </p>
+    <ul>
+      <li>copy large parts of the directory or present it as your own;</li>
+      <li>use automated tools to scrape or overload the site in a way that disrupts access for other readers;</li>
+      <li>attempt to gain unauthorised access to the site or interfere with its security features;</li>
+      <li>use the site to distribute malware, spam or unlawful material.</li>
+    </ul>
+
+    <h2>Links to other websites</h2>
+    <p>
+      The directory links to official service websites and apps. Those links are provided for convenience; we do not control third-party sites and are not responsible for their content, availability or privacy practices. Some outgoing links may earn a commission where a provider offers an affiliate programme, at no extra cost to you, and placements are labelled where they appear. Inclusion in the directory is never sold.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      The site's text, original structure and original illustrations belong to Free Streaming Services Directory or are used with permission. Service names, logos, trademarks and credited photographs belong to their respective owners. If you believe content infringes your rights, see the copyright contact on the <a href="/legal/">legal and disclosure</a> page.
+    </p>
+
+    <h2>Availability and liability</h2>
+    <p>
+      We aim to keep the directory accurate and available, but the site is provided on an "as is" and "as available" basis. To the extent permitted by applicable law, we are not liable for indirect or consequential loss arising from use of the site or from a decision to use a service listed on it. Nothing in these terms excludes rights that cannot lawfully be excluded.
+    </p>
+
+    <h2>Changes to the site or terms</h2>
+    <p>
+      Listings are added, corrected or removed as part of the editorial process. We may also update these terms; the date below shows the most recent revision. Continuing to use the site after an update means you accept the revised terms.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms, the directory or a listing: <a href="mailto:{site.email}">{site.email}</a>. See also the <a href="/privacy/">privacy policy</a> and the <a href="/legal/">legal and disclosure</a> page.
+    </p>
+
+    <p class="byline">Last updated: 26 December 2026.</p>
+  </section>
+</BaseLayout>

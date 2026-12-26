@@ -4,6 +4,7 @@ import { posts, type Post } from '../../data/posts';
 import { services } from '../../data/services';
 import { blogImages } from '../../data/blogImages';
 import { site } from '../../data/site';
+import { extractFaqs } from '../../lib/content';
 
 interface Props { post: Post; }
 const { post } = Astro.props;
@@ -67,8 +68,11 @@ export function getStaticPaths() {
     'articleSection': 'Streaming guides',
     'image': cover ? `${site.url}${cover.src}` : undefined,
     'author': {
-      '@type': 'Organization',
-      'name': 'Free Streaming Services Directory',
+      '@type': 'Person',
+      '@id': `${site.url}/about/marcel-miller/#person`,
+      'name': 'Marcel Miller',
+      'url': `${site.url}/about/marcel-miller/`,
+      'jobTitle': 'Founder and Editor',
     },
     'publisher': {
       '@type': 'Organization',
@@ -116,6 +120,25 @@ export function getStaticPaths() {
     {linkedService && (
       <p>Service tested in this article: <a href={`/services/${linkedService.slug}/`}>{linkedService.name} page</a>.</p>
     )}
+    {(() => {
+      const faqs = extractFaqs(post.blocks);
+      if (faqs.length === 0) return null;
+      return (
+        <script type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          'mainEntity': faqs.map((faq, index) => ({
+            '@type': 'Question',
+            'name': faq.q,
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': faq.a,
+            },
+          })),
+        })} />
+      );
+    })()}
+
     <p><a href="/blog/">More articles</a> · <a href="/services/">Open the directory</a></p>
   </article>
 </BaseLayout>

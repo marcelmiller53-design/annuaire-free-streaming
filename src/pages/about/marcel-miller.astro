@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+const personId = `${site.url}/about/marcel-miller/#person`;
+---
+
+<BaseLayout
+  title="Marcel Miller, Founder and Editor"
+  description="Marcel Miller is the founder and editor of Free Streaming Services Directory. Read his role, editorial standards, testing method and corrections policy."
+  canonical="/about/marcel-miller/"
+  ogImage="/images/backgrounds/hero-home.jpg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [{
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': `${site.url}/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'About',
+      'item': `${site.url}/about/`,
+    }, {
+      '@type': 'ListItem',
+      'position': 3,
+      'name': 'Marcel Miller',
+      'item': `${site.url}/about/marcel-miller/`,
+    }],
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    'url': `${site.url}/about/marcel-miller/`,
+    'name': 'Marcel Miller, Founder and Editor',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-26',
+    'mainEntity': {
+      '@type': 'Person',
+      '@id': personId,
+      'name': 'Marcel Miller',
+      'jobTitle': site.authorRole,
+      'description': 'Founder and editor of Free Streaming Services Directory, an independent directory of legal free movie and TV streaming services.',
+      'url': `${site.url}/about/marcel-miller/`,
+      'email': `mailto:${site.email}`,
+      'worksFor': {
+        '@type': 'Organization',
+        '@id': `${site.url}/#organization`,
+        'name': site.name,
+        'url': site.url,
+      },
+      'knowsAbout': [
+        'Legal free streaming services',
+        'Ad-supported streaming',
+        'Free streaming service verification',
+      ],
+    },
+  })} />
+
+  <section class="wrap article-body">
+    <p class="meta-line"><a href="/about/">About</a> / Marcel Miller</p>
+    <h1>Marcel Miller</h1>
+    <p class="lede">
+      Marcel Miller is the founder and editor of Free Streaming Services Directory, an independent directory of legal free movie and TV streaming services.
+    </p>
+
+    <h2>Role at the directory</h2>
+    <p>
+      Marcel Miller founded and edits the directory. His role covers the editorial rules, the service checks, the dated updates on each listing and the correction of pages when a service changes. He also edits the blog guides, including the monthly guide to new movies streaming now and the guides to individual services.
+    </p>
+    <ul>
+      <li>Maintains the directory's testing and sourcing rules, published on the <a href="/methodology/">How we test</a> page.</li>
+      <li>Keeps every service page tied to its official sources and its last check date.</li>
+      <li>Reviews reader reports about services that became paid, moved or closed, and corrects the listing after checking the official site.</li>
+      <li>Oversees the <a href="/barometre/">streaming barometer</a> and the <a href="/legal-checker/">legal checker</a> tools.</li>
+    </ul>
+
+    <h2>How the checks are carried out</h2>
+    <p>
+      Every service in the directory must be an official company with its own website or app. The checks are run from Poland, without a VPN, proxy or fake account. On 14 December 2026, the directory's latest full check, access, advertising and device claims were taken from official pages and official URLs were tested. Playback was tested where reachable: Plex opened without an account, while Tubi, Pluto TV and YouTube Free Movies were blocked or unavailable from Poland and The Roku Channel showed a regional notice.
+    </p>
+    <p>
+      Those limits are published instead of hidden. When playback could not be verified from our test location, the page says so and marks the remaining check as pending. We do not use bypass tools and we do not claim a test we could not complete.
+    </p>
+
+    <h2>Editorial independence and corrections</h2>
+    <p>
+      Inclusion in the directory is never sold. A service enters the directory only after it passes the legal and access checks described in <a href="/methodology/">How we test</a>. Some outgoing links may earn a commission where a provider offers an affiliate programme, at no extra cost to the reader, and such placements are labelled where they appear.
+    </p>
+    <p>
+      If a page is wrong or out of date, readers can <a href="/contact/">report a change</a> or email <a href="mailto:{site.email}">{site.email}</a>. Every report is checked against the official service website before the page is updated.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Email: <strong><a href="mailto:{site.email}">{site.email}</a></strong><br />
+      Corrections and updates: <a href="/contact/">Report a change</a><br />
+      Editorial rules: <a href="/methodology/">How we test</a> · <a href="/about/">About the directory</a>
+    </p>
+
+    <p class="byline">Profile last updated: 26 December 2026.</p>
+  </section>
+</BaseLayout>

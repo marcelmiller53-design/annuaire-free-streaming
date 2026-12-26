@@ -4,8 +4,8 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Privacy Free Streaming Services Directory"
-  description="Privacy policy of the free streaming directory: data collected, cookies, analytics and your rights."
+  title="Privacy Policy: No Ads, Cookieless Analytics"
+  description="How Free Streaming handles data: no accounts, no advertising cookies, cookieless Cloudflare analytics, and how to contact us about your privacy rights."
   canonical="/privacy/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
@@ -25,6 +25,16 @@ import { site } from '../data/site';
     }],
   })} />
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'url': `${site.url}/privacy/`,
+    'name': 'Privacy Policy',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-26',
+    'isPartOf': { '@id': `${site.url}/#website` },
+  })} />
+
   <section class="wrap article-body">
     <img
       src="/images/backgrounds/world.jpeg"
@@ -36,38 +46,47 @@ import { site } from '../data/site';
       decoding="async"
     />
 
-    <h1>Privacy</h1>
+    <h1>Privacy policy</h1>
     <p>
-      This directory respects your privacy. It does not require an account, does not sell your data, and does not track individual viewing.
+      Free Streaming is a directory of legal free streaming services. We do not require an account, we do not display advertising for third parties, and we do not sell personal data. This page explains what is collected when you read the directory, why, and how to contact us.
     </p>
 
     <h2>Information we collect</h2>
     <ul>
       <li><strong>No personal account.</strong> You can read every page and article without signing up or giving an email address.</li>
-      <li><strong>Audience analytics.</strong> We use analytics to understand which pages and articles are useful. Before launch, replace this section with the exact list of tools used on the live site, their purposes, retention periods and the cookie choices offered to visitors.</li>
-      <li><strong>Emails you send us.</strong> If you write to the contact address, we keep your message only long enough to answer it and, when relevant, to update a service page.</li>
+      <li><strong>Audience analytics.</strong> We use Cloudflare Web Analytics, a cookieless audience measurement tool. It reports aggregated page views, referrer, device type and basic performance information. It does not create a cross-site browsing profile and does not use cookies or local storage to recognise you.</li>
+      <li><strong>Hosting and security.</strong> The site is delivered through Cloudflare. As with any website, Cloudflare processes technical request data — such as IP address, browser information and timestamp — to serve pages and protect the site against abuse.</li>
+      <li><strong>Emails you send us.</strong> If you write to the contact address, we receive your email address, message and any details you choose to include. We use them only to answer your request, to correct a listing where needed, and to follow up on that request.</li>
     </ul>
 
     <h2>Cookies</h2>
     <p>
-      The site sets only cookies strictly needed for its operation and, if enabled, audience analytics cookies. Before launch, publish the exact cookie list, their purpose and retention, and offer visitors a choice to accept or decline non-essential cookies.
+      We do not set advertising cookies, tracking pixels or analytics cookies. Cloudflare Web Analytics is cookieless. Any cookie set by the hosting or security layer is strictly necessary to deliver the site or protect it from abuse, such as bot management; strictly necessary cookies are not used to build an advertising profile.
+    </p>
+    <p>
+      You can block or delete cookies in your browser settings. Because the directory does not rely on tracking cookies, blocking them should not prevent you from reading any page.
+    </p>
+
+    <h2>How long information is kept</h2>
+    <p>
+      Emails are kept only as long as needed to answer your request and keep a record of any correction. Aggregate analytics reports are retained by Cloudflare according to its Web Analytics retention settings and do not identify individual readers to us.
     </p>
 
     <h2>Your rights</h2>
     <p>
-      You may ask to access, correct or delete personal data you sent us, and object to analytics processing, by writing to:
-      <strong><a href="mailto:{site.email}">{site.email}</a></strong>.
-      <em>(placeholder replace with your personal email when you are ready to launch.)</em>
+      Depending on where you live, you may have the right to ask for access to, correction of or deletion of personal data you have sent us, or to object to processing. You may also contact us if you have a question about how the site uses analytics. Email <strong><a href="mailto:{site.email}">{site.email}</a></strong> with your request; we may ask for information needed to find your message and will respond within a reasonable period.
     </p>
 
     <h2>Third-party sites</h2>
     <p>
-      Page links point to official service websites and apps. Once you leave this directory, those sites' own privacy policies apply. We are not responsible for their practices.
+      Links on this site point to official service websites and apps. Once you leave Free Streaming, those services' own privacy policies and terms apply. We have no control over their practices and are not responsible for them.
     </p>
 
-    <p style="margin-top: 20px; color: var(--muted); font-size: 0.9rem;">
-      This privacy text is a template to adapt and validate with professional advice before public launch, in line with the rules that apply to your audience (GDPR, CCPA or others).
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy if the site's tools or practices change. The date below shows the last update. See also the <a href="/terms/">terms of use</a> and the <a href="/legal/">legal and disclosure</a> page.
     </p>
+
+    <p class="byline">Last updated: 26 December 2026. Contact: <a href="mailto:{site.email}">{site.email}</a>.</p>
   </section>
 </BaseLayout>
-

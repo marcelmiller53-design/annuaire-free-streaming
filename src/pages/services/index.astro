@@ -6,8 +6,8 @@ import { site } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Free Streaming Services Directory All Verified Services"
-  description="Browse the full directory of legal free streaming services: movies and TV with ads, no subscription, no credit card. Tubi, The Roku Channel, Pluto TV, Plex, Internet Archive, YouTube free movies and many more. Official links only, every page tested and dated."
+  title="116 Legal Free Streaming Services, Checked"
+  description="Browse 116 legal free streaming services checked on 14 December 2026. Compare movies and TV, ads, accounts, countries and devices. Official links only."
   canonical="/services/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
@@ -30,11 +30,12 @@ import { site } from '../../data/site';
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    'name': 'Free Streaming Services Directory — All Verified Services',
+    'name': 'Free Streaming Services Directory — 116 Legal Services Checked',
     'url': `${site.url}/services/`,
     'description': 'Browse the full directory of legal free streaming services: movies and TV with ads, no subscription, no credit card.',
     'keywords': 'free streaming services, legal free movies, free TV streaming, no subscription streaming, ad-supported streaming, legal movie sites, free streaming directory',
     'inLanguage': site.locale,
+    'dateModified': '2026-12-14',
     'isPartOf': {
       '@type': 'WebSite',
       'name': 'Free Streaming Services Directory',
@@ -42,13 +43,29 @@ import { site } from '../../data/site';
     },
   })} />
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'name': 'Directory of legal free streaming services',
+    'numberOfItems': services.length,
+    'itemListElement': services.map((service, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': service.name,
+      'url': `${site.url}/services/${service.slug}/`,
+    })),
+  })} />
+
   <section class="wrap">
     <h1>Free streaming services directory</h1>
     <p class="section-sub">
-      Browse every legal free streaming service in the directory. Each page shows the catalogue, country availability, access conditions (no account, free account or library card), advertising model, compatible devices and the last check date. Official sites only: no unofficial mirrors, torrents or bypass tools.
+      Browse every legal free streaming service in the directory. Each page shows the catalogue, country availability, access conditions (no account, free account or library card), advertising model, compatible devices and the last check date. Official sites only: no unofficial mirrors, torrents or bypass tools. All {services.length} pages were checked on 14 December 2026.
     </p>
     <p class="section-sub seo-intro">
       Discover <strong>free streaming services</strong> for <strong>legal free movies</strong> and TV with no subscription and no credit card. From ad-supported platforms to free channels on connected devices, every service in this directory is an official company with its own website or app. Find <strong>free TV streaming</strong> options, <strong>no subscription streaming</strong> sites, and legal movie platforms you can watch today — all checked, all official.
+    </p>
+    <p class="byline">
+      Directory edited by <a href={site.authorUrl}>{site.author}</a>, {site.authorRole.toLowerCase()}. <a href="/methodology/">How we check each service</a>.
     </p>
 
     <div class="card-grid" id="service-grid">

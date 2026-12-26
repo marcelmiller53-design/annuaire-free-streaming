@@ -4,8 +4,8 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="About Free Streaming Services Directory"
-  description="About this independent directory of legal free streaming services: who we are, how we test, and why every listing links to an official site only."
+  title="About Free Streaming: Independent and Checked"
+  description="Free Streaming is an independent directory of legal free movie and TV services. Learn how we test, stay independent and label every listing and date."
   canonical="/about/"
   ogImage="/images/backgrounds/hero-home.jpg"
 >
@@ -25,6 +25,16 @@ import { site } from '../data/site';
     }],
   })} />
 
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    'url': `${site.url}/about/`,
+    'name': 'About Free Streaming',
+    'inLanguage': site.locale,
+    'dateModified': '2026-12-26',
+    'mainEntity': { '@id': `${site.url}/#organization` },
+  })} />
+
   <section class="wrap article-body">
     <img
       src="/images/backgrounds/movies.jpeg"
@@ -38,7 +48,7 @@ import { site } from '../data/site';
 
     <h1>About Free Streaming</h1>
     <p>
-      Free Streaming is an independent directory of <strong>legal and free</strong> movie and TV streaming services. It lists official services only ad-supported platforms, free channels on connected devices, library services and public-domain collections and links each one to its official website or app.
+      Free Streaming is an independent directory of <strong>legal and free</strong> movie and TV streaming services. It lists official services only — ad-supported platforms, free channels on connected devices, library services and public-domain collections — and links each one to its official website or app.
     </p>
 
     <h2>What you will find here</h2>
@@ -57,16 +67,23 @@ import { site } from '../data/site';
       Read the full testing method on the <a href="/methodology/">How we test</a> page.
     </p>
 
+    <h2>Who edits the directory</h2>
+    <p>
+      The directory is founded and edited by <a href="/about/marcel-miller/"><strong>Marcel Miller</strong></a>. He sets the editorial rules, keeps each listing tied to its official sources and check date, and reviews corrections reported by readers. The checks are run from Poland without a VPN or bypass tool, and any limit on what could be verified is stated on the page.
+    </p>
+
     <h2>Our independence</h2>
     <p>
-      This directory is independent and is not affiliated with any listed service. Editorial inclusion is never sold: a service enters the directory only after passing the legal and hands-on checks described above. Some links may earn a commission when a provider offers an affiliate program, at no extra cost to you, and such placements are labelled where they appear.
+      This directory is independent and is not affiliated with any listed service. Editorial inclusion is never sold: a service enters the directory only after passing the legal and access checks described above. Some links may earn a commission when a provider offers an affiliate program, at no extra cost to you, and such placements are labelled where they appear.
     </p>
 
     <h2>Contact</h2>
     <p>
       Questions, suggestions or a service to add? Write to us:
-      <strong><a href="mailto:{site.email}">{site.email}</a></strong>
-      <em>(placeholder replace with your personal email when you are ready to launch.)</em>
+      <strong><a href="mailto:{site.email}">{site.email}</a></strong>.
+      To flag a listing that changed, use the <a href="/contact/">report a change</a> page.
     </p>
+
+    <p class="byline">Last updated: 26 December 2026.</p>
   </section>
 </BaseLayout>
